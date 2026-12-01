@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jinnistan · World map</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="panel">
+      <div class="title">Jinnistan <span>world map</span></div>
+      <label>Go to
+        <select id="region"></select>
+      </label>
+      <div class="row">
+        <button id="time">Noon</button>
+        <button id="street">Street view</button>
+      </div>
+      <div class="row">
+        <button id="quality">Quality: balanced</button>
+        <button id="walk">Walk</button>
+      </div>
+      <div id="stats"></div>
+      <div class="help">Map: drag to pan · right-drag to rotate · scroll to zoom · WASD to move<br>Walk: WASD · Shift to run · drag to look · scroll to zoom · Esc to stop</div>
+    </div>
+    <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+"""Cut the generic buildings, kerbs, wires and signs out of the map chunks under a hero street.
+Writes stripped copies to build/hero/<street>/strip/ (the originals stay untouched)."""
+import json, sys
+from pathlib import Path
+import numpy as np
+import shapely
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "unreal"))
+import export_for_unreal as e
+D = ROOT / "build" / "hero" / sys.argv[1]; U = ROOT / "build" / "unreal"; OUT = D / "strip"; OUT.mkdir(exist_ok=True)
+L = json.loads((D / "layout.json").read_text()); W = json.loads((U / "world.json").read_text())
+clear = unary_union([Polygon(p) for p in L["clear"]]).buffer(1.3); corr = Polygon(L["corridor"])
+done = []
+for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
+    for c in items:
+        if "file" not in c: continue
+        b = shapely.box(c["east"] - 5, c["south"] - 5, c["east"] + 405, c["south"] + 405)
+        if not b.intersects(corr.union(clear)): continue
+        j, blob = e.read_glb(U / c["file"]); w = e.GLBWriter(); prims = []; cut = 0
+        for p in j["meshes"][0]["primitives"]:
+            at = p["attributes"]; mat = j["materials"][p["material"]]; name = mat["name"]
+            g = {k: e.accessor(j, blob, at[k]) if k in at else None for k in ("POSITION", "NORMAL", "TEXCOORD_0", "TEXCOORD_1", "COLOR_0")}
+            I = e.accessor(j, blob, p["indices"]).reshape(-1, 3).astype(np.int64); P = g["POSITION"]
+            t = P[I].mean(1); x, y, z = t[:, 0] + c["east"], t[:, 1], t[:, 2] + c["south"]
+            kill = np.zeros(len(I), bool)
+            incl, inco = shapely.contains_xy(clear, x, z), shapely.contains_xy(corr, x, z)
+            if kind == "signs" or name in ("facade", "roof", "trim", "metal", "prop"): kill = incl | (inco & (y > .4))
+            elif name in ("wire",): kill = inco | incl
+            elif name in ("concrete", "marking", "lamp"): kill = inco | (incl & (y > .28))
+            cut += int(kill.sum()); I = I[~kill]
+            if not len(I): continue
+            used, inv = np.unique(I.ravel(), return_inverse=True)
+            s = lambda a: None if a is None else a[used]
+            prims.append(dict(pos=s(P), nrm=s(g["NORMAL"]), uv0=s(g["TEXCOORD_0"]), uv1=s(g["TEXCOORD_1"]), col=s(g["COLOR_0"]), idx=inv.reshape(-1, 3), material=(name, {})))
+        if cut:
+            nm = Path(c["file"]).stem; w.mesh(nm + "_" + sys.argv[1], prims); w.write(OUT / f"{nm}_{sys.argv[1]}.glb"); done.append(dict(kind=kind, name=nm)); print(kind, nm, "cut", cut)
+(OUT / "strip.json").write_text(json.dumps(done))

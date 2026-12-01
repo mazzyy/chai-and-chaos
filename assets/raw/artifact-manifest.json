@@ -1,0 +1,88 @@
+{
+  "case_id": null,
+  "fixture_manifest_path": null,
+  "kind": "trellis2_glb_export_run",
+  "lineage_id": "unmanifested:/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+  "manifest_version": 1,
+  "model_family": "trellis2",
+  "readiness": {
+    "artifact_ready": true,
+    "bytes_written": 8331204,
+    "diagnostics_json": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/empress-market.diag.json",
+    "equivalence_blockers": [
+      "model_reference_profile_unavailable"
+    ],
+    "model_glb": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/empress-market.glb",
+    "production_equivalence_ready": false,
+    "production_quality_ready": false,
+    "quality_warnings": [
+      "preview_simplifier_quality_tier",
+      "model_reference_profile_unavailable"
+    ],
+    "ready": true,
+    "remaining_parity_boundaries": [],
+    "rendered_visual_ready": false
+  },
+  "roles": {
+    "A": {
+      "decoded_dir": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+      "kind": "decoded_model_output",
+      "lineage_id": "unmanifested:/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+      "role": "A",
+      "shape_decoder_fields": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/shape_decoder_fields.npz",
+      "texture_decoder_pbr": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/texture_decoder_pbr.npz",
+      "trace_path": null
+    },
+    "B": {
+      "browser_render_report_path": null,
+      "diagnostics_path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/empress-market.diag.json",
+      "kind": "native_mlx_spatial_spatialkit_glb",
+      "lineage_id": "unmanifested:/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+      "model_glb_path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/empress-market.glb",
+      "role": "B",
+      "settings": {
+        "chart_angle_degrees": 45.0,
+        "gltf_coordinate_transform": "(x,y,z)->(x,z,-y)",
+        "grid_size": 512,
+        "max_texture_pixels": 1048576,
+        "min_component_faces": 32,
+        "quality_preset": "reference-target",
+        "reference_available": false,
+        "reference_profile": null,
+        "reference_target_faces": null,
+        "reference_texture_size": null,
+        "reference_trace_path": null,
+        "reference_xatlas_face_guard": null,
+        "remesh": true,
+        "remesh_band": 1.0,
+        "remesh_project_back": 0.0,
+        "remesh_repair_nonmanifold": false,
+        "remesh_resolution": 512,
+        "render_padding": true,
+        "requested_simplifier_backend": "mlx-qem",
+        "requested_target_faces": 30000,
+        "requested_uv_backend": "xatlas-equivalent-native",
+        "simplify_backend": "mlx-qem",
+        "small_boundary_loop_fill_max_edges": 8,
+        "small_boundary_loop_fill_max_perimeter": 0.03,
+        "source_coordinate_system": "trellis-z-up",
+        "source_coordinate_system_requested": "auto",
+        "source_projection": true,
+        "source_projection_fallback_max_distance_voxels": 12.0,
+        "source_projection_fallback_mode": "knn",
+        "source_projection_fallback_neighbors": 8,
+        "target_faces": 30000,
+        "target_faces_source": "explicit",
+        "texture_size": 1024,
+        "tile_padding": 0.0,
+        "tile_padding_source": "backend_default:xatlas-equivalent-native",
+        "uv_backend": "xatlas-equivalent-native"
+      },
+      "visual_parity_report_path": null
+    }
+  },
+  "source_image": {
+    "path": null,
+    "preprocess_variant": "unknown"
+  }
+}

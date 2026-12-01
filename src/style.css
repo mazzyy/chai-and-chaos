@@ -1,0 +1,18 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font: 13px/1.4 system-ui, sans-serif; }
+#view { display: block; width: 100vw; height: 100vh; }
+#panel {
+  position: fixed; top: 12px; left: 12px; width: 250px; padding: 12px 14px;
+  background: rgba(18, 20, 24, 0.82); color: #e8e6e1; border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+#panel .title { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+#panel .title span { font-weight: 400; color: #a8a49c; }
+#panel label { display: block; color: #a8a49c; }
+#panel select { display: block; width: 100%; margin-top: 4px; padding: 5px; background: #262a30; color: #eee; border: 1px solid #3a3f47; border-radius: 6px; }
+#panel .row { display: flex; gap: 6px; margin: 10px 0; }
+#panel button { flex: 1; padding: 6px; background: #2f343c; color: #eee; border: 1px solid #444a53; border-radius: 6px; cursor: pointer; }
+#panel button:hover { background: #3a4049; }
+#stats { font-variant-numeric: tabular-nums; color: #c9c5bd; white-space: pre; font-size: 12px; }
+#panel .help { margin-top: 8px; color: #8b877f; font-size: 11px; }
+#credit { position: fixed; right: 8px; bottom: 6px; padding: 2px 6px; background: rgba(255, 255, 255, 0.75); color: #333; font-size: 11px; border-radius: 4px; }
+#credit a { color: #333; }

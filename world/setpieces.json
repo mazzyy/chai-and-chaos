@@ -1,0 +1,65 @@
+[
+ {
+  "id": "saddar3",
+  "model": "assets/staging/setpieces/saddar3.glb",
+  "front": "+z",
+  "road": "w204400380",
+  "at": 0.62,
+  "side": "right",
+  "width": 32,
+  "setback": 2.5,
+  "note": "Burns Road food street row"
+ },
+ {
+  "id": "saddar1",
+  "model": "assets/staging/setpieces/saddar1.glb",
+  "front": "+x",
+  "road": "w176333931",
+  "at": 0.45,
+  "side": "left",
+  "width": 20,
+  "setback": 2.5,
+  "note": "old corner building on Preedy Street, near Empress Market"
+ },
+ {
+  "id": "saddar5",
+  "model": "assets/staging/setpieces/saddar5.glb",
+  "front": "+z",
+  "road": "w204400380",
+  "at": 0.3,
+  "side": "left",
+  "width": 30,
+  "setback": 2.5,
+  "note": "Burns Road corner with shops, poles and transformer"
+ },
+ {
+  "id": "mazar-e-quaid",
+  "model": "assets/staging/setpieces/mazar-e-quaid.glb",
+  "front": "+x",
+  "center": [
+   24.87536,
+   67.04077
+  ],
+  "heading": 82,
+  "height": 43,
+  "sit": "bottom",
+  "clear": 120,
+  "landmark": true,
+  "note": "Jinnah Mausoleum: 43 m above its plinth, ~81 m base (OSM plinth 83x91 m, rotated ~8 deg). A respected safe zone.",
+  "open": 95
+ },
+ {
+  "id": "empress-market",
+  "model": "assets/staging/setpieces/saddar6.glb",
+  "front": "+z",
+  "center": [
+   24.862528,
+   67.029518
+  ],
+  "heading": 152,
+  "width": 70,
+  "landmark": true,
+  "clear": 45,
+  "note": "Empress Market (Hugging Face model saddar6, sharp 4096 px) on its OSM footprint, clock tower facing Shahrah-e-Liaquat"
+ }
+]

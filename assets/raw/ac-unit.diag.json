@@ -1,0 +1,2007 @@
+{
+  "artifact_manifest": {
+    "lineage_id": "unmanifested:/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+    "path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/artifact-manifest.json",
+    "roles": [
+      "A",
+      "B"
+    ]
+  },
+  "contracts": {
+    "shape": {
+      "coordinates_dtype": "int32",
+      "coordinates_shape": [
+        904963,
+        4
+      ],
+      "fields_dtype": "float32",
+      "fields_shape": [
+        904963,
+        7
+      ],
+      "token_count": 904963
+    },
+    "texture": {
+      "attributes_dtype": "float32",
+      "attributes_shape": [
+        904963,
+        6
+      ],
+      "coordinates_dtype": "int32",
+      "coordinates_shape": [
+        904963,
+        4
+      ],
+      "token_count": 904963
+    }
+  },
+  "diagnostics_path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/ac-unit.diag.json",
+  "memory": {
+    "baseline_swap_used_bytes": 7397053562,
+    "last_sample": {
+      "current_rss_bytes": 2209562624,
+      "max_rss_bytes": 2560180224,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1273956925,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6242235842
+    },
+    "peak_current_rss_bytes": 2452242432,
+    "peak_current_rss_label": "poll",
+    "peak_current_rss_stage": "simplify_mesh",
+    "peak_max_rss_bytes": 2560180224,
+    "peak_max_rss_label": "poll",
+    "peak_max_rss_stage": "simplify_mesh",
+    "peak_mlx_active_bytes": 302432308,
+    "peak_mlx_allocator_bytes": 3122187556,
+    "peak_mlx_cache_bytes": 3473408,
+    "peak_swap_growth_bytes": 0,
+    "peak_swap_used_bytes": 7397053562,
+    "poll_interval_sec": 0.25,
+    "sample_count": 132,
+    "source": "process RSS/high-water RSS, MLX allocator counters, and macOS vm.swapusage",
+    "stage_peaks": {
+      "clean_mesh": {
+        "end_current_rss_bytes": 868564992,
+        "end_max_rss_bytes": 1759166464,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 868564992,
+        "peak_current_rss_label": "clean_mesh:end",
+        "peak_max_rss_bytes": 1759166464,
+        "peak_max_rss_label": "clean_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6300956098,
+        "sample_count": 3,
+        "start_current_rss_bytes": 624017408,
+        "start_max_rss_bytes": 1759166464,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6300956098
+      },
+      "clean_mlx_qem_mesh": {
+        "end_current_rss_bytes": 2223063040,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2223063040,
+        "peak_current_rss_label": "clean_mlx_qem_mesh:start",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "clean_mlx_qem_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 3,
+        "start_current_rss_bytes": 2223063040,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "clean_remeshed_mesh": {
+        "end_current_rss_bytes": 1531904000,
+        "end_max_rss_bytes": 2399485952,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 1706557440,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2399485952,
+        "peak_max_rss_label": "clean_remeshed_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6300956098,
+        "sample_count": 6,
+        "start_current_rss_bytes": 1459077120,
+        "start_max_rss_bytes": 2399485952,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6300956098
+      },
+      "clean_remeshed_metrics": {
+        "end_current_rss_bytes": 1566851072,
+        "end_max_rss_bytes": 2399485952,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 1566851072,
+        "peak_current_rss_label": "clean_remeshed_metrics:end",
+        "peak_max_rss_bytes": 2399485952,
+        "peak_max_rss_label": "clean_remeshed_metrics:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6300956098,
+        "sample_count": 4,
+        "start_current_rss_bytes": 1531904000,
+        "start_max_rss_bytes": 2399485952,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6300956098
+      },
+      "clean_repaired_mlx_qem_mesh": {
+        "end_current_rss_bytes": 2223882240,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2223882240,
+        "peak_current_rss_label": "clean_repaired_mlx_qem_mesh:start",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "clean_repaired_mlx_qem_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 2,
+        "start_current_rss_bytes": 2223882240,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "export_metrics": {
+        "end_current_rss_bytes": 2217902080,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2217902080,
+        "peak_current_rss_label": "export_metrics:end",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "export_metrics:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 2,
+        "start_current_rss_bytes": 2217885696,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "extract_mesh": {
+        "end_current_rss_bytes": 331694080,
+        "end_max_rss_bytes": 1759166464,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6301417472,
+        "peak_current_rss_bytes": 493158400,
+        "peak_current_rss_label": "extract_mesh:start",
+        "peak_max_rss_bytes": 1759166464,
+        "peak_max_rss_label": "extract_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6301616701,
+        "sample_count": 2,
+        "start_current_rss_bytes": 493158400,
+        "start_max_rss_bytes": 1759166464,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6301616701
+      },
+      "fill_repaired_mlx_qem_holes": {
+        "end_current_rss_bytes": 2223915008,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2224078848,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "fill_repaired_mlx_qem_holes:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 3,
+        "start_current_rss_bytes": 2223882240,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "load_npz": {
+        "end_current_rss_bytes": 493125632,
+        "end_max_rss_bytes": 1759166464,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6602232954,
+        "peak_current_rss_bytes": 493125632,
+        "peak_current_rss_label": "load_npz:end",
+        "peak_max_rss_bytes": 1759166464,
+        "peak_max_rss_label": "load_npz:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 7397053562,
+        "sample_count": 3,
+        "start_current_rss_bytes": 465698816,
+        "start_max_rss_bytes": 1759166464,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 7397053562
+      },
+      "mlx_qem_raw_metrics": {
+        "end_current_rss_bytes": 2225422336,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2225422336,
+        "peak_current_rss_label": "mlx_qem_raw_metrics:end",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "mlx_qem_raw_metrics:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 2,
+        "start_current_rss_bytes": 2224603136,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "remesh": {
+        "end_current_rss_bytes": 1164378112,
+        "end_max_rss_bytes": 2399485952,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 2399289344,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2399485952,
+        "peak_max_rss_label": "poll",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6301019013,
+        "sample_count": 12,
+        "start_current_rss_bytes": 868564992,
+        "start_max_rss_bytes": 1759166464,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6301019013
+      },
+      "remesh_metrics": {
+        "end_current_rss_bytes": 1459077120,
+        "end_max_rss_bytes": 2399485952,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 1459077120,
+        "peak_current_rss_label": "remesh_metrics:end",
+        "peak_max_rss_bytes": 2399485952,
+        "peak_max_rss_label": "remesh_metrics:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6300956098,
+        "sample_count": 4,
+        "start_current_rss_bytes": 1164378112,
+        "start_max_rss_bytes": 2399485952,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6300956098
+      },
+      "repair_mlx_qem_mesh": {
+        "end_current_rss_bytes": 2223882240,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2223882240,
+        "peak_current_rss_label": "repair_mlx_qem_mesh:end",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "repair_mlx_qem_mesh:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 2,
+        "start_current_rss_bytes": 2223063040,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "simplify_mesh": {
+        "end_current_rss_bytes": 2224603136,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2452242432,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "poll",
+        "peak_mlx_active_bytes": 302432308,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 3473408,
+        "peak_swap_used_bytes": 6300956098,
+        "sample_count": 32,
+        "start_current_rss_bytes": 1566851072,
+        "start_max_rss_bytes": 2399485952,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6300956098
+      },
+      "source_metrics": {
+        "end_current_rss_bytes": 624017408,
+        "end_max_rss_bytes": 1759166464,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6300956098,
+        "peak_current_rss_bytes": 624017408,
+        "peak_current_rss_label": "source_metrics:end",
+        "peak_max_rss_bytes": 1759166464,
+        "peak_max_rss_label": "source_metrics:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6301155328,
+        "sample_count": 4,
+        "start_current_rss_bytes": 339443712,
+        "start_max_rss_bytes": 1759166464,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6301092413
+      },
+      "texture_bake": {
+        "end_current_rss_bytes": 2281684992,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6242235842,
+        "peak_current_rss_bytes": 2281684992,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "texture_bake:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6259013058,
+        "sample_count": 17,
+        "start_current_rss_bytes": 2228879360,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6259013058
+      },
+      "unify_face_orientations": {
+        "end_current_rss_bytes": 2223931392,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6267401666,
+        "peak_current_rss_bytes": 2223931392,
+        "peak_current_rss_label": "unify_face_orientations:end",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "unify_face_orientations:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 2,
+        "start_current_rss_bytes": 2223915008,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "uv": {
+        "end_current_rss_bytes": 2228879360,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6259013058,
+        "peak_current_rss_bytes": 2228879360,
+        "peak_current_rss_label": "uv:end",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "poll",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6267401666,
+        "sample_count": 4,
+        "start_current_rss_bytes": 2217902080,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6267401666
+      },
+      "write_glb": {
+        "end_current_rss_bytes": 2202435584,
+        "end_max_rss_bytes": 2560180224,
+        "end_mlx_active_bytes": 16,
+        "end_mlx_allocator_bytes": 3122187556,
+        "end_mlx_cache_bytes": 0,
+        "end_swap_used_bytes": 6242235842,
+        "peak_current_rss_bytes": 2202435584,
+        "peak_current_rss_label": "poll",
+        "peak_max_rss_bytes": 2560180224,
+        "peak_max_rss_label": "write_glb:start",
+        "peak_mlx_active_bytes": 16,
+        "peak_mlx_allocator_bytes": 3122187556,
+        "peak_mlx_cache_bytes": 0,
+        "peak_swap_used_bytes": 6242235842,
+        "sample_count": 3,
+        "start_current_rss_bytes": 2202402816,
+        "start_max_rss_bytes": 2560180224,
+        "start_mlx_active_bytes": 16,
+        "start_mlx_allocator_bytes": 3122187556,
+        "start_mlx_cache_bytes": 0,
+        "start_swap_used_bytes": 6242235842
+      }
+    }
+  },
+  "memory_samples": {
+    "after_clean_mesh": {
+      "current_rss_bytes": 868564992,
+      "max_rss_bytes": 1759166464,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 2288915578,
+      "swap_total_bytes": 8589934592,
+      "swap_used_bytes": 6301019013
+    },
+    "after_extract_mesh": {
+      "current_rss_bytes": 339443712,
+      "max_rss_bytes": 1759166464,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 2288842178,
+      "swap_total_bytes": 8589934592,
+      "swap_used_bytes": 6301092413
+    },
+    "after_load_npz": {
+      "current_rss_bytes": 493158400,
+      "max_rss_bytes": 1759166464,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 3361996800,
+      "swap_total_bytes": 9663676416,
+      "swap_used_bytes": 6301679616
+    },
+    "after_remesh": {
+      "current_rss_bytes": 1566851072,
+      "max_rss_bytes": 2399485952,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1215236669,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6300956098
+    },
+    "after_simplify_mesh": {
+      "current_rss_bytes": 2217885696,
+      "max_rss_bytes": 2560180224,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1248791101,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6267401666
+    },
+    "after_texture_bake": {
+      "current_rss_bytes": 2202386432,
+      "max_rss_bytes": 2560180224,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1273956925,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6242235842
+    },
+    "after_uv": {
+      "current_rss_bytes": 2228879360,
+      "max_rss_bytes": 2560180224,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1257179709,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6259013058
+    },
+    "after_write_glb": {
+      "current_rss_bytes": 2209595392,
+      "max_rss_bytes": 2560180224,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 1273956925,
+      "swap_total_bytes": 7516192768,
+      "swap_used_bytes": 6242235842
+    },
+    "start": {
+      "current_rss_bytes": 465666048,
+      "max_rss_bytes": 1759166464,
+      "mlx_active_bytes": 16,
+      "mlx_cache_bytes": 0,
+      "mlx_peak_bytes": 3122187556,
+      "pid": 44275,
+      "source": "ps rss plus resource.getrusage, MLX allocator counters, and vm.swapusage",
+      "swap_free_bytes": 4414106501,
+      "swap_total_bytes": 11811160064,
+      "swap_used_bytes": 7397053562
+    }
+  },
+  "model": {
+    "asset_prefix": "TRELLIS2",
+    "family": "trellis2",
+    "label": "TRELLIS.2"
+  },
+  "model_identity_source": "decoded-artifact-metadata",
+  "output_path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/ac-unit.glb",
+  "quality": {
+    "artifact_ready": true,
+    "export_blocking_reasons": [],
+    "glb_viewer_compatibility": {
+      "all_passed": true,
+      "checks": {
+        "chunking_for_large_mesh": {
+          "actual": 1,
+          "large_mesh_threshold": 65536,
+          "passed": true,
+          "required": ">1 primitive when total_vertices > 65536",
+          "total_vertices": 30015
+        },
+        "glb_parseable": {
+          "actual": true,
+          "passed": true,
+          "required": true
+        },
+        "local_index_bounds": {
+          "actual": [
+            {
+              "indices_max": [
+                30014
+              ],
+              "indices_min": [
+                0
+              ],
+              "primitive_index": 0
+            }
+          ],
+          "passed": true,
+          "required_max": 65535,
+          "required_min": 0
+        },
+        "normals": {
+          "actual": [
+            {
+              "has_normals": true,
+              "normal_count": 30015,
+              "primitive_index": 0,
+              "vertex_count": 30015
+            }
+          ],
+          "passed": true,
+          "required": "NORMAL attribute with count matching POSITION for every primitive"
+        },
+        "textured_material": {
+          "images": 2,
+          "materials": 1,
+          "passed": true,
+          "required": "at_least_one_material_two_textures_two_images",
+          "textures": 2
+        },
+        "triangle_indices": {
+          "actual": [
+            88200
+          ],
+          "passed": true,
+          "required": "index_count divisible by 3"
+        },
+        "uint16_indices": {
+          "actual": [
+            5123
+          ],
+          "passed": true,
+          "required": 5123
+        }
+      }
+    },
+    "production_equivalence": {
+      "applicable": false,
+      "artifact_ready": true,
+      "blockers": [
+        "model_reference_profile_unavailable"
+      ],
+      "checks": {},
+      "profile": null,
+      "ready": false,
+      "reason": "no production-equivalence profile is configured for model_family=trellis2",
+      "reference_stage_contract_ready": false,
+      "remaining_parity_boundaries": [],
+      "scalar_production_quality_ready": false,
+      "upstream_export_settings_ready": false,
+      "visual_comparison_available": false,
+      "visual_comparison_ready": false,
+      "xatlas_chart_parity_ready": false
+    },
+    "production_quality_ready": false,
+    "production_thresholds": {
+      "all_passed": false,
+      "applicable": false,
+      "checks": {},
+      "reason": "no production-equivalence profile is configured for model_family=trellis2"
+    },
+    "quality_preset": "reference-target",
+    "reference_profile": {
+      "configured": false,
+      "model_family": "trellis2",
+      "profile": null,
+      "reason": "no production-equivalence profile is configured for model_family=trellis2"
+    },
+    "reference_stage_contract": {
+      "applicable": false,
+      "passed": false,
+      "reason": "no production-equivalence profile is configured for model_family=trellis2",
+      "status": "unavailable"
+    },
+    "rendered_visual_ready": false,
+    "simplifier_backend": "mlx-parallel-qem",
+    "simplifier_quality_tier": "experimental_quality_unproven",
+    "topology_blocker_map": {
+      "artifact_blockers": [],
+      "classes": {
+        "branched_open_chains": {
+          "branch_vertex_count": 0,
+          "count": 0,
+          "export_blocking": false,
+          "present": false
+        },
+        "clean_closed_boundary_loops": {
+          "count": 0,
+          "export_blocking": false,
+          "present": false,
+          "small_loop_edge_count": 0
+        },
+        "heuristic_qem": {
+          "backend": "mlx-metal-local-minimum-batched-edge-collapse",
+          "equivalence_status": "manifold-preserving-cumesh-derived-quality-unproven",
+          "export_blocking": false,
+          "present": false,
+          "production_blocking": false
+        },
+        "missing_narrow_band_remesh": {
+          "backend": "native-udf-double-cover-dc",
+          "equivalence_status": "cumesh-reference-mechanism-matched",
+          "export_blocking": false,
+          "present": false,
+          "production_blocking": false
+        },
+        "nonmanifold_edges": {
+          "count": 0,
+          "export_blocking": false,
+          "present": false
+        },
+        "simple_open_chains": {
+          "count": 0,
+          "edge_count": 0,
+          "export_blocking": false,
+          "present": false
+        }
+      },
+      "diagnostic_source": "stages.export_metrics.metrics plus stages.simplify_mesh.stats",
+      "production_backend_blockers": [],
+      "status": "topology_clear",
+      "visual_blockers": []
+    },
+    "warnings": [
+      "preview_simplifier_quality_tier",
+      "model_reference_profile_unavailable"
+    ]
+  },
+  "result": {
+    "artifact_ready": true,
+    "bytes_written": 8481496,
+    "diagnostics_json": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/ac-unit.diag.json",
+    "equivalence_blockers": [
+      "model_reference_profile_unavailable"
+    ],
+    "model_glb": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/ac-unit.glb",
+    "production_equivalence_ready": false,
+    "production_quality_ready": false,
+    "quality_warnings": [
+      "preview_simplifier_quality_tier",
+      "model_reference_profile_unavailable"
+    ],
+    "ready": true,
+    "remaining_parity_boundaries": [],
+    "rendered_visual_ready": false
+  },
+  "settings": {
+    "chart_angle_degrees": 45.0,
+    "gltf_coordinate_transform": "(x,y,z)->(x,z,-y)",
+    "grid_size": 512,
+    "max_texture_pixels": 1048576,
+    "min_component_faces": 32,
+    "quality_preset": "reference-target",
+    "reference_available": false,
+    "reference_profile": null,
+    "reference_target_faces": null,
+    "reference_texture_size": null,
+    "reference_trace_path": null,
+    "reference_xatlas_face_guard": null,
+    "remesh": true,
+    "remesh_band": 1.0,
+    "remesh_project_back": 0.0,
+    "remesh_repair_nonmanifold": false,
+    "remesh_resolution": 512,
+    "render_padding": true,
+    "requested_simplifier_backend": "mlx-qem",
+    "requested_target_faces": 30000,
+    "requested_uv_backend": "xatlas-equivalent-native",
+    "simplify_backend": "mlx-qem",
+    "small_boundary_loop_fill_max_edges": 8,
+    "small_boundary_loop_fill_max_perimeter": 0.03,
+    "source_coordinate_system": "trellis-z-up",
+    "source_coordinate_system_requested": "auto",
+    "source_projection": true,
+    "source_projection_fallback_max_distance_voxels": 12.0,
+    "source_projection_fallback_mode": "knn",
+    "source_projection_fallback_neighbors": 8,
+    "target_faces": 30000,
+    "target_faces_source": "explicit",
+    "texture_size": 1024,
+    "tile_padding": 0.0,
+    "tile_padding_source": "backend_default:xatlas-equivalent-native",
+    "uv_backend": "xatlas-equivalent-native"
+  },
+  "source": {
+    "shape_decoder": {
+      "metadata": {
+        "actual_hr_resolution": 512,
+        "coordinate_order": "batch,z,y,x",
+        "coordinates_shape": [
+          904963,
+          4
+        ],
+        "decoder_token_limit": 1000000,
+        "field_channels": "FlexiDualGrid decoder output, 7 channels",
+        "fields_shape": [
+          904963,
+          7
+        ],
+        "model_family": "trellis2",
+        "pipeline_type": "512",
+        "seed": 42,
+        "shape_decoder_checkpoint_path": "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors",
+        "source_coordinate_system": "trellis-z-up",
+        "stage": "shape_decoder_fields",
+        "subdivision_shapes": [
+          [
+            2922,
+            8
+          ],
+          [
+            12681,
+            8
+          ],
+          [
+            52977,
+            8
+          ],
+          [
+            218882,
+            8
+          ]
+        ]
+      },
+      "path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/shape_decoder_fields.npz"
+    },
+    "texture_decoder": {
+      "batch_size": 1,
+      "decode_resolution": 512,
+      "metadata": {
+        "actual_hr_resolution": 512,
+        "attribute_channels": [
+          "base_color_r",
+          "base_color_g",
+          "base_color_b",
+          "metallic",
+          "roughness",
+          "alpha"
+        ],
+        "attributes_shape": [
+          904963,
+          6
+        ],
+        "batch_size": 1,
+        "coordinate_order": "batch,z,y,x",
+        "coordinates_shape": [
+          904963,
+          4
+        ],
+        "decode_resolution": 512,
+        "decoder_token_limit": 1000000,
+        "model_family": "trellis2",
+        "pipeline_type": "512",
+        "seed": 42,
+        "shape_decoder_artifact": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/shape_decoder_fields.npz",
+        "source_coordinate_system": "trellis-z-up",
+        "spatial_shape": [
+          512,
+          371,
+          464
+        ],
+        "stage": "texture_decoder_pbr",
+        "texture_decoder_checkpoint_path": "ckpts/tex_dec_next_dc_f16c32_fp16.safetensors",
+        "voxel_size": 0.001953125
+      },
+      "path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/texture_decoder_pbr.npz",
+      "spatial_shape": [
+        512,
+        371,
+        464
+      ],
+      "voxel_size": 0.001953125
+    }
+  },
+  "source_dir": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded",
+  "stage": "ovoxel_glb_export",
+  "stages": {
+    "clean_mesh": {
+      "cleaned_faces": 1852380,
+      "cleaned_vertices": 902970,
+      "seconds": 0.5137529999992694,
+      "stats": {
+        "component_faces_removed": 78,
+        "components_removed": 17,
+        "degenerate_faces_removed": 0,
+        "duplicate_faces_removed": 0,
+        "final_faces": 1852380,
+        "final_vertices": 902970,
+        "unreferenced_vertices_removed": 1993
+      }
+    },
+    "clean_mlx_qem_mesh": {
+      "cleaned_mlx_qem_faces": 29570,
+      "cleaned_mlx_qem_vertices": 13955,
+      "seconds": 0.09547916599694872,
+      "stats": {
+        "component_faces_removed": 430,
+        "components_removed": 76,
+        "degenerate_faces_removed": 0,
+        "duplicate_faces_removed": 0,
+        "final_faces": 29570,
+        "final_vertices": 13955,
+        "unreferenced_vertices_removed": 367
+      }
+    },
+    "clean_remeshed_mesh": {
+      "cleaned_remeshed_faces": 3303284,
+      "cleaned_remeshed_vertices": 1650964,
+      "seconds": 1.130700000001525,
+      "stats": {
+        "component_faces_removed": 2056,
+        "components_removed": 135,
+        "degenerate_faces_removed": 0,
+        "duplicate_faces_removed": 0,
+        "final_faces": 3303284,
+        "final_vertices": 1650964,
+        "unreferenced_vertices_removed": 1298
+      }
+    },
+    "clean_remeshed_metrics": {
+      "metrics": {
+        "boundary_branched_open_chain_count": 0,
+        "boundary_edges": 0,
+        "boundary_loop_count": 0,
+        "boundary_max_component_edges": 0,
+        "boundary_max_loop_edges": 0,
+        "boundary_max_open_chain_edges": 0,
+        "boundary_open_chain_branch_vertex_count": 0,
+        "boundary_open_chain_count": 0,
+        "boundary_open_chain_edge_count": 0,
+        "boundary_open_chain_endpoint_count": 0,
+        "boundary_simple_open_chain_count": 0,
+        "boundary_small_loop_count": 0,
+        "boundary_small_loop_edge_count": 0,
+        "boundary_small_loop_threshold_edges": 32,
+        "boundary_small_open_chain_count": 0,
+        "boundary_small_open_chain_edge_count": 0,
+        "boundary_vertices": 0,
+        "component_face_count_max": 3276184,
+        "component_face_count_median": 100,
+        "component_face_count_min": 36,
+        "component_face_count_p95": 940,
+        "component_face_histogram_le": {
+          "1024": {
+            "component_count": 76,
+            "face_count": 12416
+          },
+          "128": {
+            "component_count": 45,
+            "face_count": 2884
+          },
+          "256": {
+            "component_count": 63,
+            "face_count": 6468
+          },
+          "32": {
+            "component_count": 0,
+            "face_count": 0
+          },
+          "512": {
+            "component_count": 72,
+            "face_count": 9404
+          },
+          "64": {
+            "component_count": 25,
+            "face_count": 1108
+          }
+        },
+        "component_surface_area_by_face_count_le": {
+          "1024": {
+            "surface_area": 0.011682840808766175,
+            "surface_area_ratio": 0.0023193391914375994
+          },
+          "128": {
+            "surface_area": 0.0013610182520098562,
+            "surface_area_ratio": 0.00027019652358694854
+          },
+          "256": {
+            "surface_area": 0.004911951726315919,
+            "surface_area_ratio": 0.0009751465702370762
+          },
+          "32": {
+            "surface_area": 0.0,
+            "surface_area_ratio": 0.0
+          },
+          "512": {
+            "surface_area": 0.008184834339964512,
+            "surface_area_ratio": 0.0016248964931423067
+          },
+          "64": {
+            "surface_area": 0.0003700695438675448,
+            "surface_area_ratio": 7.346815819020644e-05
+          }
+        },
+        "component_surface_area_max": 5.005458575884777,
+        "component_surface_area_median": 5.8155097269710496e-05,
+        "component_surface_area_min": 1.0047061014597952e-06,
+        "component_surface_area_p95": 0.0009707049631730509,
+        "connected_components": 79,
+        "cpu_workers": 10,
+        "degenerate_faces": 0,
+        "duplicate_faces": 0,
+        "export_blocking_reasons": [
+          "nonmanifold_edges_present"
+        ],
+        "face_count": 3303284,
+        "largest_component_face_ratio": 0.9917960429681493,
+        "largest_component_surface_area_ratio": 0.9937100433189128,
+        "nonmanifold_edges": 81,
+        "nonmanifold_vertices": 0,
+        "surface_area": 5.0371419807401185,
+        "vertex_count": 1650964
+      },
+      "seconds": 0.7949668750006822
+    },
+    "clean_repaired_mlx_qem_mesh": {
+      "cleaned_repaired_mlx_qem_faces": 29400,
+      "cleaned_repaired_mlx_qem_vertices": 13952,
+      "seconds": 0.09818137499678414,
+      "stats": {
+        "component_faces_removed": 170,
+        "components_removed": 30,
+        "degenerate_faces_removed": 0,
+        "duplicate_faces_removed": 0,
+        "final_faces": 29400,
+        "final_vertices": 13952,
+        "unreferenced_vertices_removed": 145
+      }
+    },
+    "export_metrics": {
+      "metrics": {
+        "boundary_branched_open_chain_count": 0,
+        "boundary_edges": 0,
+        "boundary_loop_count": 0,
+        "boundary_max_component_edges": 0,
+        "boundary_max_loop_edges": 0,
+        "boundary_max_open_chain_edges": 0,
+        "boundary_open_chain_branch_vertex_count": 0,
+        "boundary_open_chain_count": 0,
+        "boundary_open_chain_edge_count": 0,
+        "boundary_open_chain_endpoint_count": 0,
+        "boundary_simple_open_chain_count": 0,
+        "boundary_small_loop_count": 0,
+        "boundary_small_loop_edge_count": 0,
+        "boundary_small_loop_threshold_edges": 32,
+        "boundary_small_open_chain_count": 0,
+        "boundary_small_open_chain_edge_count": 0,
+        "boundary_vertices": 0,
+        "component_face_count_max": 29234,
+        "component_face_count_median": 166,
+        "component_face_count_min": 166,
+        "component_face_count_p95": 29234,
+        "component_face_histogram_le": {
+          "1024": {
+            "component_count": 1,
+            "face_count": 166
+          },
+          "128": {
+            "component_count": 0,
+            "face_count": 0
+          },
+          "256": {
+            "component_count": 1,
+            "face_count": 166
+          },
+          "32": {
+            "component_count": 0,
+            "face_count": 0
+          },
+          "512": {
+            "component_count": 1,
+            "face_count": 166
+          },
+          "64": {
+            "component_count": 0,
+            "face_count": 0
+          }
+        },
+        "component_surface_area_by_face_count_le": {
+          "1024": {
+            "surface_area": 0.014434991614617303,
+            "surface_area_ratio": 0.0030031294169795618
+          },
+          "128": {
+            "surface_area": 0.0,
+            "surface_area_ratio": 0.0
+          },
+          "256": {
+            "surface_area": 0.014434991614617303,
+            "surface_area_ratio": 0.0030031294169795618
+          },
+          "32": {
+            "surface_area": 0.0,
+            "surface_area_ratio": 0.0
+          },
+          "512": {
+            "surface_area": 0.014434991614617303,
+            "surface_area_ratio": 0.0030031294169795618
+          },
+          "64": {
+            "surface_area": 0.0,
+            "surface_area_ratio": 0.0
+          }
+        },
+        "component_surface_area_max": 4.792214876020954,
+        "component_surface_area_median": 0.014434991614617303,
+        "component_surface_area_min": 0.014434991614617303,
+        "component_surface_area_p95": 4.792214876020954,
+        "connected_components": 2,
+        "cpu_workers": 10,
+        "degenerate_faces": 0,
+        "duplicate_faces": 0,
+        "export_blocking_reasons": [],
+        "face_count": 29400,
+        "largest_component_face_ratio": 0.9943537414965986,
+        "largest_component_surface_area_ratio": 0.9969968705830203,
+        "nonmanifold_edges": 0,
+        "nonmanifold_vertices": 0,
+        "surface_area": 4.806649867635572,
+        "vertex_count": 13952
+      },
+      "seconds": 0.10007329200016102
+    },
+    "extract_mesh": {
+      "seconds": 0.11152995900192764,
+      "source_faces": 1852458,
+      "source_vertices": 904963
+    },
+    "fill_repaired_mlx_qem_holes": {
+      "filled_repaired_mlx_qem_faces": 29400,
+      "filled_repaired_mlx_qem_vertices": 13952,
+      "seconds": 0.10287070800404763,
+      "stats": {
+        "algorithm": "cumesh-perimeter-centroid-fan",
+        "backend": "native-cpp",
+        "boundary_edges_before": 0,
+        "clean_boundary_loops": 0,
+        "cpu_workers": 10,
+        "execution_device": "cpu",
+        "faces_added": 0,
+        "filled_loops": 0,
+        "final_faces": 29400,
+        "final_vertices": 13952,
+        "framework": "native-c++",
+        "max_center_offset": 0.0,
+        "max_hole_perimeter": 0.03,
+        "numerically_stabilized_centers": 0,
+        "residual_clean_boundary_loops": 0,
+        "skipped_complex_components": 0,
+        "skipped_large_loops": 0,
+        "skipped_numerically_unstable_loops": 0,
+        "source_faces": 29400,
+        "source_vertices": 13952,
+        "vertices_added": 0
+      }
+    },
+    "load_npz": {
+      "seconds": 0.28994970799976727
+    },
+    "mlx_qem_raw_metrics": {
+      "metrics": {
+        "boundary_branched_open_chain_count": 0,
+        "boundary_edges": 0,
+        "boundary_loop_count": 0,
+        "boundary_max_component_edges": 0,
+        "boundary_max_loop_edges": 0,
+        "boundary_max_open_chain_edges": 0,
+        "boundary_open_chain_branch_vertex_count": 0,
+        "boundary_open_chain_count": 0,
+        "boundary_open_chain_edge_count": 0,
+        "boundary_open_chain_endpoint_count": 0,
+        "boundary_simple_open_chain_count": 0,
+        "boundary_small_loop_count": 0,
+        "boundary_small_loop_edge_count": 0,
+        "boundary_small_loop_threshold_edges": 32,
+        "boundary_small_open_chain_count": 0,
+        "boundary_small_open_chain_edge_count": 0,
+        "boundary_vertices": 0,
+        "component_face_count_max": 29362,
+        "component_face_count_median": 4,
+        "component_face_count_min": 4,
+        "component_face_count_p95": 28,
+        "component_face_histogram_le": {
+          "1024": {
+            "component_count": 78,
+            "face_count": 638
+          },
+          "128": {
+            "component_count": 77,
+            "face_count": 472
+          },
+          "256": {
+            "component_count": 78,
+            "face_count": 638
+          },
+          "32": {
+            "component_count": 76,
+            "face_count": 430
+          },
+          "512": {
+            "component_count": 78,
+            "face_count": 638
+          },
+          "64": {
+            "component_count": 77,
+            "face_count": 472
+          }
+        },
+        "component_surface_area_by_face_count_le": {
+          "1024": {
+            "surface_area": 0.01823482838362495,
+            "surface_area_ratio": 0.0037905433178403993
+          },
+          "128": {
+            "surface_area": 0.0037998367690076453,
+            "surface_area_ratio": 0.0007898865605217659
+          },
+          "256": {
+            "surface_area": 0.01823482838362495,
+            "surface_area_ratio": 0.0037905433178403993
+          },
+          "32": {
+            "surface_area": 0.0034285164107261006,
+            "surface_area_ratio": 0.0007126987815500611
+          },
+          "512": {
+            "surface_area": 0.01823482838362495,
+            "surface_area_ratio": 0.0037905433178403993
+          },
+          "64": {
+            "surface_area": 0.0037998367690076453,
+            "surface_area_ratio": 0.0007898865605217659
+          }
+        },
+        "component_surface_area_max": 4.792375908552618,
+        "component_surface_area_median": 1.074042015343251e-05,
+        "component_surface_area_min": 1.6373034775965098e-07,
+        "component_surface_area_p95": 0.0004917257306933301,
+        "connected_components": 79,
+        "cpu_workers": 10,
+        "degenerate_faces": 0,
+        "duplicate_faces": 0,
+        "export_blocking_reasons": [
+          "nonmanifold_edges_present"
+        ],
+        "face_count": 30000,
+        "largest_component_face_ratio": 0.9787333333333333,
+        "largest_component_surface_area_ratio": 0.9962094566821599,
+        "nonmanifold_edges": 81,
+        "nonmanifold_vertices": 0,
+        "surface_area": 4.810610736936241,
+        "vertex_count": 14322
+      },
+      "seconds": 0.08849983300024178
+    },
+    "remesh": {
+      "remeshed_faces": 3305340,
+      "remeshed_vertices": 1652262,
+      "seconds": 4.078209792001871,
+      "stats": {
+        "active_voxels": 2336097,
+        "backend": "cpu-narrow-band-udf-double-cover-dc",
+        "band": 1.0,
+        "bvh_nodes": 524287,
+        "cpu_workers": 10,
+        "dual_contour_topology": "shared-face-contour-graph-component-split",
+        "dual_vertices_before_compaction": 1652262,
+        "eps": 0.001961577369229417,
+        "execution_device": "cpu",
+        "framework": "native-c++",
+        "grid_vertices_sampled": 3340070,
+        "input_faces": 1852380,
+        "input_vertices": 902970,
+        "manifold_repair_vertices_added": 0,
+        "output_faces": 3305340,
+        "output_vertices": 1652262,
+        "project_back": 0.0,
+        "quad_split_1_quads": 512755,
+        "quad_split_2_quads": 1139915,
+        "quad_split_strategy": "max-adjacent-face-normal-alignment",
+        "resolution": 512,
+        "scale": 1.0043276130454615,
+        "single_surface_ready": false,
+        "split_dual_cells": 1530,
+        "surface_representation": "udf-offset-double-cover"
+      }
+    },
+    "remesh_metrics": {
+      "metrics": {
+        "boundary_branched_open_chain_count": 0,
+        "boundary_edges": 0,
+        "boundary_loop_count": 0,
+        "boundary_max_component_edges": 0,
+        "boundary_max_loop_edges": 0,
+        "boundary_max_open_chain_edges": 0,
+        "boundary_open_chain_branch_vertex_count": 0,
+        "boundary_open_chain_count": 0,
+        "boundary_open_chain_edge_count": 0,
+        "boundary_open_chain_endpoint_count": 0,
+        "boundary_simple_open_chain_count": 0,
+        "boundary_small_loop_count": 0,
+        "boundary_small_loop_edge_count": 0,
+        "boundary_small_loop_threshold_edges": 32,
+        "boundary_small_open_chain_count": 0,
+        "boundary_small_open_chain_edge_count": 0,
+        "boundary_vertices": 0,
+        "component_face_count_max": 3276184,
+        "component_face_count_median": 20,
+        "component_face_count_min": 12,
+        "component_face_count_p95": 296,
+        "component_face_histogram_le": {
+          "1024": {
+            "component_count": 211,
+            "face_count": 14472
+          },
+          "128": {
+            "component_count": 180,
+            "face_count": 4940
+          },
+          "256": {
+            "component_count": 198,
+            "face_count": 8524
+          },
+          "32": {
+            "component_count": 135,
+            "face_count": 2056
+          },
+          "512": {
+            "component_count": 207,
+            "face_count": 11460
+          },
+          "64": {
+            "component_count": 160,
+            "face_count": 3164
+          }
+        },
+        "component_surface_area_by_face_count_le": {
+          "1024": {
+            "surface_area": 0.011902009542197936,
+            "surface_area_ratio": 0.002362746920268322
+          },
+          "128": {
+            "surface_area": 0.001580186985441616,
+            "surface_area_ratio": 0.00031369340782857276
+          },
+          "256": {
+            "surface_area": 0.005131120459747679,
+            "surface_area_ratio": 0.001018612783060814
+          },
+          "32": {
+            "surface_area": 0.0002191687334317599,
+            "surface_area_ratio": 4.350864012493224e-05
+          },
+          "512": {
+            "surface_area": 0.008404003073396272,
+            "surface_area_ratio": 0.0016683344362304771
+          },
+          "64": {
+            "surface_area": 0.0005892382772993047,
+            "surface_area_ratio": 0.00011697360181548326
+          }
+        },
+        "component_surface_area_max": 5.005458575884778,
+        "component_surface_area_median": 2.5576801076304776e-06,
+        "component_surface_area_min": 9.336753592492641e-12,
+        "component_surface_area_p95": 0.0003454590898163844,
+        "connected_components": 214,
+        "cpu_workers": 10,
+        "degenerate_faces": 0,
+        "duplicate_faces": 0,
+        "export_blocking_reasons": [
+          "nonmanifold_edges_present"
+        ],
+        "face_count": 3305340,
+        "largest_component_face_ratio": 0.9911791222688136,
+        "largest_component_surface_area_ratio": 0.9936668083462487,
+        "nonmanifold_edges": 82,
+        "nonmanifold_vertices": 0,
+        "surface_area": 5.037361149473555,
+        "vertex_count": 1652262
+      },
+      "seconds": 0.7777006250034901
+    },
+    "repair_mlx_qem_mesh": {
+      "repaired_mlx_qem_faces": 29570,
+      "repaired_mlx_qem_vertices": 14097,
+      "seconds": 0.10876354200445348,
+      "stats": {
+        "backend": "native-cpp-face-fan-split",
+        "execution_device": "cpu",
+        "framework": "native-c++",
+        "input_faces": 29570,
+        "input_vertices": 13955,
+        "output_faces": 29570,
+        "output_vertices": 14097,
+        "unreferenced_vertices_removed": 0,
+        "vertices_added": 142
+      }
+    },
+    "simplify_mesh": {
+      "seconds": 10.646362583000155,
+      "simplified_faces": 29400,
+      "simplified_vertices": 13952,
+      "stats": {
+        "algorithm": "cumesh-local-minimum-batched-edge-collapse",
+        "backend": "mlx-parallel-qem",
+        "execution_device": "apple-gpu",
+        "final_cleanup_exceeds_target": false,
+        "final_faces": 29400,
+        "final_vertices": 13952,
+        "framework": "mlx",
+        "gpu_submission_confirmed": true,
+        "metal_device": "Apple M4",
+        "mlx_active_bytes": 16,
+        "mlx_active_bytes_after_cache_clear": 16,
+        "mlx_active_bytes_before_cache_clear": 16,
+        "mlx_cache_bytes": 3128652,
+        "mlx_cache_bytes_after_clear": 0,
+        "mlx_cache_bytes_before_clear": 3128652,
+        "mlx_cache_cleared_after_qem": true,
+        "mlx_gpu_seconds": 2.7434847940749023,
+        "mlx_peak_bytes": 3122187556,
+        "mlx_round_active_bytes_peak": 322158608,
+        "mlx_round_cache_bytes_peak": 322158628,
+        "mlx_round_cache_clears": 95,
+        "orientation_algorithm": "cumesh-manifold-adjacency-parity",
+        "orientation_backend": "native-cpp",
+        "orientation_consistent": true,
+        "orientation_faces_flipped": 0,
+        "pipeline": "narrow-band-remesh-mlx-parallel-qem",
+        "post_qem_final_faces": 29400,
+        "post_qem_final_vertices": 13952,
+        "post_qem_hole_fill_backend": "native-cpp",
+        "post_qem_hole_fill_filled_loops": 0,
+        "post_qem_hole_fill_residual_clean_boundary_loops": 0,
+        "post_qem_repair_backend": "native-cpp-face-fan-split",
+        "production_blockers": [
+          "mlx_parallel_qem_quality_unproven"
+        ],
+        "production_ready": false,
+        "qem_collapses_applied": 1636642,
+        "qem_equivalence_status": "manifold-preserving-cumesh-derived-quality-unproven",
+        "qem_faces_removed": 3273284,
+        "qem_final_threshold": 9.999999999999999e-05,
+        "qem_raw_final_faces": 30000,
+        "qem_raw_final_vertices": 14322,
+        "qem_round_limit": 128,
+        "qem_round_limit_exhausted": false,
+        "qem_rounds": 95,
+        "qem_simplification_backend": "mlx-metal-local-minimum-batched-edge-collapse",
+        "qem_topology_guards": [
+          "interior-boundary-lock",
+          "two-manifold-edge",
+          "link-condition",
+          "canonical-face-duplicate",
+          "normal-alignment",
+          "minimum-area-aspect"
+        ],
+        "qem_topology_policy": "manifold-preserving",
+        "quality_tier": "experimental_quality_unproven",
+        "remesh_backend": "native-udf-double-cover-dc",
+        "remesh_equivalence_status": "cumesh-reference-mechanism-matched",
+        "remesh_reference_mechanism_ready": true,
+        "remesh_single_surface_ready": false,
+        "remesh_surface_representation": "udf-offset-double-cover",
+        "requested_backend": "mlx-parallel-qem",
+        "simplified": true,
+        "source_faces": 3303284,
+        "source_vertices": 1650964,
+        "target_faces": 30000,
+        "target_reached": true,
+        "topology_apply_backend": "native-cpp-parallel-collapse-compact",
+        "topology_apply_cpu_seconds": 1.1958026699503534,
+        "topology_apply_cpu_workers": 10,
+        "topology_backend": "native-cpp-sharded-sorted-csr",
+        "topology_cpu_seconds": 6.168616627037409,
+        "topology_cpu_workers": 10
+      }
+    },
+    "source_metrics": {
+      "metrics": {
+        "boundary_branched_open_chain_count": 1409,
+        "boundary_edges": 59974,
+        "boundary_loop_count": 1107,
+        "boundary_max_component_edges": 150,
+        "boundary_max_loop_edges": 22,
+        "boundary_max_open_chain_edges": 150,
+        "boundary_open_chain_branch_vertex_count": 2468,
+        "boundary_open_chain_count": 15072,
+        "boundary_open_chain_edge_count": 53238,
+        "boundary_open_chain_endpoint_count": 32231,
+        "boundary_simple_open_chain_count": 13663,
+        "boundary_small_loop_count": 1107,
+        "boundary_small_loop_edge_count": 6736,
+        "boundary_small_loop_threshold_edges": 32,
+        "boundary_small_open_chain_count": 15014,
+        "boundary_small_open_chain_edge_count": 50025,
+        "boundary_vertices": 74422,
+        "component_face_count_max": 1840508,
+        "component_face_count_median": 68,
+        "component_face_count_min": 2,
+        "component_face_count_p95": 7254,
+        "component_face_histogram_le": {
+          "1024": {
+            "component_count": 35,
+            "face_count": 3466
+          },
+          "128": {
+            "component_count": 26,
+            "face_count": 806
+          },
+          "256": {
+            "component_count": 30,
+            "face_count": 1458
+          },
+          "32": {
+            "component_count": 17,
+            "face_count": 78
+          },
+          "512": {
+            "component_count": 34,
+            "face_count": 2800
+          },
+          "64": {
+            "component_count": 18,
+            "face_count": 116
+          }
+        },
+        "component_surface_area_by_face_count_le": {
+          "1024": {
+            "surface_area": 0.005049726168554253,
+            "surface_area_ratio": 0.0018047161674248635
+          },
+          "128": {
+            "surface_area": 0.0011520091174470972,
+            "surface_area_ratio": 0.0004117152910635669
+          },
+          "256": {
+            "surface_area": 0.0021077537973183407,
+            "surface_area_ratio": 0.0007532878473013561
+          },
+          "32": {
+            "surface_area": 0.0001118506993563401,
+            "surface_area_ratio": 3.9974200328561045e-05
+          },
+          "512": {
+            "surface_area": 0.004087399413679543,
+            "surface_area_ratio": 0.0014607912505288012
+          },
+          "64": {
+            "surface_area": 0.00016577482990946064,
+            "surface_area_ratio": 5.924608695670428e-05
+          }
+        },
+        "component_surface_area_max": 2.780717799617605,
+        "component_surface_area_median": 9.675245115417465e-05,
+        "component_surface_area_min": 2.272239104648928e-06,
+        "component_surface_area_p95": 0.0105840167926605,
+        "connected_components": 38,
+        "cpu_workers": 10,
+        "degenerate_faces": 0,
+        "duplicate_faces": 0,
+        "export_blocking_reasons": [
+          "nonmanifold_edges_present"
+        ],
+        "face_count": 1852458,
+        "largest_component_face_ratio": 0.9935491115048223,
+        "largest_component_surface_area_ratio": 0.9937977233828431,
+        "nonmanifold_edges": 96262,
+        "nonmanifold_vertices": 1551,
+        "surface_area": 2.798072217505355,
+        "vertex_count": 904963
+      },
+      "seconds": 0.418930416002695
+    },
+    "texture_bake": {
+      "base_color_shape": [
+        1024,
+        1024,
+        4
+      ],
+      "coverage_status_shape": [
+        1024,
+        1024
+      ],
+      "metallic_roughness_shape": [
+        1024,
+        1024,
+        3
+      ],
+      "seconds": 5.744395125002484,
+      "stats": {
+        "atlas_cols": 0,
+        "atlas_faces_per_tile": 0,
+        "atlas_rows": 0,
+        "backend": "metal-uv-binned-nearest",
+        "coverage_ratio": 0.3545360565185547,
+        "coverage_status_histogram": {
+          "exact_sampled": 371732,
+          "fallback_filled": 26,
+          "missing_surface": 0,
+          "no_face": 676818,
+          "out_of_grid": 0,
+          "surface_filled": 0,
+          "unknown": 0
+        },
+        "coverage_status_legend": {
+          "0": "no_face",
+          "1": "exact_sampled",
+          "2": "missing_surface",
+          "3": "out_of_grid",
+          "4": "fallback_filled",
+          "5": "surface_filled"
+        },
+        "dilation_filled_texel_count": 0,
+        "dilation_max_passes": 8,
+        "dilation_pass_count": 0,
+        "exact_missing_texel_count": 26,
+        "exact_sampled_texel_count": 371732,
+        "execution_device": "apple-gpu",
+        "fallback_filled_texel_count": 26,
+        "fallback_radius": 12,
+        "final_visible_coverage_ratio": 0.3545360565185547,
+        "framework": "metal",
+        "gpu_submission_confirmed": true,
+        "gutter_fill_enabled": true,
+        "gutter_fill_max_passes": 4,
+        "gutter_fill_pass_count": 0,
+        "gutter_filled_texel_count": 0,
+        "legacy_postprocess_applied": false,
+        "metal_device": "Apple M4",
+        "missing_texel_count": 0,
+        "nearest_fallback_enabled": true,
+        "nearest_fallback_scope": "source-projection-sparse-knn",
+        "no_face_texel_count": 676818,
+        "nonzero_rgb_texel_count": 371754,
+        "origin": [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "out_of_grid_texel_count": 0,
+        "postprocess_mode": "native-telea-inpaint",
+        "raw_coverage_ratio": 0.3545112609863281,
+        "render_alpha_coverage_ratio": 0.3545360565185547,
+        "render_padding_enabled": true,
+        "render_padding_filled_texel_count": 0,
+        "render_padding_policy": "opaque-glb-nearest-inpaint-after-diagnostics",
+        "render_padding_seed_texel_count": 0,
+        "render_visible_base_color_texel_count": 371758,
+        "sampled_texel_count": 371732,
+        "sampling_fallback_policy": "sparse-knn",
+        "sampling_mode": "trilinear",
+        "source_projection_bvh_nodes": 524287,
+        "source_projection_cpu_workers": 10,
+        "source_projection_detail": "native_bvh",
+        "source_projection_input_texel_count": 371758,
+        "source_projection_max_distance": 0.005874958037682233,
+        "source_projection_nearest_fallback_enabled": true,
+        "source_projection_nearest_fallback_k_neighbors": 8,
+        "source_projection_nearest_fallback_max_distance_voxels": 12.0,
+        "source_projection_nearest_fallback_missing_texel_count": 0,
+        "source_projection_nearest_fallback_mode": "knn",
+        "source_projection_nearest_fallback_texel_count": 26,
+        "source_projection_nearest_fallback_weight_epsilon_voxels": 0.1,
+        "source_projection_projected_texel_count": 371758,
+        "source_projection_returns_barycentric": true,
+        "source_projection_returns_face_id": true,
+        "source_projection_source_faces": 1852380,
+        "source_projection_source_vertices": 902970,
+        "source_projection_used": true,
+        "surface_fill_cross_gap_prevented_count": 0,
+        "surface_fill_enabled": true,
+        "surface_fill_filled_texel_count": 0,
+        "surface_fill_seed_texel_count": 0,
+        "surface_fill_traversal_policy": "uv-surface-only-no-face-gap-blocked",
+        "surface_filled_texel_count": 0,
+        "surface_unfilled_texel_count": 0,
+        "telea_inverse_coverage_statuses": [
+          0,
+          2,
+          3
+        ],
+        "telea_mask_texel_count": 676818,
+        "telea_painted_texel_count_alpha": 676818,
+        "telea_painted_texel_count_base_color_rgb": 676818,
+        "telea_painted_texel_count_metallic_roughness": 676818,
+        "telea_radius_alpha": 1,
+        "telea_radius_base_color_rgb": 3,
+        "telea_radius_metallic_roughness": 1,
+        "texture_coordinate_order": "batch-x-y-z",
+        "texture_pixel_count": 1048576,
+        "texture_size": 1024,
+        "trilinear_invalid_texel_count": 0,
+        "trilinear_missing_corner_texel_count": 351074,
+        "trilinear_out_of_grid_corner_texel_count": 13,
+        "trilinear_sampled_texel_count": 371732,
+        "uv_bin_average_candidate_faces": 8.369929691725257,
+        "uv_bin_cols": 86,
+        "uv_bin_count": 7396,
+        "uv_bin_face_reference_count": 61904,
+        "uv_bin_face_reference_guard": 67108864,
+        "uv_bin_guard_passed": true,
+        "uv_bin_max_candidate_faces": 46,
+        "uv_bin_non_empty_count": 5451,
+        "uv_bin_rows": 86,
+        "uv_raster_interpolate_reference": true,
+        "uv_surface_exact_coverage_ratio": 0.9999300620295999,
+        "uv_surface_final_visible_coverage_ratio": 1.0,
+        "uv_surface_texel_count": 371758,
+        "visible_base_color_texel_count": 371758,
+        "voxel_count": 904963,
+        "voxel_size": 0.001953125
+      }
+    },
+    "unify_face_orientations": {
+      "orientation_unified_faces": 29400,
+      "orientation_unified_vertices": 13952,
+      "seconds": 0.09822737499780487,
+      "stats": {
+        "algorithm": "cumesh-manifold-adjacency-parity",
+        "backend": "native-cpp",
+        "boundary_edges": 0,
+        "cpu_workers": 10,
+        "execution_device": "cpu",
+        "faces_flipped": 0,
+        "final_faces": 29400,
+        "final_vertices": 13952,
+        "framework": "native-c++",
+        "inconsistent_constraints": 0,
+        "manifold_adjacencies": 44100,
+        "nonmanifold_edges": 0,
+        "orientation_components": 2,
+        "orientation_consistent": true,
+        "source_faces": 29400,
+        "source_vertices": 13952
+      }
+    },
+    "uv": {
+      "faces_shape": [
+        29400,
+        3
+      ],
+      "seconds": 8.733033500000602,
+      "stats": {
+        "atlas_resolution": 1024,
+        "backend": "xatlas-equivalent-native",
+        "chart_count": 2734,
+        "duplicated_vertex_ratio": 2.1513044724770642,
+        "gap_texels": 1.0,
+        "growth_chart_count": 2676,
+        "lscm_chart_count": 966,
+        "lscm_unconverged_count": 0,
+        "output_faces": 29400,
+        "output_vertices": 30015,
+        "packed_height_texels": 1017.6529978902335,
+        "packing": "texel-shelf-pca-rotate",
+        "projected_chart_count": 1681,
+        "projection_fallback_chart_count": 51,
+        "shattered_face_chart_count": 36,
+        "shelf_count": 42,
+        "source_faces": 29400,
+        "source_vertices": 13952,
+        "split_event_count": 29,
+        "stage_a_cluster_count": 970,
+        "texels_per_unit": 285.03899708963024,
+        "timings_sec": {
+          "uv.assemble": 0.05626354200649075,
+          "uv.compute_charts": 0.17996175000007497,
+          "uv.grow_charts": 8.257149625002057,
+          "uv.metrics": 0.021709874999942258,
+          "uv.pack": 0.0029375829981290735,
+          "uv.parameterize": 0.12172691700106952
+        },
+        "uv_bbox_utilization": 0.355812592876026,
+        "uv_degenerate_count": 18,
+        "uv_flipped_count": 0,
+        "uv_overlap_count": 0,
+        "uv_stretch_l2": 3.718144382789028,
+        "uv_stretch_linf": 40.261487078445946,
+        "uv_total_area": 0.3536071855116227
+      },
+      "uvs_shape": [
+        30015,
+        2
+      ],
+      "vertices_shape": [
+        30015,
+        3
+      ]
+    },
+    "write_glb": {
+      "artifact": {
+        "bake_backend": "metal-uv-binned-nearest",
+        "bytes_written": 8481496,
+        "chart_angle_degrees": 45.0,
+        "coverage_ratio": 0.3545360565185547,
+        "format": "glb",
+        "generator": "mlx-spatial SpatialKit TRELLIS.2",
+        "material_name": "TRELLIS2_PBR",
+        "mesh_name": "TRELLIS2_TexturedMesh",
+        "pipeline_type": "512",
+        "production_equivalence_ready": false,
+        "production_quality_ready": false,
+        "quality_preset": "reference-target",
+        "raw_coverage_ratio": 0.3545112609863281,
+        "shape_decoder_artifact": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/shape_decoder_fields.npz",
+        "simplifier_backend": "mlx-parallel-qem",
+        "simplifier_quality_tier": "experimental_quality_unproven",
+        "source_coordinate_system": "trellis-z-up",
+        "stage": "textured_glb",
+        "target_faces": 30000,
+        "texture_decoder_artifact": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/decoded/texture_decoder_pbr.npz",
+        "texture_size": 1024,
+        "uv_backend": "xatlas-equivalent-native",
+        "uv_stats_backend": "xatlas-equivalent-native"
+      },
+      "inspection": {
+        "bytes": 8481496,
+        "image_count": 2,
+        "images": [
+          {
+            "buffer_view": 4,
+            "coverage": {
+              "alpha_coverage_ratio": 1.0,
+              "alpha_nonzero_count": 1048576,
+              "channels": 4,
+              "height": 1024,
+              "pixel_count": 1048576,
+              "rgb_coverage_ratio": 0.9999961853027344,
+              "rgb_nonzero_count": 1048572,
+              "visible_rgb_coverage_ratio": 0.9999961853027344,
+              "visible_rgb_nonzero_count": 1048572,
+              "width": 1024
+            },
+            "index": 0,
+            "mime_type": "image/png",
+            "name": "baseColorTexture",
+            "stats": {
+              "channel_0_low_51_ratio": 0.17609882354736328,
+              "channel_0_mean": 112.64087963104248,
+              "channel_1_low_51_ratio": 0.17960834503173828,
+              "channel_1_mean": 111.04649448394775,
+              "channel_2_low_51_ratio": 0.1885671615600586,
+              "channel_2_mean": 105.9680986404419,
+              "channel_3_low_51_ratio": 0.0,
+              "channel_3_mean": 254.99999046325684,
+              "visible_dark_rgb_ratio": 0.016088485717773438,
+              "visible_grayish_rgb_ratio": 0.9073905944824219,
+              "visible_rgb_mean": [
+                112.64087963104248,
+                111.04649448394775,
+                105.9680986404419
+              ],
+              "visible_texel_count": 1048576
+            }
+          },
+          {
+            "buffer_view": 5,
+            "coverage": {
+              "alpha_coverage_ratio": 1.0,
+              "alpha_nonzero_count": 1048576,
+              "channels": 3,
+              "height": 1024,
+              "pixel_count": 1048576,
+              "rgb_coverage_ratio": 1.0,
+              "rgb_nonzero_count": 1048576,
+              "visible_rgb_coverage_ratio": 1.0,
+              "visible_rgb_nonzero_count": 1048576,
+              "width": 1024
+            },
+            "index": 1,
+            "mime_type": "image/png",
+            "name": "metallicRoughnessTexture",
+            "stats": {
+              "channel_0_low_51_ratio": 1.0,
+              "channel_0_mean": 0.0,
+              "channel_1_low_51_ratio": 0.0,
+              "channel_1_mean": 254.9984951019287,
+              "channel_2_low_51_ratio": 1.0,
+              "channel_2_mean": 0.0,
+              "visible_dark_rgb_ratio": 0.0,
+              "visible_grayish_rgb_ratio": 0.0,
+              "visible_rgb_mean": [
+                0.0,
+                254.9984951019287,
+                0.0
+              ],
+              "visible_texel_count": 1048576
+            }
+          }
+        ],
+        "material_count": 1,
+        "mesh_count": 1,
+        "path": "/Users/soomro/Desktop/Projects/GTA Pakistan/assets/raw/ac-unit.glb",
+        "primitive_count": 1,
+        "primitives": [
+          {
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "face_count": 29400,
+            "has_normals": true,
+            "index_count": 88200,
+            "indices_component_type": 5123,
+            "indices_max": [
+              30014
+            ],
+            "indices_min": [
+              0
+            ],
+            "material": 0,
+            "mesh_index": 0,
+            "normal_count": 30015,
+            "primitive_index": 0,
+            "texcoord_count": 30015,
+            "vertex_count": 30015
+          }
+        ],
+        "texture_count": 2,
+        "total_faces": 29400,
+        "total_indices": 88200,
+        "total_vertices": 30015
+      },
+      "seconds": 0.30305441599921323
+    }
+  },
+  "timings_sec": {
+    "clean_mesh": 0.5137529999992694,
+    "clean_mlx_qem_mesh": 0.09547916599694872,
+    "clean_remeshed_mesh": 1.130700000001525,
+    "clean_remeshed_metrics": 0.7949668750006822,
+    "clean_repaired_mlx_qem_mesh": 0.09818137499678414,
+    "export_metrics": 0.10007329200016102,
+    "extract_mesh": 0.11152995900192764,
+    "fill_repaired_mlx_qem_holes": 0.10287070800404763,
+    "load_npz": 0.28994970799976727,
+    "mlx_qem_raw_metrics": 0.08849983300024178,
+    "remesh": 4.078209792001871,
+    "remesh_metrics": 0.7777006250034901,
+    "repair_mlx_qem_mesh": 0.10876354200445348,
+    "simplify_mesh": 10.646362583000155,
+    "source_metrics": 0.418930416002695,
+    "texture_bake": 5.744395125002484,
+    "unify_face_orientations": 0.09822737499780487,
+    "uv": 8.733033500000602,
+    "write_glb": 0.30305441599921323
+  }
+}

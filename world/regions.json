@@ -1,0 +1,327 @@
+{
+  "grid": {
+    "proj": "+proj=tmerc +lat_0=30 +lon_0=69 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+    "note": "One national grid for all of Pakistan. 1 unit = 1 m, x = east, z = south. Every region is projected into this grid, so regions merge into one world without manual alignment.",
+    "chunkSize": 400
+  },
+  "provinces": [
+    {
+      "id": "sindh",
+      "name": "Sindh",
+      "cities": [
+        {
+          "id": "karachi",
+          "name": "Karachi",
+          "defaultLevels": [
+            3,
+            5
+          ],
+          "regions": [
+            {
+              "id": "karachi-saddar",
+              "name": "Saddar",
+              "bbox": [
+                24.845,
+                67.008,
+                24.868,
+                67.04
+              ],
+              "detail": "full",
+              "status": "build",
+              "look": {
+                "stone": 0.3,
+                "shops": 0.85,
+                "streetTrees": 0.25,
+                "palms": 0.05,
+                "bungalows": 0.0,
+                "openTrees": 0.0006
+              }
+            },
+            {
+              "id": "karachi-mazar",
+              "name": "Mazar-e-Quaid & Jamshed Quarters",
+              "bbox": [
+                24.866,
+                67.028,
+                24.885,
+                67.052
+              ],
+              "detail": "full",
+              "status": "build",
+              "look": {
+                "stone": 0.1,
+                "shops": 0.5,
+                "streetTrees": 0.35,
+                "palms": 0.08,
+                "bungalows": 0.05,
+                "openTrees": 0.0012
+              }
+            },
+            {
+              "id": "karachi-clifton",
+              "name": "Clifton",
+              "bbox": [
+                24.8,
+                67.015,
+                24.83,
+                67.045
+              ],
+              "detail": "full",
+              "status": "build",
+              "look": {
+                "stone": 0.03,
+                "shops": 0.5,
+                "streetTrees": 0.75,
+                "palms": 0.25,
+                "bungalows": 0.5,
+                "openTrees": 0.0022
+              }
+            },
+            {
+              "id": "karachi-seaview",
+              "name": "Sea View",
+              "bbox": [
+                24.775,
+                67.03,
+                24.805,
+                67.075
+              ],
+              "detail": "full",
+              "status": "build",
+              "look": {
+                "shops": 0.35,
+                "streetTrees": 0.85,
+                "palms": 0.35,
+                "bungalows": 0.7,
+                "openTrees": 0.0026
+              }
+            },
+            {
+              "id": "karachi-airport",
+              "name": "Jinnah International Airport",
+              "bbox": [
+                24.885,
+                67.13,
+                24.925,
+                67.185
+              ],
+              "detail": "full",
+              "status": "build",
+              "fetchStep": 0.02,
+              "look": {
+                "shops": 0.3,
+                "streetTrees": 0.45,
+                "palms": 0.1,
+                "bungalows": 0.2,
+                "openTrees": 0.0005
+              }
+            },
+            {
+              "id": "karachi-roads",
+              "name": "Karachi main roads (connector)",
+              "bbox": [
+                24.75,
+                66.95,
+                25.05,
+                67.25
+              ],
+              "detail": "roads",
+              "status": "build",
+              "fetchStep": 0.15
+            }
+          ]
+        },
+        {
+          "id": "hyderabad",
+          "name": "Hyderabad",
+          "defaultLevels": [
+            2,
+            4
+          ],
+          "regions": [
+            {
+              "id": "hyderabad-saddar",
+              "name": "Hyderabad Saddar",
+              "bbox": [
+                25.38,
+                68.35,
+                25.405,
+                68.38
+              ],
+              "detail": "full",
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punjab",
+      "name": "Punjab",
+      "cities": [
+        {
+          "id": "lahore",
+          "name": "Lahore",
+          "defaultLevels": [
+            2,
+            4
+          ],
+          "regions": [
+            {
+              "id": "lahore-walled-city",
+              "name": "Walled City",
+              "bbox": [
+                31.575,
+                74.305,
+                31.595,
+                74.33
+              ],
+              "detail": "full",
+              "status": "planned"
+            },
+            {
+              "id": "lahore-mall-road",
+              "name": "Mall Road",
+              "bbox": [
+                31.55,
+                74.3,
+                31.575,
+                74.34
+              ],
+              "detail": "full",
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "islamabad",
+      "name": "Islamabad Capital Territory",
+      "cities": [
+        {
+          "id": "islamabad",
+          "name": "Islamabad",
+          "defaultLevels": [
+            2,
+            3
+          ],
+          "regions": [
+            {
+              "id": "islamabad-f6-f7",
+              "name": "F-6 / F-7",
+              "bbox": [
+                33.71,
+                73.04,
+                33.735,
+                73.075
+              ],
+              "detail": "full",
+              "status": "planned",
+              "terrain": true
+            },
+            {
+              "id": "islamabad-faisal-mosque",
+              "name": "Faisal Mosque",
+              "bbox": [
+                33.72,
+                73.02,
+                33.74,
+                73.045
+              ],
+              "detail": "full",
+              "status": "planned",
+              "terrain": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kpk",
+      "name": "Khyber Pakhtunkhwa",
+      "cities": [
+        {
+          "id": "peshawar",
+          "name": "Peshawar",
+          "defaultLevels": [
+            2,
+            4
+          ],
+          "regions": [
+            {
+              "id": "peshawar-qissa-khwani",
+              "name": "Qissa Khwani Bazaar",
+              "bbox": [
+                34.0,
+                71.56,
+                34.015,
+                71.58
+              ],
+              "detail": "full",
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balochistan",
+      "name": "Balochistan",
+      "cities": [
+        {
+          "id": "quetta",
+          "name": "Quetta",
+          "defaultLevels": [
+            1,
+            3
+          ],
+          "regions": [
+            {
+              "id": "quetta-jinnah-road",
+              "name": "Jinnah Road",
+              "bbox": [
+                30.185,
+                66.995,
+                30.205,
+                67.02
+              ],
+              "detail": "full",
+              "status": "planned",
+              "terrain": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kashmir",
+      "name": "Azad Kashmir",
+      "cities": [
+        {
+          "id": "muzaffarabad",
+          "name": "Muzaffarabad",
+          "defaultLevels": [
+            1,
+            3
+          ],
+          "regions": [
+            {
+              "id": "muzaffarabad-centre",
+              "name": "Muzaffarabad centre",
+              "bbox": [
+                34.36,
+                73.46,
+                34.38,
+                73.48
+              ],
+              "detail": "full",
+              "status": "planned",
+              "terrain": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

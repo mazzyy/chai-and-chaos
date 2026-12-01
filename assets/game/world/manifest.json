@@ -1,0 +1,6004 @@
+{
+ "version": 3,
+ "lods": [
+  {
+   "x": -126,
+   "z": 354,
+   "file": "lod/-126_354.glb",
+   "tris": 27010,
+   "kb": 868
+  },
+  {
+   "x": -126,
+   "z": 355,
+   "file": "lod/-126_355.glb",
+   "tris": 33169,
+   "kb": 1057
+  },
+  {
+   "x": -126,
+   "z": 356,
+   "file": "lod/-126_356.glb",
+   "tris": 796,
+   "kb": 26
+  },
+  {
+   "x": -126,
+   "z": 357,
+   "file": "lod/-126_357.glb",
+   "tris": 313,
+   "kb": 10
+  },
+  {
+   "x": -126,
+   "z": 358,
+   "file": "lod/-126_358.glb",
+   "tris": 5588,
+   "kb": 176
+  },
+  {
+   "x": -125,
+   "z": 353,
+   "file": "lod/-125_353.glb",
+   "tris": 2354,
+   "kb": 76
+  },
+  {
+   "x": -125,
+   "z": 354,
+   "file": "lod/-125_354.glb",
+   "tris": 19535,
+   "kb": 616
+  },
+  {
+   "x": -125,
+   "z": 355,
+   "file": "lod/-125_355.glb",
+   "tris": 27904,
+   "kb": 884
+  },
+  {
+   "x": -125,
+   "z": 356,
+   "file": "lod/-125_356.glb",
+   "tris": 3039,
+   "kb": 96
+  },
+  {
+   "x": -125,
+   "z": 357,
+   "file": "lod/-125_357.glb",
+   "tris": 21133,
+   "kb": 666
+  },
+  {
+   "x": -125,
+   "z": 358,
+   "file": "lod/-125_358.glb",
+   "tris": 17259,
+   "kb": 544
+  },
+  {
+   "x": -125,
+   "z": 359,
+   "file": "lod/-125_359.glb",
+   "tris": 1482,
+   "kb": 47
+  },
+  {
+   "x": -124,
+   "z": 353,
+   "file": "lod/-124_353.glb",
+   "tris": 8552,
+   "kb": 269
+  },
+  {
+   "x": -124,
+   "z": 354,
+   "file": "lod/-124_354.glb",
+   "tris": 10758,
+   "kb": 346
+  },
+  {
+   "x": -124,
+   "z": 355,
+   "file": "lod/-124_355.glb",
+   "tris": 3513,
+   "kb": 111
+  },
+  {
+   "x": -124,
+   "z": 356,
+   "file": "lod/-124_356.glb",
+   "tris": 309,
+   "kb": 10
+  },
+  {
+   "x": -124,
+   "z": 357,
+   "file": "lod/-124_357.glb",
+   "tris": 10152,
+   "kb": 327
+  },
+  {
+   "x": -124,
+   "z": 358,
+   "file": "lod/-124_358.glb",
+   "tris": 4487,
+   "kb": 146
+  },
+  {
+   "x": -124,
+   "z": 359,
+   "file": "lod/-124_359.glb",
+   "tris": 20626,
+   "kb": 658
+  },
+  {
+   "x": -124,
+   "z": 360,
+   "file": "lod/-124_360.glb",
+   "tris": 5935,
+   "kb": 192
+  },
+  {
+   "x": -123,
+   "z": 358,
+   "file": "lod/-123_358.glb",
+   "tris": 2176,
+   "kb": 71
+  },
+  {
+   "x": -123,
+   "z": 359,
+   "file": "lod/-123_359.glb",
+   "tris": 22326,
+   "kb": 724
+  },
+  {
+   "x": -123,
+   "z": 360,
+   "file": "lod/-123_360.glb",
+   "tris": 16979,
+   "kb": 555
+  },
+  {
+   "x": -123,
+   "z": 361,
+   "file": "lod/-123_361.glb",
+   "tris": 135,
+   "kb": 6
+  },
+  {
+   "x": -122,
+   "z": 358,
+   "file": "lod/-122_358.glb",
+   "tris": 770,
+   "kb": 26
+  },
+  {
+   "x": -122,
+   "z": 359,
+   "file": "lod/-122_359.glb",
+   "tris": 7481,
+   "kb": 243
+  },
+  {
+   "x": -122,
+   "z": 360,
+   "file": "lod/-122_360.glb",
+   "tris": 4275,
+   "kb": 141
+  },
+  {
+   "x": -122,
+   "z": 361,
+   "file": "lod/-122_361.glb",
+   "tris": 13,
+   "kb": 1
+  },
+  {
+   "x": -119,
+   "z": 351,
+   "file": "lod/-119_351.glb",
+   "tris": 555,
+   "kb": 18
+  },
+  {
+   "x": -119,
+   "z": 352,
+   "file": "lod/-119_352.glb",
+   "tris": 22,
+   "kb": 1
+  },
+  {
+   "x": -119,
+   "z": 353,
+   "file": "lod/-119_353.glb",
+   "tris": 20,
+   "kb": 1
+  },
+  {
+   "x": -118,
+   "z": 350,
+   "file": "lod/-118_350.glb",
+   "tris": 780,
+   "kb": 26
+  },
+  {
+   "x": -118,
+   "z": 351,
+   "file": "lod/-118_351.glb",
+   "tris": 3365,
+   "kb": 106
+  },
+  {
+   "x": -118,
+   "z": 352,
+   "file": "lod/-118_352.glb",
+   "tris": 1142,
+   "kb": 38
+  },
+  {
+   "x": -118,
+   "z": 353,
+   "file": "lod/-118_353.glb",
+   "tris": 174,
+   "kb": 6
+  },
+  {
+   "x": -117,
+   "z": 350,
+   "file": "lod/-117_350.glb",
+   "tris": 29,
+   "kb": 2
+  },
+  {
+   "x": -117,
+   "z": 351,
+   "file": "lod/-117_351.glb",
+   "tris": 619,
+   "kb": 21
+  },
+  {
+   "x": -117,
+   "z": 352,
+   "file": "lod/-117_352.glb",
+   "tris": 3171,
+   "kb": 100
+  },
+  {
+   "x": -117,
+   "z": 353,
+   "file": "lod/-117_353.glb",
+   "tris": 443,
+   "kb": 15
+  },
+  {
+   "x": -116,
+   "z": 350,
+   "file": "lod/-116_350.glb",
+   "tris": 40,
+   "kb": 2
+  },
+  {
+   "x": -116,
+   "z": 351,
+   "file": "lod/-116_351.glb",
+   "tris": 540,
+   "kb": 19
+  },
+  {
+   "x": -116,
+   "z": 352,
+   "file": "lod/-116_352.glb",
+   "tris": 1948,
+   "kb": 62
+  },
+  {
+   "x": -116,
+   "z": 353,
+   "file": "lod/-116_353.glb",
+   "tris": 408,
+   "kb": 15
+  },
+  {
+   "x": -115,
+   "z": 350,
+   "file": "lod/-115_350.glb",
+   "tris": 103,
+   "kb": 4
+  },
+  {
+   "x": -115,
+   "z": 351,
+   "file": "lod/-115_351.glb",
+   "tris": 163,
+   "kb": 6
+  },
+  {
+   "x": -115,
+   "z": 352,
+   "file": "lod/-115_352.glb",
+   "tris": 183,
+   "kb": 7
+  },
+  {
+   "x": -115,
+   "z": 353,
+   "file": "lod/-115_353.glb",
+   "tris": 137,
+   "kb": 5
+  }
+ ],
+ "lodGrid": {
+  "cx0": -504,
+  "cz0": 1402,
+  "nx": 46,
+  "nz": 43
+ },
+ "propKinds": [
+  "chai-stall",
+  "charpai",
+  "dish-antenna",
+  "food-cart",
+  "pmt-transformer",
+  "plastic-chair",
+  "tomb-panel",
+  "plastic-table"
+ ],
+ "trenches": [
+  {
+   "pts": [
+    [
+     -199333.6,
+     573188.4
+    ],
+    [
+     -199358.5,
+     573219.0
+    ],
+    [
+     -199391.5,
+     573257.2
+    ],
+    [
+     -199406.8,
+     573273.3
+    ],
+    [
+     -199439.2,
+     573297.0
+    ],
+    [
+     -199457.7,
+     573305.4
+    ],
+    [
+     -199471.5,
+     573311.9
+    ],
+    [
+     -199486.2,
+     573316.1
+    ],
+    [
+     -199499.7,
+     573319.0
+    ],
+    [
+     -199514.1,
+     573320.5
+    ],
+    [
+     -199529.2,
+     573319.5
+    ],
+    [
+     -199539.7,
+     573314.4
+    ],
+    [
+     -199546.9,
+     573307.5
+    ],
+    [
+     -199551.3,
+     573298.6
+    ],
+    [
+     -199554.3,
+     573290.1
+    ],
+    [
+     -199555.3,
+     573280.5
+    ],
+    [
+     -199555.6,
+     573269.6
+    ],
+    [
+     -199556.5,
+     573257.6
+    ],
+    [
+     -199558.2,
+     573243.8
+    ],
+    [
+     -199564.9,
+     573230.3
+    ],
+    [
+     -199575.5,
+     573217.9
+    ],
+    [
+     -199595.3,
+     573200.5
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -199451.7,
+     573290.7
+    ],
+    [
+     -199464.4,
+     573286.5
+    ],
+    [
+     -199484.4,
+     573272.2
+    ],
+    [
+     -199505.8,
+     573259.3
+    ],
+    [
+     -199520.5,
+     573256.9
+    ],
+    [
+     -199532.9,
+     573260.1
+    ],
+    [
+     -199540.4,
+     573267.4
+    ],
+    [
+     -199545.1,
+     573276.8
+    ],
+    [
+     -199546.2,
+     573285.6
+    ],
+    [
+     -199543.9,
+     573295.8
+    ],
+    [
+     -199540.1,
+     573302.8
+    ],
+    [
+     -199535.0,
+     573307.7
+    ],
+    [
+     -199523.6,
+     573312.8
+    ],
+    [
+     -199509.1,
+     573312.7
+    ],
+    [
+     -199497.4,
+     573310.7
+    ],
+    [
+     -199484.1,
+     573306.6
+    ],
+    [
+     -199464.0,
+     573298.1
+    ],
+    [
+     -199433.4,
+     573282.3
+    ],
+    [
+     -199410.7,
+     573266.7
+    ],
+    [
+     -199396.2,
+     573251.3
+    ],
+    [
+     -199378.2,
+     573231.1
+    ],
+    [
+     -199359.5,
+     573207.8
+    ],
+    [
+     -199343.8,
+     573186.9
+    ],
+    [
+     -199332.2,
+     573163.2
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -199411.7,
+     573300.4
+    ],
+    [
+     -199416.2,
+     573308.0
+    ],
+    [
+     -199417.7,
+     573310.9
+    ],
+    [
+     -199417.8,
+     573314.4
+    ],
+    [
+     -199417.7,
+     573318.5
+    ],
+    [
+     -199417.1,
+     573321.9
+    ],
+    [
+     -199415.5,
+     573331.1
+    ],
+    [
+     -199403.0,
+     573344.6
+    ],
+    [
+     -199373.0,
+     573372.3
+    ],
+    [
+     -199353.5,
+     573386.0
+    ],
+    [
+     -199343.9,
+     573394.7
+    ],
+    [
+     -199340.2,
+     573404.3
+    ],
+    [
+     -199340.6,
+     573410.9
+    ],
+    [
+     -199343.1,
+     573417.4
+    ],
+    [
+     -199348.6,
+     573424.0
+    ],
+    [
+     -199353.7,
+     573428.9
+    ],
+    [
+     -199359.5,
+     573433.7
+    ]
+   ],
+   "r": 5.4
+  },
+  {
+   "pts": [
+    [
+     -198790.3,
+     568812.8
+    ],
+    [
+     -198644.6,
+     569115.3
+    ]
+   ],
+   "r": 6.4
+  },
+  {
+   "pts": [
+    [
+     -198687.0,
+     571753.0
+    ],
+    [
+     -198696.3,
+     571688.9
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -198687.9,
+     571688.1
+    ],
+    [
+     -198679.1,
+     571752.0
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -197992.7,
+     571660.6
+    ],
+    [
+     -197920.1,
+     571656.4
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -197911.3,
+     571684.0
+    ],
+    [
+     -197982.8,
+     571688.0
+    ]
+   ],
+   "r": 7.4
+  },
+  {
+   "pts": [
+    [
+     -188359.0,
+     565344.7
+    ],
+    [
+     -188358.9,
+     565358.2
+    ]
+   ],
+   "r": 4.7
+  }
+ ],
+ "setpieces": [
+  {
+   "id": "saddar3",
+   "file": "setpieces/saddar3.glb"
+  },
+  {
+   "id": "saddar1",
+   "file": "setpieces/saddar1.glb"
+  },
+  {
+   "id": "saddar5",
+   "file": "setpieces/saddar5.glb"
+  },
+  {
+   "id": "mazar-e-quaid",
+   "file": "setpieces/mazar-e-quaid.glb",
+   "landmark": {
+    "x": -198008.61,
+    "z": 566441.4,
+    "y": 0.18,
+    "yaw": 0.1396,
+    "scale": 80.356,
+    "anchor": [
+     0.00134,
+     -0.28383,
+     5e-05
+    ]
+   }
+  },
+  {
+   "id": "empress-market",
+   "file": "setpieces/empress-market.glb",
+   "landmark": {
+    "x": -199166.66,
+    "z": 567846.94,
+    "y": 0.18,
+    "yaw": 0.4887,
+    "scale": 86.5037,
+    "anchor": [
+     0.01729,
+     -0.24668,
+     -0.00029
+    ]
+   }
+  }
+ ],
+ "generated": "2026-11-27T21:14:50",
+ "credit": "\u00a9 OpenStreetMap contributors",
+ "grid": {
+  "proj": "+proj=tmerc +lat_0=30 +lon_0=69 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs",
+  "chunkSize": 400,
+  "tileSize": 1600,
+  "axes": "x = east, z = south, y = up, metres"
+ },
+ "regions": [
+  {
+   "id": "karachi-saddar",
+   "name": "Saddar",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "full",
+   "center": [
+    -199734.4,
+    568506.7
+   ],
+   "bounds": [
+    -201370.6,
+    567208.9,
+    -198098.2,
+    569804.6
+   ]
+  },
+  {
+   "id": "karachi-mazar",
+   "name": "Mazar-e-Quaid & Jamshed Quarters",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "full",
+   "center": [
+    -198086.3,
+    566424.7
+   ],
+   "bounds": [
+    -199314.6,
+    565354.5,
+    -196858.1,
+    567494.9
+   ]
+  },
+  {
+   "id": "karachi-clifton",
+   "name": "Clifton",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "full",
+   "center": [
+    -199194.2,
+    573114.3
+   ],
+   "bounds": [
+    -200735.3,
+    571430.2,
+    -197653.1,
+    574798.4
+   ]
+  },
+  {
+   "id": "karachi-seaview",
+   "name": "Sea View",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "full",
+   "center": [
+    -196958.2,
+    575917.1
+   ],
+   "bounds": [
+    -199258.0,
+    574222.5,
+    -194658.4,
+    577611.8
+   ]
+  },
+  {
+   "id": "karachi-airport",
+   "name": "Jinnah International Airport",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "full",
+   "center": [
+    -186164.6,
+    563321.5
+   ],
+   "bounds": [
+    -188973.8,
+    561067.6,
+    -183355.4,
+    565575.3
+   ]
+  },
+  {
+   "id": "karachi-roads",
+   "name": "Karachi main roads (connector)",
+   "city": "karachi",
+   "cityName": "Karachi",
+   "province": "sindh",
+   "provinceName": "Sindh",
+   "detail": "roads",
+   "center": [
+    -192001.1,
+    563786.4
+   ],
+   "bounds": [
+    -207393.4,
+    546953.0,
+    -176608.8,
+    580619.8
+   ]
+  }
+ ],
+ "chunks": [
+  {
+   "x": -504,
+   "z": 1418,
+   "file": "chunks/-504_1418.glb",
+   "tris": 716,
+   "kb": 49,
+   "inst": "chunks/-504_1418.json",
+   "trees": 11,
+   "details": 44,
+   "props": 2
+  },
+  {
+   "x": -504,
+   "z": 1419,
+   "file": "chunks/-504_1419.glb",
+   "tris": 3096,
+   "kb": 197,
+   "inst": "chunks/-504_1419.json",
+   "trees": 19,
+   "details": 452,
+   "props": 58
+  },
+  {
+   "x": -504,
+   "z": 1420,
+   "file": "chunks/-504_1420.glb",
+   "tris": 9937,
+   "kb": 559,
+   "inst": "chunks/-504_1420.json",
+   "trees": 20,
+   "details": 785,
+   "props": 85
+  },
+  {
+   "x": -504,
+   "z": 1421,
+   "file": "chunks/-504_1421.glb",
+   "tris": 8290,
+   "kb": 506,
+   "inst": "chunks/-504_1421.json",
+   "trees": 56,
+   "details": 1272,
+   "props": 70
+  },
+  {
+   "x": -504,
+   "z": 1422,
+   "file": "chunks/-504_1422.glb",
+   "tris": 6644,
+   "kb": 386,
+   "inst": "chunks/-504_1422.json",
+   "trees": 78,
+   "details": 825,
+   "props": 47
+  },
+  {
+   "x": -504,
+   "z": 1423,
+   "file": "chunks/-504_1423.glb",
+   "tris": 5431,
+   "kb": 318,
+   "inst": "chunks/-504_1423.json",
+   "trees": 29,
+   "details": 525,
+   "props": 37
+  },
+  {
+   "x": -504,
+   "z": 1424,
+   "file": "chunks/-504_1424.glb",
+   "tris": 1477,
+   "kb": 97,
+   "inst": "chunks/-504_1424.json",
+   "trees": 27,
+   "details": 226,
+   "props": 18
+  },
+  {
+   "x": -503,
+   "z": 1418,
+   "file": "chunks/-503_1418.glb",
+   "tris": 14983,
+   "kb": 845,
+   "inst": "chunks/-503_1418.json",
+   "trees": 322,
+   "details": 1458,
+   "props": 109
+  },
+  {
+   "x": -503,
+   "z": 1419,
+   "file": "chunks/-503_1419.glb",
+   "tris": 22191,
+   "kb": 1355,
+   "inst": "chunks/-503_1419.json",
+   "trees": 117,
+   "details": 2704,
+   "props": 147
+  },
+  {
+   "x": -503,
+   "z": 1420,
+   "file": "chunks/-503_1420.glb",
+   "tris": 14976,
+   "kb": 871,
+   "inst": "chunks/-503_1420.json",
+   "trees": 40,
+   "details": 1766,
+   "props": 117
+  },
+  {
+   "x": -503,
+   "z": 1421,
+   "file": "chunks/-503_1421.glb",
+   "tris": 32810,
+   "kb": 1771,
+   "inst": "chunks/-503_1421.json",
+   "trees": 529,
+   "details": 2884,
+   "props": 190
+  },
+  {
+   "x": -503,
+   "z": 1422,
+   "file": "chunks/-503_1422.glb",
+   "tris": 13589,
+   "kb": 814,
+   "inst": "chunks/-503_1422.json",
+   "trees": 209,
+   "details": 2120,
+   "props": 114
+  },
+  {
+   "x": -503,
+   "z": 1423,
+   "file": "chunks/-503_1423.glb",
+   "tris": 5034,
+   "kb": 294,
+   "inst": "chunks/-503_1423.json",
+   "trees": 94,
+   "details": 375,
+   "props": 48
+  },
+  {
+   "x": -503,
+   "z": 1424,
+   "file": "chunks/-503_1424.glb",
+   "tris": 711,
+   "kb": 49,
+   "inst": "chunks/-503_1424.json",
+   "trees": 39,
+   "details": 109,
+   "props": 21
+  },
+  {
+   "x": -502,
+   "z": 1418,
+   "file": "chunks/-502_1418.glb",
+   "tris": 31120,
+   "kb": 1862,
+   "inst": "chunks/-502_1418.json",
+   "trees": 194,
+   "details": 4162,
+   "props": 238
+  },
+  {
+   "x": -502,
+   "z": 1419,
+   "file": "chunks/-502_1419.glb",
+   "tris": 27420,
+   "kb": 1650,
+   "inst": "chunks/-502_1419.json",
+   "trees": 1010,
+   "details": 3478,
+   "props": 213
+  },
+  {
+   "x": -502,
+   "z": 1420,
+   "file": "chunks/-502_1420.glb",
+   "tris": 25448,
+   "kb": 1412,
+   "inst": "chunks/-502_1420.json",
+   "trees": 180,
+   "details": 2353,
+   "props": 141
+  },
+  {
+   "x": -502,
+   "z": 1421,
+   "file": "chunks/-502_1421.glb",
+   "tris": 26245,
+   "kb": 1413,
+   "inst": "chunks/-502_1421.json",
+   "trees": 433,
+   "details": 2317,
+   "props": 168
+  },
+  {
+   "x": -502,
+   "z": 1422,
+   "file": "chunks/-502_1422.glb",
+   "tris": 18136,
+   "kb": 946,
+   "inst": "chunks/-502_1422.json",
+   "trees": 551,
+   "details": 1329,
+   "props": 139
+  },
+  {
+   "x": -502,
+   "z": 1423,
+   "file": "chunks/-502_1423.glb",
+   "tris": 7479,
+   "kb": 436,
+   "inst": "chunks/-502_1423.json",
+   "trees": 79,
+   "details": 759,
+   "props": 85
+  },
+  {
+   "x": -502,
+   "z": 1424,
+   "file": "chunks/-502_1424.glb",
+   "tris": 602,
+   "kb": 44,
+   "inst": "chunks/-502_1424.json",
+   "trees": 48,
+   "details": 204,
+   "props": 20
+  },
+  {
+   "x": -502,
+   "z": 1429,
+   "file": "chunks/-502_1429.glb",
+   "tris": 11,
+   "kb": 1,
+   "inst": "chunks/-502_1429.json",
+   "trees": 305,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -502,
+   "z": 1431,
+   "file": "chunks/-502_1431.glb",
+   "tris": 31,
+   "kb": 2,
+   "inst": "chunks/-502_1431.json",
+   "trees": 24,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -502,
+   "z": 1432,
+   "file": "chunks/-502_1432.glb",
+   "tris": 6022,
+   "kb": 366,
+   "inst": "chunks/-502_1432.json",
+   "trees": 900,
+   "details": 297,
+   "props": 75
+  },
+  {
+   "x": -502,
+   "z": 1433,
+   "file": "chunks/-502_1433.glb",
+   "tris": 6081,
+   "kb": 373,
+   "inst": "chunks/-502_1433.json",
+   "trees": 1686,
+   "details": 603,
+   "props": 84
+  },
+  {
+   "x": -502,
+   "z": 1434,
+   "file": "chunks/-502_1434.glb",
+   "tris": 1041,
+   "kb": 59,
+   "inst": "chunks/-502_1434.json",
+   "trees": 150,
+   "details": 6,
+   "props": 42
+  },
+  {
+   "x": -501,
+   "z": 1418,
+   "file": "chunks/-501_1418.glb",
+   "tris": 14718,
+   "kb": 893,
+   "inst": "chunks/-501_1418.json",
+   "trees": 101,
+   "details": 2062,
+   "props": 78
+  },
+  {
+   "x": -501,
+   "z": 1419,
+   "file": "chunks/-501_1419.glb",
+   "tris": 13874,
+   "kb": 788,
+   "inst": "chunks/-501_1419.json",
+   "trees": 120,
+   "details": 1580,
+   "props": 114
+  },
+  {
+   "x": -501,
+   "z": 1420,
+   "file": "chunks/-501_1420.glb",
+   "tris": 22626,
+   "kb": 1304,
+   "inst": "chunks/-501_1420.json",
+   "trees": 95,
+   "details": 2802,
+   "props": 204
+  },
+  {
+   "x": -501,
+   "z": 1421,
+   "file": "chunks/-501_1421.glb",
+   "tris": 8570,
+   "kb": 515,
+   "inst": "chunks/-501_1421.json",
+   "trees": 509,
+   "details": 978,
+   "props": 58
+  },
+  {
+   "x": -501,
+   "z": 1422,
+   "file": "chunks/-501_1422.glb",
+   "tris": 10051,
+   "kb": 508,
+   "inst": "chunks/-501_1422.json",
+   "trees": 2107,
+   "details": 463,
+   "props": 118
+  },
+  {
+   "x": -501,
+   "z": 1423,
+   "file": "chunks/-501_1423.glb",
+   "tris": 7677,
+   "kb": 419,
+   "inst": "chunks/-501_1423.json",
+   "trees": 312,
+   "details": 647,
+   "props": 64
+  },
+  {
+   "x": -501,
+   "z": 1424,
+   "file": "chunks/-501_1424.glb",
+   "tris": 2035,
+   "kb": 119,
+   "inst": "chunks/-501_1424.json",
+   "trees": 32,
+   "details": 145,
+   "props": 27
+  },
+  {
+   "x": -501,
+   "z": 1428,
+   "file": "chunks/-501_1428.glb",
+   "tris": 289,
+   "kb": 24,
+   "inst": "chunks/-501_1428.json",
+   "trees": 157,
+   "details": 9,
+   "props": 8
+  },
+  {
+   "x": -501,
+   "z": 1429,
+   "file": "chunks/-501_1429.glb",
+   "tris": 877,
+   "kb": 58,
+   "inst": "chunks/-501_1429.json",
+   "trees": 314,
+   "details": 60,
+   "props": 8
+  },
+  {
+   "x": -501,
+   "z": 1430,
+   "file": "chunks/-501_1430.glb",
+   "tris": 2,
+   "kb": 1,
+   "inst": "chunks/-501_1430.json",
+   "trees": 6,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -501,
+   "z": 1431,
+   "file": "chunks/-501_1431.glb",
+   "tris": 146,
+   "kb": 13,
+   "inst": "chunks/-501_1431.json",
+   "trees": 261,
+   "details": 0,
+   "props": 20
+  },
+  {
+   "x": -501,
+   "z": 1432,
+   "file": "chunks/-501_1432.glb",
+   "tris": 5212,
+   "kb": 304,
+   "inst": "chunks/-501_1432.json",
+   "trees": 673,
+   "details": 464,
+   "props": 122
+  },
+  {
+   "x": -501,
+   "z": 1433,
+   "file": "chunks/-501_1433.glb",
+   "tris": 6683,
+   "kb": 408,
+   "inst": "chunks/-501_1433.json",
+   "trees": 895,
+   "details": 419,
+   "props": 132
+  },
+  {
+   "x": -501,
+   "z": 1434,
+   "file": "chunks/-501_1434.glb",
+   "tris": 1380,
+   "kb": 82,
+   "inst": "chunks/-501_1434.json",
+   "trees": 448,
+   "details": 149,
+   "props": 34
+  },
+  {
+   "x": -501,
+   "z": 1435,
+   "file": "chunks/-501_1435.glb",
+   "tris": 21,
+   "kb": 4,
+   "inst": "chunks/-501_1435.json",
+   "trees": 2,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -500,
+   "z": 1418,
+   "file": "chunks/-500_1418.glb",
+   "tris": 7759,
+   "kb": 438,
+   "inst": "chunks/-500_1418.json",
+   "trees": 162,
+   "details": 1021,
+   "props": 71
+  },
+  {
+   "x": -500,
+   "z": 1419,
+   "file": "chunks/-500_1419.glb",
+   "tris": 16958,
+   "kb": 930,
+   "inst": "chunks/-500_1419.json",
+   "trees": 68,
+   "details": 1781,
+   "props": 110
+  },
+  {
+   "x": -500,
+   "z": 1420,
+   "file": "chunks/-500_1420.glb",
+   "tris": 19546,
+   "kb": 1098,
+   "inst": "chunks/-500_1420.json",
+   "trees": 128,
+   "details": 2054,
+   "props": 177
+  },
+  {
+   "x": -500,
+   "z": 1421,
+   "file": "chunks/-500_1421.glb",
+   "tris": 7037,
+   "kb": 390,
+   "inst": "chunks/-500_1421.json",
+   "trees": 1104,
+   "details": 767,
+   "props": 45
+  },
+  {
+   "x": -500,
+   "z": 1422,
+   "file": "chunks/-500_1422.glb",
+   "tris": 9468,
+   "kb": 483,
+   "inst": "chunks/-500_1422.json",
+   "trees": 852,
+   "details": 676,
+   "props": 106
+  },
+  {
+   "x": -500,
+   "z": 1423,
+   "file": "chunks/-500_1423.glb",
+   "tris": 3778,
+   "kb": 187,
+   "inst": "chunks/-500_1423.json",
+   "trees": 2244,
+   "details": 132,
+   "props": 32
+  },
+  {
+   "x": -500,
+   "z": 1424,
+   "file": "chunks/-500_1424.glb",
+   "tris": 4498,
+   "kb": 241,
+   "inst": "chunks/-500_1424.json",
+   "trees": 96,
+   "details": 253,
+   "props": 54
+  },
+  {
+   "x": -500,
+   "z": 1428,
+   "file": "chunks/-500_1428.glb",
+   "tris": 2850,
+   "kb": 175,
+   "inst": "chunks/-500_1428.json",
+   "trees": 305,
+   "details": 284,
+   "props": 22
+  },
+  {
+   "x": -500,
+   "z": 1429,
+   "file": "chunks/-500_1429.glb",
+   "tris": 4779,
+   "kb": 278,
+   "inst": "chunks/-500_1429.json",
+   "trees": 976,
+   "details": 317,
+   "props": 95
+  },
+  {
+   "x": -500,
+   "z": 1430,
+   "file": "chunks/-500_1430.glb",
+   "tris": 2964,
+   "kb": 185,
+   "inst": "chunks/-500_1430.json",
+   "trees": 344,
+   "details": 224,
+   "props": 64
+  },
+  {
+   "x": -500,
+   "z": 1431,
+   "file": "chunks/-500_1431.glb",
+   "tris": 5805,
+   "kb": 357,
+   "inst": "chunks/-500_1431.json",
+   "trees": 425,
+   "details": 233,
+   "props": 67
+  },
+  {
+   "x": -500,
+   "z": 1432,
+   "file": "chunks/-500_1432.glb",
+   "tris": 7749,
+   "kb": 471,
+   "inst": "chunks/-500_1432.json",
+   "trees": 1656,
+   "details": 688,
+   "props": 102
+  },
+  {
+   "x": -500,
+   "z": 1433,
+   "file": "chunks/-500_1433.glb",
+   "tris": 4730,
+   "kb": 279,
+   "inst": "chunks/-500_1433.json",
+   "trees": 1053,
+   "details": 204,
+   "props": 23
+  },
+  {
+   "x": -500,
+   "z": 1434,
+   "file": "chunks/-500_1434.glb",
+   "tris": 604,
+   "kb": 28,
+   "inst": "chunks/-500_1434.json",
+   "trees": 830,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -500,
+   "z": 1435,
+   "file": "chunks/-500_1435.glb",
+   "tris": 459,
+   "kb": 25,
+   "inst": "chunks/-500_1435.json",
+   "trees": 384,
+   "details": 0,
+   "props": 11
+  },
+  {
+   "x": -499,
+   "z": 1413,
+   "file": "chunks/-499_1413.glb",
+   "tris": 387,
+   "kb": 30,
+   "inst": "chunks/-499_1413.json",
+   "trees": 29,
+   "details": 155,
+   "props": 34
+  },
+  {
+   "x": -499,
+   "z": 1414,
+   "file": "chunks/-499_1414.glb",
+   "tris": 64,
+   "kb": 8,
+   "inst": "chunks/-499_1414.json",
+   "trees": 24,
+   "details": 0,
+   "props": 2
+  },
+  {
+   "x": -499,
+   "z": 1415,
+   "file": "chunks/-499_1415.glb",
+   "tris": 492,
+   "kb": 37,
+   "inst": "chunks/-499_1415.json",
+   "trees": 114,
+   "details": 30,
+   "props": 5
+  },
+  {
+   "x": -499,
+   "z": 1416,
+   "file": "chunks/-499_1416.glb",
+   "tris": 2995,
+   "kb": 182,
+   "inst": "chunks/-499_1416.json",
+   "trees": 71,
+   "details": 216,
+   "props": 35
+  },
+  {
+   "x": -499,
+   "z": 1417,
+   "file": "chunks/-499_1417.glb",
+   "tris": 1893,
+   "kb": 119,
+   "inst": "chunks/-499_1417.json",
+   "trees": 37,
+   "details": 129,
+   "props": 29
+  },
+  {
+   "x": -499,
+   "z": 1418,
+   "file": "chunks/-499_1418.glb",
+   "tris": 7235,
+   "kb": 413,
+   "inst": "chunks/-499_1418.json",
+   "trees": 172,
+   "details": 651,
+   "props": 109
+  },
+  {
+   "x": -499,
+   "z": 1419,
+   "file": "chunks/-499_1419.glb",
+   "tris": 12809,
+   "kb": 675,
+   "inst": "chunks/-499_1419.json",
+   "trees": 1378,
+   "details": 892,
+   "props": 118
+  },
+  {
+   "x": -499,
+   "z": 1420,
+   "file": "chunks/-499_1420.glb",
+   "tris": 21830,
+   "kb": 1239,
+   "inst": "chunks/-499_1420.json",
+   "trees": 205,
+   "details": 2304,
+   "props": 170
+  },
+  {
+   "x": -499,
+   "z": 1421,
+   "file": "chunks/-499_1421.glb",
+   "tris": 16000,
+   "kb": 849,
+   "inst": "chunks/-499_1421.json",
+   "trees": 561,
+   "details": 1181,
+   "props": 88
+  },
+  {
+   "x": -499,
+   "z": 1422,
+   "file": "chunks/-499_1422.glb",
+   "tris": 11162,
+   "kb": 551,
+   "inst": "chunks/-499_1422.json",
+   "trees": 713,
+   "details": 691,
+   "props": 90
+  },
+  {
+   "x": -499,
+   "z": 1423,
+   "file": "chunks/-499_1423.glb",
+   "tris": 4394,
+   "kb": 257,
+   "inst": "chunks/-499_1423.json",
+   "trees": 960,
+   "details": 373,
+   "props": 97
+  },
+  {
+   "x": -499,
+   "z": 1424,
+   "file": "chunks/-499_1424.glb",
+   "tris": 4756,
+   "kb": 265,
+   "inst": "chunks/-499_1424.json",
+   "trees": 296,
+   "details": 307,
+   "props": 40
+  },
+  {
+   "x": -499,
+   "z": 1428,
+   "file": "chunks/-499_1428.glb",
+   "tris": 4593,
+   "kb": 289,
+   "inst": "chunks/-499_1428.json",
+   "trees": 332,
+   "details": 622,
+   "props": 60
+  },
+  {
+   "x": -499,
+   "z": 1429,
+   "file": "chunks/-499_1429.glb",
+   "tris": 8948,
+   "kb": 540,
+   "inst": "chunks/-499_1429.json",
+   "trees": 2640,
+   "details": 1035,
+   "props": 144
+  },
+  {
+   "x": -499,
+   "z": 1430,
+   "file": "chunks/-499_1430.glb",
+   "tris": 8315,
+   "kb": 515,
+   "inst": "chunks/-499_1430.json",
+   "trees": 996,
+   "details": 939,
+   "props": 86
+  },
+  {
+   "x": -499,
+   "z": 1431,
+   "file": "chunks/-499_1431.glb",
+   "tris": 5613,
+   "kb": 344,
+   "inst": "chunks/-499_1431.json",
+   "trees": 1878,
+   "details": 373,
+   "props": 70
+  },
+  {
+   "x": -499,
+   "z": 1432,
+   "file": "chunks/-499_1432.glb",
+   "tris": 8944,
+   "kb": 535,
+   "inst": "chunks/-499_1432.json",
+   "trees": 979,
+   "details": 658,
+   "props": 95
+  },
+  {
+   "x": -499,
+   "z": 1433,
+   "file": "chunks/-499_1433.glb",
+   "tris": 9326,
+   "kb": 457,
+   "inst": "chunks/-499_1433.json",
+   "trees": 552,
+   "details": 263,
+   "props": 55
+  },
+  {
+   "x": -499,
+   "z": 1434,
+   "file": "chunks/-499_1434.glb",
+   "tris": 3974,
+   "kb": 242,
+   "inst": "chunks/-499_1434.json",
+   "trees": 1068,
+   "details": 349,
+   "props": 51
+  },
+  {
+   "x": -499,
+   "z": 1435,
+   "file": "chunks/-499_1435.glb",
+   "tris": 4149,
+   "kb": 246,
+   "inst": "chunks/-499_1435.json",
+   "trees": 693,
+   "details": 624,
+   "props": 88
+  },
+  {
+   "x": -499,
+   "z": 1436,
+   "file": "chunks/-499_1436.glb",
+   "tris": 596,
+   "kb": 36,
+   "inst": "chunks/-499_1436.json",
+   "trees": 109,
+   "details": 0,
+   "props": 14
+  },
+  {
+   "x": -498,
+   "z": 1413,
+   "file": "chunks/-498_1413.glb",
+   "tris": 638,
+   "kb": 45,
+   "inst": "chunks/-498_1413.json",
+   "trees": 714,
+   "details": 70,
+   "props": 16
+  },
+  {
+   "x": -498,
+   "z": 1414,
+   "file": "chunks/-498_1414.glb",
+   "tris": 1382,
+   "kb": 89,
+   "inst": "chunks/-498_1414.json",
+   "trees": 98,
+   "details": 100,
+   "props": 13
+  },
+  {
+   "x": -498,
+   "z": 1415,
+   "file": "chunks/-498_1415.glb",
+   "tris": 2510,
+   "kb": 157,
+   "inst": "chunks/-498_1415.json",
+   "trees": 106,
+   "details": 273,
+   "props": 31
+  },
+  {
+   "x": -498,
+   "z": 1416,
+   "file": "chunks/-498_1416.glb",
+   "tris": 14378,
+   "kb": 883,
+   "inst": "chunks/-498_1416.json",
+   "trees": 485,
+   "details": 2102,
+   "props": 155
+  },
+  {
+   "x": -498,
+   "z": 1417,
+   "file": "chunks/-498_1417.glb",
+   "tris": 6119,
+   "kb": 379,
+   "inst": "chunks/-498_1417.json",
+   "trees": 507,
+   "details": 536,
+   "props": 134
+  },
+  {
+   "x": -498,
+   "z": 1418,
+   "file": "chunks/-498_1418.glb",
+   "tris": 6891,
+   "kb": 403,
+   "inst": "chunks/-498_1418.json",
+   "trees": 365,
+   "details": 538,
+   "props": 115
+  },
+  {
+   "x": -498,
+   "z": 1419,
+   "file": "chunks/-498_1419.glb",
+   "tris": 12260,
+   "kb": 680,
+   "inst": "chunks/-498_1419.json",
+   "trees": 387,
+   "details": 1192,
+   "props": 154
+  },
+  {
+   "x": -498,
+   "z": 1420,
+   "file": "chunks/-498_1420.glb",
+   "tris": 22529,
+   "kb": 1380,
+   "inst": "chunks/-498_1420.json",
+   "trees": 157,
+   "details": 3496,
+   "props": 233
+  },
+  {
+   "x": -498,
+   "z": 1421,
+   "file": "chunks/-498_1421.glb",
+   "tris": 12432,
+   "kb": 654,
+   "inst": "chunks/-498_1421.json",
+   "trees": 705,
+   "details": 690,
+   "props": 72
+  },
+  {
+   "x": -498,
+   "z": 1422,
+   "file": "chunks/-498_1422.glb",
+   "tris": 7218,
+   "kb": 395,
+   "inst": "chunks/-498_1422.json",
+   "trees": 656,
+   "details": 452,
+   "props": 100
+  },
+  {
+   "x": -498,
+   "z": 1423,
+   "file": "chunks/-498_1423.glb",
+   "tris": 6717,
+   "kb": 362,
+   "inst": "chunks/-498_1423.json",
+   "trees": 593,
+   "details": 507,
+   "props": 62
+  },
+  {
+   "x": -498,
+   "z": 1424,
+   "file": "chunks/-498_1424.glb",
+   "tris": 4565,
+   "kb": 271,
+   "inst": "chunks/-498_1424.json",
+   "trees": 198,
+   "details": 415,
+   "props": 42
+  },
+  {
+   "x": -498,
+   "z": 1428,
+   "file": "chunks/-498_1428.glb",
+   "tris": 3190,
+   "kb": 201,
+   "inst": "chunks/-498_1428.json",
+   "trees": 741,
+   "details": 425,
+   "props": 28
+  },
+  {
+   "x": -498,
+   "z": 1429,
+   "file": "chunks/-498_1429.glb",
+   "tris": 5963,
+   "kb": 364,
+   "inst": "chunks/-498_1429.json",
+   "trees": 1341,
+   "details": 1037,
+   "props": 108
+  },
+  {
+   "x": -498,
+   "z": 1430,
+   "file": "chunks/-498_1430.glb",
+   "tris": 9093,
+   "kb": 563,
+   "inst": "chunks/-498_1430.json",
+   "trees": 2282,
+   "details": 1220,
+   "props": 75
+  },
+  {
+   "x": -498,
+   "z": 1431,
+   "file": "chunks/-498_1431.glb",
+   "tris": 9771,
+   "kb": 594,
+   "inst": "chunks/-498_1431.json",
+   "trees": 1399,
+   "details": 856,
+   "props": 131
+  },
+  {
+   "x": -498,
+   "z": 1432,
+   "file": "chunks/-498_1432.glb",
+   "tris": 9054,
+   "kb": 545,
+   "inst": "chunks/-498_1432.json",
+   "trees": 1162,
+   "details": 557,
+   "props": 80
+  },
+  {
+   "x": -498,
+   "z": 1433,
+   "file": "chunks/-498_1433.glb",
+   "tris": 8851,
+   "kb": 511,
+   "inst": "chunks/-498_1433.json",
+   "trees": 1078,
+   "details": 593,
+   "props": 65
+  },
+  {
+   "x": -498,
+   "z": 1434,
+   "file": "chunks/-498_1434.glb",
+   "tris": 9061,
+   "kb": 504,
+   "inst": "chunks/-498_1434.json",
+   "trees": 441,
+   "details": 645,
+   "props": 123
+  },
+  {
+   "x": -498,
+   "z": 1435,
+   "file": "chunks/-498_1435.glb",
+   "tris": 6561,
+   "kb": 408,
+   "inst": "chunks/-498_1435.json",
+   "trees": 643,
+   "details": 837,
+   "props": 76
+  },
+  {
+   "x": -498,
+   "z": 1436,
+   "file": "chunks/-498_1436.glb",
+   "tris": 1761,
+   "kb": 108,
+   "inst": "chunks/-498_1436.json",
+   "trees": 696,
+   "details": 101,
+   "props": 46
+  },
+  {
+   "x": -498,
+   "z": 1437,
+   "file": "chunks/-498_1437.glb",
+   "tris": 41,
+   "kb": 5,
+   "inst": "chunks/-498_1437.json",
+   "trees": 33,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -498,
+   "z": 1438,
+   "file": "chunks/-498_1438.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -497,
+   "z": 1414,
+   "file": "chunks/-497_1414.glb",
+   "tris": 597,
+   "kb": 42,
+   "inst": "chunks/-497_1414.json",
+   "trees": 31,
+   "details": 25,
+   "props": 12
+  },
+  {
+   "x": -497,
+   "z": 1415,
+   "file": "chunks/-497_1415.glb",
+   "tris": 6714,
+   "kb": 416,
+   "inst": "chunks/-497_1415.json",
+   "trees": 103,
+   "details": 1026,
+   "props": 89
+  },
+  {
+   "x": -497,
+   "z": 1416,
+   "file": "chunks/-497_1416.glb",
+   "tris": 9102,
+   "kb": 556,
+   "inst": "chunks/-497_1416.json",
+   "trees": 1039,
+   "details": 1219,
+   "props": 133
+  },
+  {
+   "x": -497,
+   "z": 1417,
+   "file": "chunks/-497_1417.glb",
+   "tris": 6088,
+   "kb": 362,
+   "inst": "chunks/-497_1417.json",
+   "trees": 1095,
+   "details": 587,
+   "props": 121
+  },
+  {
+   "x": -497,
+   "z": 1418,
+   "file": "chunks/-497_1418.glb",
+   "tris": 6131,
+   "kb": 363,
+   "inst": "chunks/-497_1418.json",
+   "trees": 192,
+   "details": 516,
+   "props": 103
+  },
+  {
+   "x": -497,
+   "z": 1419,
+   "file": "chunks/-497_1419.glb",
+   "tris": 3669,
+   "kb": 214,
+   "inst": "chunks/-497_1419.json",
+   "trees": 581,
+   "details": 218,
+   "props": 46
+  },
+  {
+   "x": -497,
+   "z": 1420,
+   "file": "chunks/-497_1420.glb",
+   "tris": 10952,
+   "kb": 599,
+   "inst": "chunks/-497_1420.json",
+   "trees": 299,
+   "details": 1094,
+   "props": 63
+  },
+  {
+   "x": -497,
+   "z": 1421,
+   "file": "chunks/-497_1421.glb",
+   "tris": 8171,
+   "kb": 445,
+   "inst": "chunks/-497_1421.json",
+   "trees": 342,
+   "details": 841,
+   "props": 70
+  },
+  {
+   "x": -497,
+   "z": 1422,
+   "file": "chunks/-497_1422.glb",
+   "tris": 9499,
+   "kb": 542,
+   "inst": "chunks/-497_1422.json",
+   "trees": 302,
+   "details": 774,
+   "props": 121
+  },
+  {
+   "x": -497,
+   "z": 1423,
+   "file": "chunks/-497_1423.glb",
+   "tris": 8218,
+   "kb": 459,
+   "inst": "chunks/-497_1423.json",
+   "trees": 851,
+   "details": 597,
+   "props": 93
+  },
+  {
+   "x": -497,
+   "z": 1424,
+   "file": "chunks/-497_1424.glb",
+   "tris": 5842,
+   "kb": 322,
+   "inst": "chunks/-497_1424.json",
+   "trees": 343,
+   "details": 642,
+   "props": 42
+  },
+  {
+   "x": -497,
+   "z": 1428,
+   "file": "chunks/-497_1428.glb",
+   "tris": 2946,
+   "kb": 185,
+   "inst": "chunks/-497_1428.json",
+   "trees": 796,
+   "details": 411,
+   "props": 53
+  },
+  {
+   "x": -497,
+   "z": 1429,
+   "file": "chunks/-497_1429.glb",
+   "tris": 7552,
+   "kb": 433,
+   "inst": "chunks/-497_1429.json",
+   "trees": 1165,
+   "details": 905,
+   "props": 187
+  },
+  {
+   "x": -497,
+   "z": 1430,
+   "file": "chunks/-497_1430.glb",
+   "tris": 5499,
+   "kb": 335,
+   "inst": "chunks/-497_1430.json",
+   "trees": 869,
+   "details": 551,
+   "props": 45
+  },
+  {
+   "x": -497,
+   "z": 1431,
+   "file": "chunks/-497_1431.glb",
+   "tris": 9623,
+   "kb": 572,
+   "inst": "chunks/-497_1431.json",
+   "trees": 437,
+   "details": 1139,
+   "props": 73
+  },
+  {
+   "x": -497,
+   "z": 1432,
+   "file": "chunks/-497_1432.glb",
+   "tris": 5592,
+   "kb": 343,
+   "inst": "chunks/-497_1432.json",
+   "trees": 591,
+   "details": 747,
+   "props": 77
+  },
+  {
+   "x": -497,
+   "z": 1433,
+   "file": "chunks/-497_1433.glb",
+   "tris": 2868,
+   "kb": 173,
+   "inst": "chunks/-497_1433.json",
+   "trees": 391,
+   "details": 267,
+   "props": 45
+  },
+  {
+   "x": -497,
+   "z": 1434,
+   "file": "chunks/-497_1434.glb",
+   "tris": 4363,
+   "kb": 273,
+   "inst": "chunks/-497_1434.json",
+   "trees": 302,
+   "details": 593,
+   "props": 72
+  },
+  {
+   "x": -497,
+   "z": 1435,
+   "file": "chunks/-497_1435.glb",
+   "tris": 5726,
+   "kb": 365,
+   "inst": "chunks/-497_1435.json",
+   "trees": 305,
+   "details": 810,
+   "props": 113
+  },
+  {
+   "x": -497,
+   "z": 1436,
+   "file": "chunks/-497_1436.glb",
+   "tris": 1811,
+   "kb": 112,
+   "inst": "chunks/-497_1436.json",
+   "trees": 273,
+   "details": 62,
+   "props": 63
+  },
+  {
+   "x": -497,
+   "z": 1437,
+   "file": "chunks/-497_1437.glb",
+   "tris": 2977,
+   "kb": 169,
+   "inst": "chunks/-497_1437.json",
+   "trees": 1028,
+   "details": 126,
+   "props": 15
+  },
+  {
+   "x": -497,
+   "z": 1438,
+   "file": "chunks/-497_1438.glb",
+   "tris": 9,
+   "kb": 2,
+   "inst": "chunks/-497_1438.json",
+   "trees": 99,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -497,
+   "z": 1439,
+   "file": "chunks/-497_1439.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -496,
+   "z": 1413,
+   "file": "chunks/-496_1413.glb",
+   "tris": 61,
+   "kb": 7
+  },
+  {
+   "x": -496,
+   "z": 1414,
+   "file": "chunks/-496_1414.glb",
+   "tris": 7119,
+   "kb": 421,
+   "inst": "chunks/-496_1414.json",
+   "trees": 353,
+   "details": 860,
+   "props": 158
+  },
+  {
+   "x": -496,
+   "z": 1415,
+   "file": "chunks/-496_1415.glb",
+   "tris": 9100,
+   "kb": 526,
+   "inst": "chunks/-496_1415.json",
+   "trees": 930,
+   "details": 833,
+   "props": 149
+  },
+  {
+   "x": -496,
+   "z": 1416,
+   "file": "chunks/-496_1416.glb",
+   "tris": 2151,
+   "kb": 103,
+   "inst": "chunks/-496_1416.json",
+   "trees": 1666,
+   "details": 16,
+   "props": 37
+  },
+  {
+   "x": -496,
+   "z": 1417,
+   "file": "chunks/-496_1417.glb",
+   "tris": 933,
+   "kb": 54,
+   "inst": "chunks/-496_1417.json",
+   "trees": 927,
+   "details": 26,
+   "props": 7
+  },
+  {
+   "x": -496,
+   "z": 1418,
+   "file": "chunks/-496_1418.glb",
+   "tris": 1481,
+   "kb": 87,
+   "inst": "chunks/-496_1418.json",
+   "trees": 40,
+   "details": 23,
+   "props": 20
+  },
+  {
+   "x": -496,
+   "z": 1419,
+   "file": "chunks/-496_1419.glb",
+   "tris": 899,
+   "kb": 59,
+   "inst": "chunks/-496_1419.json",
+   "trees": 405,
+   "details": 25,
+   "props": 22
+  },
+  {
+   "x": -496,
+   "z": 1420,
+   "file": "chunks/-496_1420.glb",
+   "tris": 5420,
+   "kb": 292,
+   "inst": "chunks/-496_1420.json",
+   "trees": 417,
+   "details": 713,
+   "props": 38
+  },
+  {
+   "x": -496,
+   "z": 1421,
+   "file": "chunks/-496_1421.glb",
+   "tris": 8093,
+   "kb": 421,
+   "inst": "chunks/-496_1421.json",
+   "trees": 110,
+   "details": 548,
+   "props": 88
+  },
+  {
+   "x": -496,
+   "z": 1422,
+   "file": "chunks/-496_1422.glb",
+   "tris": 4024,
+   "kb": 241,
+   "inst": "chunks/-496_1422.json",
+   "trees": 349,
+   "details": 334,
+   "props": 21
+  },
+  {
+   "x": -496,
+   "z": 1423,
+   "file": "chunks/-496_1423.glb",
+   "tris": 2876,
+   "kb": 176,
+   "inst": "chunks/-496_1423.json",
+   "trees": 169,
+   "details": 190,
+   "props": 10
+  },
+  {
+   "x": -496,
+   "z": 1424,
+   "file": "chunks/-496_1424.glb",
+   "tris": 2580,
+   "kb": 145,
+   "inst": "chunks/-496_1424.json",
+   "trees": 48,
+   "details": 236,
+   "props": 36
+  },
+  {
+   "x": -496,
+   "z": 1428,
+   "file": "chunks/-496_1428.glb",
+   "tris": 4074,
+   "kb": 256,
+   "inst": "chunks/-496_1428.json",
+   "trees": 609,
+   "details": 689,
+   "props": 47
+  },
+  {
+   "x": -496,
+   "z": 1429,
+   "file": "chunks/-496_1429.glb",
+   "tris": 9177,
+   "kb": 565,
+   "inst": "chunks/-496_1429.json",
+   "trees": 332,
+   "details": 1227,
+   "props": 82
+  },
+  {
+   "x": -496,
+   "z": 1430,
+   "file": "chunks/-496_1430.glb",
+   "tris": 11515,
+   "kb": 710,
+   "inst": "chunks/-496_1430.json",
+   "trees": 788,
+   "details": 1102,
+   "props": 108
+  },
+  {
+   "x": -496,
+   "z": 1431,
+   "file": "chunks/-496_1431.glb",
+   "tris": 7001,
+   "kb": 433,
+   "inst": "chunks/-496_1431.json",
+   "trees": 324,
+   "details": 1179,
+   "props": 65
+  },
+  {
+   "x": -496,
+   "z": 1432,
+   "file": "chunks/-496_1432.glb",
+   "tris": 2298,
+   "kb": 130,
+   "inst": "chunks/-496_1432.json",
+   "trees": 948,
+   "details": 158,
+   "props": 60
+  },
+  {
+   "x": -496,
+   "z": 1433,
+   "file": "chunks/-496_1433.glb",
+   "tris": 1177,
+   "kb": 77,
+   "inst": "chunks/-496_1433.json",
+   "trees": 409,
+   "details": 121,
+   "props": 27
+  },
+  {
+   "x": -496,
+   "z": 1434,
+   "file": "chunks/-496_1434.glb",
+   "tris": 1198,
+   "kb": 80,
+   "inst": "chunks/-496_1434.json",
+   "trees": 46,
+   "details": 151,
+   "props": 12
+  },
+  {
+   "x": -496,
+   "z": 1435,
+   "file": "chunks/-496_1435.glb",
+   "tris": 2928,
+   "kb": 184,
+   "inst": "chunks/-496_1435.json",
+   "trees": 267,
+   "details": 265,
+   "props": 64
+  },
+  {
+   "x": -496,
+   "z": 1436,
+   "file": "chunks/-496_1436.glb",
+   "tris": 5476,
+   "kb": 336,
+   "inst": "chunks/-496_1436.json",
+   "trees": 522,
+   "details": 90,
+   "props": 133
+  },
+  {
+   "x": -496,
+   "z": 1437,
+   "file": "chunks/-496_1437.glb",
+   "tris": 6111,
+   "kb": 371,
+   "inst": "chunks/-496_1437.json",
+   "trees": 545,
+   "details": 244,
+   "props": 53
+  },
+  {
+   "x": -496,
+   "z": 1438,
+   "file": "chunks/-496_1438.glb",
+   "tris": 3368,
+   "kb": 199,
+   "inst": "chunks/-496_1438.json",
+   "trees": 427,
+   "details": 179,
+   "props": 52
+  },
+  {
+   "x": -496,
+   "z": 1439,
+   "file": "chunks/-496_1439.glb",
+   "tris": 149,
+   "kb": 13,
+   "inst": "chunks/-496_1439.json",
+   "trees": 12,
+   "details": 0,
+   "props": 7
+  },
+  {
+   "x": -496,
+   "z": 1440,
+   "file": "chunks/-496_1440.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -495,
+   "z": 1413,
+   "file": "chunks/-495_1413.glb",
+   "tris": 47,
+   "kb": 7,
+   "inst": "chunks/-495_1413.json",
+   "trees": 2,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -495,
+   "z": 1414,
+   "file": "chunks/-495_1414.glb",
+   "tris": 8049,
+   "kb": 491,
+   "inst": "chunks/-495_1414.json",
+   "trees": 203,
+   "details": 1320,
+   "props": 107
+  },
+  {
+   "x": -495,
+   "z": 1415,
+   "file": "chunks/-495_1415.glb",
+   "tris": 8280,
+   "kb": 482,
+   "inst": "chunks/-495_1415.json",
+   "trees": 1190,
+   "details": 806,
+   "props": 149
+  },
+  {
+   "x": -495,
+   "z": 1416,
+   "file": "chunks/-495_1416.glb",
+   "tris": 2557,
+   "kb": 118,
+   "inst": "chunks/-495_1416.json",
+   "trees": 1662,
+   "details": 0,
+   "props": 55
+  },
+  {
+   "x": -495,
+   "z": 1417,
+   "file": "chunks/-495_1417.glb",
+   "tris": 3007,
+   "kb": 144,
+   "inst": "chunks/-495_1417.json",
+   "trees": 934,
+   "details": 13,
+   "props": 35
+  },
+  {
+   "x": -495,
+   "z": 1418,
+   "file": "chunks/-495_1418.glb",
+   "tris": 837,
+   "kb": 53,
+   "inst": "chunks/-495_1418.json",
+   "trees": 25,
+   "details": 22,
+   "props": 3
+  },
+  {
+   "x": -495,
+   "z": 1428,
+   "file": "chunks/-495_1428.glb",
+   "tris": 201,
+   "kb": 15,
+   "inst": "chunks/-495_1428.json",
+   "trees": 19,
+   "details": 0,
+   "props": 1
+  },
+  {
+   "x": -495,
+   "z": 1429,
+   "file": "chunks/-495_1429.glb",
+   "tris": 8770,
+   "kb": 460,
+   "inst": "chunks/-495_1429.json",
+   "trees": 249,
+   "details": 634,
+   "props": 73
+  },
+  {
+   "x": -495,
+   "z": 1430,
+   "file": "chunks/-495_1430.glb",
+   "tris": 8581,
+   "kb": 446,
+   "inst": "chunks/-495_1430.json",
+   "trees": 415,
+   "details": 612,
+   "props": 54
+  },
+  {
+   "x": -495,
+   "z": 1431,
+   "file": "chunks/-495_1431.glb",
+   "tris": 5215,
+   "kb": 327,
+   "inst": "chunks/-495_1431.json",
+   "trees": 381,
+   "details": 955,
+   "props": 35
+  },
+  {
+   "x": -495,
+   "z": 1432,
+   "file": "chunks/-495_1432.glb",
+   "tris": 3589,
+   "kb": 219,
+   "inst": "chunks/-495_1432.json",
+   "trees": 236,
+   "details": 175,
+   "props": 48
+  },
+  {
+   "x": -495,
+   "z": 1433,
+   "file": "chunks/-495_1433.glb",
+   "tris": 1860,
+   "kb": 121,
+   "inst": "chunks/-495_1433.json",
+   "trees": 201,
+   "details": 33,
+   "props": 51
+  },
+  {
+   "x": -495,
+   "z": 1434,
+   "file": "chunks/-495_1434.glb",
+   "tris": 669,
+   "kb": 47,
+   "inst": "chunks/-495_1434.json",
+   "trees": 119,
+   "details": 10,
+   "props": 37
+  },
+  {
+   "x": -495,
+   "z": 1435,
+   "file": "chunks/-495_1435.glb",
+   "tris": 1209,
+   "kb": 78,
+   "inst": "chunks/-495_1435.json",
+   "trees": 204,
+   "details": 17,
+   "props": 44
+  },
+  {
+   "x": -495,
+   "z": 1436,
+   "file": "chunks/-495_1436.glb",
+   "tris": 5285,
+   "kb": 326,
+   "inst": "chunks/-495_1436.json",
+   "trees": 620,
+   "details": 89,
+   "props": 111
+  },
+  {
+   "x": -495,
+   "z": 1437,
+   "file": "chunks/-495_1437.glb",
+   "tris": 3822,
+   "kb": 231,
+   "inst": "chunks/-495_1437.json",
+   "trees": 396,
+   "details": 79,
+   "props": 57
+  },
+  {
+   "x": -495,
+   "z": 1438,
+   "file": "chunks/-495_1438.glb",
+   "tris": 6061,
+   "kb": 368,
+   "inst": "chunks/-495_1438.json",
+   "trees": 496,
+   "details": 575,
+   "props": 72
+  },
+  {
+   "x": -495,
+   "z": 1439,
+   "file": "chunks/-495_1439.glb",
+   "tris": 4628,
+   "kb": 265,
+   "inst": "chunks/-495_1439.json",
+   "trees": 484,
+   "details": 212,
+   "props": 46
+  },
+  {
+   "x": -495,
+   "z": 1440,
+   "file": "chunks/-495_1440.glb",
+   "tris": 307,
+   "kb": 25,
+   "inst": "chunks/-495_1440.json",
+   "trees": 27,
+   "details": 4,
+   "props": 3
+  },
+  {
+   "x": -495,
+   "z": 1441,
+   "file": "chunks/-495_1441.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -494,
+   "z": 1413,
+   "file": "chunks/-494_1413.glb",
+   "tris": 69,
+   "kb": 8,
+   "inst": "chunks/-494_1413.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -494,
+   "z": 1414,
+   "file": "chunks/-494_1414.glb",
+   "tris": 3222,
+   "kb": 203,
+   "inst": "chunks/-494_1414.json",
+   "trees": 133,
+   "details": 382,
+   "props": 70
+  },
+  {
+   "x": -494,
+   "z": 1415,
+   "file": "chunks/-494_1415.glb",
+   "tris": 4763,
+   "kb": 290,
+   "inst": "chunks/-494_1415.json",
+   "trees": 304,
+   "details": 395,
+   "props": 78
+  },
+  {
+   "x": -494,
+   "z": 1416,
+   "file": "chunks/-494_1416.glb",
+   "tris": 1282,
+   "kb": 80,
+   "inst": "chunks/-494_1416.json",
+   "trees": 127,
+   "details": 27,
+   "props": 36
+  },
+  {
+   "x": -494,
+   "z": 1417,
+   "file": "chunks/-494_1417.glb",
+   "tris": 6467,
+   "kb": 386,
+   "inst": "chunks/-494_1417.json",
+   "trees": 320,
+   "details": 494,
+   "props": 93
+  },
+  {
+   "x": -494,
+   "z": 1418,
+   "file": "chunks/-494_1418.glb",
+   "tris": 8575,
+   "kb": 533,
+   "inst": "chunks/-494_1418.json",
+   "trees": 38,
+   "details": 1388,
+   "props": 61
+  },
+  {
+   "x": -494,
+   "z": 1430,
+   "file": "chunks/-494_1430.glb",
+   "tris": 1810,
+   "kb": 77
+  },
+  {
+   "x": -494,
+   "z": 1431,
+   "file": "chunks/-494_1431.glb",
+   "tris": 5948,
+   "kb": 246
+  },
+  {
+   "x": -494,
+   "z": 1432,
+   "file": "chunks/-494_1432.glb",
+   "tris": 16,
+   "kb": 3
+  },
+  {
+   "x": -494,
+   "z": 1435,
+   "file": "chunks/-494_1435.glb",
+   "tris": 3374,
+   "kb": 214,
+   "inst": "chunks/-494_1435.json",
+   "trees": 207,
+   "details": 85,
+   "props": 49
+  },
+  {
+   "x": -494,
+   "z": 1436,
+   "file": "chunks/-494_1436.glb",
+   "tris": 8205,
+   "kb": 508,
+   "inst": "chunks/-494_1436.json",
+   "trees": 605,
+   "details": 220,
+   "props": 104
+  },
+  {
+   "x": -494,
+   "z": 1437,
+   "file": "chunks/-494_1437.glb",
+   "tris": 5654,
+   "kb": 341,
+   "inst": "chunks/-494_1437.json",
+   "trees": 370,
+   "details": 115,
+   "props": 87
+  },
+  {
+   "x": -494,
+   "z": 1438,
+   "file": "chunks/-494_1438.glb",
+   "tris": 5012,
+   "kb": 307,
+   "inst": "chunks/-494_1438.json",
+   "trees": 334,
+   "details": 396,
+   "props": 111
+  },
+  {
+   "x": -494,
+   "z": 1439,
+   "file": "chunks/-494_1439.glb",
+   "tris": 6628,
+   "kb": 413,
+   "inst": "chunks/-494_1439.json",
+   "trees": 486,
+   "details": 1307,
+   "props": 94
+  },
+  {
+   "x": -494,
+   "z": 1440,
+   "file": "chunks/-494_1440.glb",
+   "tris": 6092,
+   "kb": 366,
+   "inst": "chunks/-494_1440.json",
+   "trees": 475,
+   "details": 176,
+   "props": 76
+  },
+  {
+   "x": -494,
+   "z": 1441,
+   "file": "chunks/-494_1441.glb",
+   "tris": 1331,
+   "kb": 86,
+   "inst": "chunks/-494_1441.json",
+   "trees": 79,
+   "details": 20,
+   "props": 11
+  },
+  {
+   "x": -494,
+   "z": 1442,
+   "file": "chunks/-494_1442.glb",
+   "tris": 1,
+   "kb": 1,
+   "inst": "chunks/-494_1442.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -493,
+   "z": 1413,
+   "file": "chunks/-493_1413.glb",
+   "tris": 519,
+   "kb": 38,
+   "inst": "chunks/-493_1413.json",
+   "trees": 18,
+   "details": 115,
+   "props": 26
+  },
+  {
+   "x": -493,
+   "z": 1414,
+   "file": "chunks/-493_1414.glb",
+   "tris": 2794,
+   "kb": 176,
+   "inst": "chunks/-493_1414.json",
+   "trees": 95,
+   "details": 694,
+   "props": 50
+  },
+  {
+   "x": -493,
+   "z": 1415,
+   "file": "chunks/-493_1415.glb",
+   "tris": 2451,
+   "kb": 153,
+   "inst": "chunks/-493_1415.json",
+   "trees": 146,
+   "details": 477,
+   "props": 44
+  },
+  {
+   "x": -493,
+   "z": 1416,
+   "file": "chunks/-493_1416.glb",
+   "tris": 6939,
+   "kb": 428,
+   "inst": "chunks/-493_1416.json",
+   "trees": 225,
+   "details": 801,
+   "props": 87
+  },
+  {
+   "x": -493,
+   "z": 1417,
+   "file": "chunks/-493_1417.glb",
+   "tris": 11676,
+   "kb": 727,
+   "inst": "chunks/-493_1417.json",
+   "trees": 162,
+   "details": 1368,
+   "props": 143
+  },
+  {
+   "x": -493,
+   "z": 1418,
+   "file": "chunks/-493_1418.glb",
+   "tris": 10928,
+   "kb": 681,
+   "inst": "chunks/-493_1418.json",
+   "trees": 233,
+   "details": 1700,
+   "props": 118
+  },
+  {
+   "x": -493,
+   "z": 1431,
+   "file": "chunks/-493_1431.glb",
+   "tris": 32,
+   "kb": 4
+  },
+  {
+   "x": -493,
+   "z": 1435,
+   "file": "chunks/-493_1435.glb",
+   "tris": 3205,
+   "kb": 203,
+   "inst": "chunks/-493_1435.json",
+   "trees": 173,
+   "details": 82,
+   "props": 62
+  },
+  {
+   "x": -493,
+   "z": 1436,
+   "file": "chunks/-493_1436.glb",
+   "tris": 5682,
+   "kb": 345,
+   "inst": "chunks/-493_1436.json",
+   "trees": 535,
+   "details": 123,
+   "props": 100
+  },
+  {
+   "x": -493,
+   "z": 1437,
+   "file": "chunks/-493_1437.glb",
+   "tris": 5609,
+   "kb": 339,
+   "inst": "chunks/-493_1437.json",
+   "trees": 523,
+   "details": 120,
+   "props": 107
+  },
+  {
+   "x": -493,
+   "z": 1438,
+   "file": "chunks/-493_1438.glb",
+   "tris": 5483,
+   "kb": 344,
+   "inst": "chunks/-493_1438.json",
+   "trees": 477,
+   "details": 179,
+   "props": 80
+  },
+  {
+   "x": -493,
+   "z": 1439,
+   "file": "chunks/-493_1439.glb",
+   "tris": 5133,
+   "kb": 321,
+   "inst": "chunks/-493_1439.json",
+   "trees": 470,
+   "details": 425,
+   "props": 101
+  },
+  {
+   "x": -493,
+   "z": 1440,
+   "file": "chunks/-493_1440.glb",
+   "tris": 7157,
+   "kb": 445,
+   "inst": "chunks/-493_1440.json",
+   "trees": 575,
+   "details": 168,
+   "props": 110
+  },
+  {
+   "x": -493,
+   "z": 1441,
+   "file": "chunks/-493_1441.glb",
+   "tris": 9738,
+   "kb": 593,
+   "inst": "chunks/-493_1441.json",
+   "trees": 908,
+   "details": 193,
+   "props": 117
+  },
+  {
+   "x": -493,
+   "z": 1442,
+   "file": "chunks/-493_1442.glb",
+   "tris": 1204,
+   "kb": 77,
+   "inst": "chunks/-493_1442.json",
+   "trees": 151,
+   "details": 12,
+   "props": 11
+  },
+  {
+   "x": -493,
+   "z": 1443,
+   "file": "chunks/-493_1443.glb",
+   "tris": 178,
+   "kb": 14,
+   "inst": "chunks/-493_1443.json",
+   "trees": 500,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -492,
+   "z": 1435,
+   "file": "chunks/-492_1435.glb",
+   "tris": 2300,
+   "kb": 142,
+   "inst": "chunks/-492_1435.json",
+   "trees": 392,
+   "details": 33,
+   "props": 27
+  },
+  {
+   "x": -492,
+   "z": 1436,
+   "file": "chunks/-492_1436.glb",
+   "tris": 5310,
+   "kb": 328,
+   "inst": "chunks/-492_1436.json",
+   "trees": 1374,
+   "details": 113,
+   "props": 79
+  },
+  {
+   "x": -492,
+   "z": 1437,
+   "file": "chunks/-492_1437.glb",
+   "tris": 7395,
+   "kb": 456,
+   "inst": "chunks/-492_1437.json",
+   "trees": 593,
+   "details": 156,
+   "props": 183
+  },
+  {
+   "x": -492,
+   "z": 1438,
+   "file": "chunks/-492_1438.glb",
+   "tris": 5337,
+   "kb": 333,
+   "inst": "chunks/-492_1438.json",
+   "trees": 378,
+   "details": 209,
+   "props": 71
+  },
+  {
+   "x": -492,
+   "z": 1439,
+   "file": "chunks/-492_1439.glb",
+   "tris": 4815,
+   "kb": 303,
+   "inst": "chunks/-492_1439.json",
+   "trees": 461,
+   "details": 119,
+   "props": 70
+  },
+  {
+   "x": -492,
+   "z": 1440,
+   "file": "chunks/-492_1440.glb",
+   "tris": 5763,
+   "kb": 357,
+   "inst": "chunks/-492_1440.json",
+   "trees": 531,
+   "details": 125,
+   "props": 85
+  },
+  {
+   "x": -492,
+   "z": 1441,
+   "file": "chunks/-492_1441.glb",
+   "tris": 5353,
+   "kb": 336,
+   "inst": "chunks/-492_1441.json",
+   "trees": 540,
+   "details": 125,
+   "props": 87
+  },
+  {
+   "x": -492,
+   "z": 1442,
+   "file": "chunks/-492_1442.glb",
+   "tris": 4982,
+   "kb": 309,
+   "inst": "chunks/-492_1442.json",
+   "trees": 398,
+   "details": 94,
+   "props": 113
+  },
+  {
+   "x": -492,
+   "z": 1443,
+   "file": "chunks/-492_1443.glb",
+   "tris": 1557,
+   "kb": 98,
+   "inst": "chunks/-492_1443.json",
+   "trees": 351,
+   "details": 26,
+   "props": 44
+  },
+  {
+   "x": -491,
+   "z": 1435,
+   "file": "chunks/-491_1435.glb",
+   "tris": 2683,
+   "kb": 171,
+   "inst": "chunks/-491_1435.json",
+   "trees": 197,
+   "details": 88,
+   "props": 49
+  },
+  {
+   "x": -491,
+   "z": 1436,
+   "file": "chunks/-491_1436.glb",
+   "tris": 4690,
+   "kb": 293,
+   "inst": "chunks/-491_1436.json",
+   "trees": 428,
+   "details": 111,
+   "props": 103
+  },
+  {
+   "x": -491,
+   "z": 1437,
+   "file": "chunks/-491_1437.glb",
+   "tris": 7759,
+   "kb": 484,
+   "inst": "chunks/-491_1437.json",
+   "trees": 527,
+   "details": 196,
+   "props": 132
+  },
+  {
+   "x": -491,
+   "z": 1438,
+   "file": "chunks/-491_1438.glb",
+   "tris": 6495,
+   "kb": 405,
+   "inst": "chunks/-491_1438.json",
+   "trees": 452,
+   "details": 160,
+   "props": 96
+  },
+  {
+   "x": -491,
+   "z": 1439,
+   "file": "chunks/-491_1439.glb",
+   "tris": 5992,
+   "kb": 376,
+   "inst": "chunks/-491_1439.json",
+   "trees": 580,
+   "details": 154,
+   "props": 82
+  },
+  {
+   "x": -491,
+   "z": 1440,
+   "file": "chunks/-491_1440.glb",
+   "tris": 5485,
+   "kb": 343,
+   "inst": "chunks/-491_1440.json",
+   "trees": 1218,
+   "details": 119,
+   "props": 66
+  },
+  {
+   "x": -491,
+   "z": 1441,
+   "file": "chunks/-491_1441.glb",
+   "tris": 5227,
+   "kb": 319,
+   "inst": "chunks/-491_1441.json",
+   "trees": 1149,
+   "details": 110,
+   "props": 122
+  },
+  {
+   "x": -491,
+   "z": 1442,
+   "file": "chunks/-491_1442.glb",
+   "tris": 4459,
+   "kb": 280,
+   "inst": "chunks/-491_1442.json",
+   "trees": 477,
+   "details": 104,
+   "props": 81
+  },
+  {
+   "x": -491,
+   "z": 1443,
+   "file": "chunks/-491_1443.glb",
+   "tris": 2636,
+   "kb": 166,
+   "inst": "chunks/-491_1443.json",
+   "trees": 718,
+   "details": 47,
+   "props": 75
+  },
+  {
+   "x": -491,
+   "z": 1444,
+   "file": "chunks/-491_1444.glb",
+   "tris": 120,
+   "kb": 15,
+   "inst": "chunks/-491_1444.json",
+   "trees": 17,
+   "details": 1,
+   "props": 3
+  },
+  {
+   "x": -490,
+   "z": 1435,
+   "file": "chunks/-490_1435.glb",
+   "tris": 2581,
+   "kb": 164,
+   "inst": "chunks/-490_1435.json",
+   "trees": 228,
+   "details": 86,
+   "props": 34
+  },
+  {
+   "x": -490,
+   "z": 1436,
+   "file": "chunks/-490_1436.glb",
+   "tris": 6629,
+   "kb": 410,
+   "inst": "chunks/-490_1436.json",
+   "trees": 1035,
+   "details": 191,
+   "props": 91
+  },
+  {
+   "x": -490,
+   "z": 1437,
+   "file": "chunks/-490_1437.glb",
+   "tris": 4834,
+   "kb": 302,
+   "inst": "chunks/-490_1437.json",
+   "trees": 467,
+   "details": 119,
+   "props": 76
+  },
+  {
+   "x": -490,
+   "z": 1438,
+   "file": "chunks/-490_1438.glb",
+   "tris": 4311,
+   "kb": 267,
+   "inst": "chunks/-490_1438.json",
+   "trees": 324,
+   "details": 75,
+   "props": 53
+  },
+  {
+   "x": -490,
+   "z": 1439,
+   "file": "chunks/-490_1439.glb",
+   "tris": 4357,
+   "kb": 261,
+   "inst": "chunks/-490_1439.json",
+   "trees": 323,
+   "details": 83,
+   "props": 103
+  },
+  {
+   "x": -490,
+   "z": 1440,
+   "file": "chunks/-490_1440.glb",
+   "tris": 3727,
+   "kb": 230,
+   "inst": "chunks/-490_1440.json",
+   "trees": 1118,
+   "details": 101,
+   "props": 92
+  },
+  {
+   "x": -490,
+   "z": 1441,
+   "file": "chunks/-490_1441.glb",
+   "tris": 3871,
+   "kb": 243,
+   "inst": "chunks/-490_1441.json",
+   "trees": 724,
+   "details": 98,
+   "props": 63
+  },
+  {
+   "x": -490,
+   "z": 1442,
+   "file": "chunks/-490_1442.glb",
+   "tris": 3641,
+   "kb": 229,
+   "inst": "chunks/-490_1442.json",
+   "trees": 512,
+   "details": 148,
+   "props": 73
+  },
+  {
+   "x": -490,
+   "z": 1443,
+   "file": "chunks/-490_1443.glb",
+   "tris": 4097,
+   "kb": 258,
+   "inst": "chunks/-490_1443.json",
+   "trees": 1074,
+   "details": 136,
+   "props": 54
+  },
+  {
+   "x": -490,
+   "z": 1444,
+   "file": "chunks/-490_1444.glb",
+   "tris": 167,
+   "kb": 18,
+   "inst": "chunks/-490_1444.json",
+   "trees": 74,
+   "details": 1,
+   "props": 0
+  },
+  {
+   "x": -489,
+   "z": 1435,
+   "file": "chunks/-489_1435.glb",
+   "tris": 1132,
+   "kb": 75,
+   "inst": "chunks/-489_1435.json",
+   "trees": 196,
+   "details": 21,
+   "props": 25
+  },
+  {
+   "x": -489,
+   "z": 1436,
+   "file": "chunks/-489_1436.glb",
+   "tris": 6182,
+   "kb": 380,
+   "inst": "chunks/-489_1436.json",
+   "trees": 491,
+   "details": 443,
+   "props": 78
+  },
+  {
+   "x": -489,
+   "z": 1437,
+   "file": "chunks/-489_1437.glb",
+   "tris": 8457,
+   "kb": 528,
+   "inst": "chunks/-489_1437.json",
+   "trees": 777,
+   "details": 481,
+   "props": 97
+  },
+  {
+   "x": -489,
+   "z": 1438,
+   "file": "chunks/-489_1438.glb",
+   "tris": 3443,
+   "kb": 214,
+   "inst": "chunks/-489_1438.json",
+   "trees": 451,
+   "details": 68,
+   "props": 63
+  },
+  {
+   "x": -489,
+   "z": 1439,
+   "file": "chunks/-489_1439.glb",
+   "tris": 3824,
+   "kb": 236,
+   "inst": "chunks/-489_1439.json",
+   "trees": 336,
+   "details": 81,
+   "props": 73
+  },
+  {
+   "x": -489,
+   "z": 1440,
+   "file": "chunks/-489_1440.glb",
+   "tris": 4226,
+   "kb": 268,
+   "inst": "chunks/-489_1440.json",
+   "trees": 399,
+   "details": 174,
+   "props": 78
+  },
+  {
+   "x": -489,
+   "z": 1441,
+   "file": "chunks/-489_1441.glb",
+   "tris": 4247,
+   "kb": 267,
+   "inst": "chunks/-489_1441.json",
+   "trees": 730,
+   "details": 132,
+   "props": 98
+  },
+  {
+   "x": -489,
+   "z": 1442,
+   "file": "chunks/-489_1442.glb",
+   "tris": 4418,
+   "kb": 278,
+   "inst": "chunks/-489_1442.json",
+   "trees": 897,
+   "details": 121,
+   "props": 88
+  },
+  {
+   "x": -489,
+   "z": 1443,
+   "file": "chunks/-489_1443.glb",
+   "tris": 4254,
+   "kb": 264,
+   "inst": "chunks/-489_1443.json",
+   "trees": 1564,
+   "details": 161,
+   "props": 71
+  },
+  {
+   "x": -489,
+   "z": 1444,
+   "file": "chunks/-489_1444.glb",
+   "tris": 213,
+   "kb": 20,
+   "inst": "chunks/-489_1444.json",
+   "trees": 46,
+   "details": 3,
+   "props": 2
+  },
+  {
+   "x": -488,
+   "z": 1435,
+   "file": "chunks/-488_1435.glb",
+   "tris": 2445,
+   "kb": 157,
+   "inst": "chunks/-488_1435.json",
+   "trees": 222,
+   "details": 61,
+   "props": 27
+  },
+  {
+   "x": -488,
+   "z": 1436,
+   "file": "chunks/-488_1436.glb",
+   "tris": 7129,
+   "kb": 434,
+   "inst": "chunks/-488_1436.json",
+   "trees": 542,
+   "details": 391,
+   "props": 70
+  },
+  {
+   "x": -488,
+   "z": 1437,
+   "file": "chunks/-488_1437.glb",
+   "tris": 5257,
+   "kb": 329,
+   "inst": "chunks/-488_1437.json",
+   "trees": 475,
+   "details": 209,
+   "props": 107
+  },
+  {
+   "x": -488,
+   "z": 1438,
+   "file": "chunks/-488_1438.glb",
+   "tris": 3961,
+   "kb": 243,
+   "inst": "chunks/-488_1438.json",
+   "trees": 465,
+   "details": 90,
+   "props": 80
+  },
+  {
+   "x": -488,
+   "z": 1439,
+   "file": "chunks/-488_1439.glb",
+   "tris": 4138,
+   "kb": 260,
+   "inst": "chunks/-488_1439.json",
+   "trees": 422,
+   "details": 96,
+   "props": 70
+  },
+  {
+   "x": -488,
+   "z": 1440,
+   "file": "chunks/-488_1440.glb",
+   "tris": 5662,
+   "kb": 354,
+   "inst": "chunks/-488_1440.json",
+   "trees": 542,
+   "details": 141,
+   "props": 128
+  },
+  {
+   "x": -488,
+   "z": 1441,
+   "file": "chunks/-488_1441.glb",
+   "tris": 3987,
+   "kb": 253,
+   "inst": "chunks/-488_1441.json",
+   "trees": 615,
+   "details": 89,
+   "props": 87
+  },
+  {
+   "x": -488,
+   "z": 1442,
+   "file": "chunks/-488_1442.glb",
+   "tris": 2948,
+   "kb": 187,
+   "inst": "chunks/-488_1442.json",
+   "trees": 1340,
+   "details": 78,
+   "props": 82
+  },
+  {
+   "x": -488,
+   "z": 1443,
+   "file": "chunks/-488_1443.glb",
+   "tris": 1115,
+   "kb": 74,
+   "inst": "chunks/-488_1443.json",
+   "trees": 482,
+   "details": 18,
+   "props": 37
+  },
+  {
+   "x": -488,
+   "z": 1444,
+   "file": "chunks/-488_1444.glb",
+   "tris": 62,
+   "kb": 9,
+   "inst": "chunks/-488_1444.json",
+   "trees": 11,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -487,
+   "z": 1435,
+   "file": "chunks/-487_1435.glb",
+   "tris": 561,
+   "kb": 41,
+   "inst": "chunks/-487_1435.json",
+   "trees": 45,
+   "details": 13,
+   "props": 5
+  },
+  {
+   "x": -487,
+   "z": 1436,
+   "file": "chunks/-487_1436.glb",
+   "tris": 4873,
+   "kb": 304,
+   "inst": "chunks/-487_1436.json",
+   "trees": 213,
+   "details": 739,
+   "props": 45
+  },
+  {
+   "x": -487,
+   "z": 1437,
+   "file": "chunks/-487_1437.glb",
+   "tris": 1995,
+   "kb": 122,
+   "inst": "chunks/-487_1437.json",
+   "trees": 201,
+   "details": 55,
+   "props": 42
+  },
+  {
+   "x": -487,
+   "z": 1438,
+   "file": "chunks/-487_1438.glb",
+   "tris": 1985,
+   "kb": 128,
+   "inst": "chunks/-487_1438.json",
+   "trees": 188,
+   "details": 46,
+   "props": 31
+  },
+  {
+   "x": -487,
+   "z": 1439,
+   "file": "chunks/-487_1439.glb",
+   "tris": 2528,
+   "kb": 162,
+   "inst": "chunks/-487_1439.json",
+   "trees": 186,
+   "details": 280,
+   "props": 27
+  },
+  {
+   "x": -487,
+   "z": 1440,
+   "file": "chunks/-487_1440.glb",
+   "tris": 1783,
+   "kb": 117,
+   "inst": "chunks/-487_1440.json",
+   "trees": 179,
+   "details": 164,
+   "props": 27
+  },
+  {
+   "x": -487,
+   "z": 1441,
+   "file": "chunks/-487_1441.glb",
+   "tris": 1170,
+   "kb": 79,
+   "inst": "chunks/-487_1441.json",
+   "trees": 239,
+   "details": 24,
+   "props": 47
+  },
+  {
+   "x": -487,
+   "z": 1442,
+   "file": "chunks/-487_1442.glb",
+   "tris": 703,
+   "kb": 50,
+   "inst": "chunks/-487_1442.json",
+   "trees": 464,
+   "details": 34,
+   "props": 17
+  },
+  {
+   "x": -487,
+   "z": 1443,
+   "file": "chunks/-487_1443.glb",
+   "tris": 22,
+   "kb": 5
+  },
+  {
+   "x": -473,
+   "z": 1404,
+   "file": "chunks/-473_1404.glb",
+   "tris": 723,
+   "kb": 49,
+   "inst": "chunks/-473_1404.json",
+   "trees": 35,
+   "details": 81,
+   "props": 27
+  },
+  {
+   "x": -473,
+   "z": 1405,
+   "file": "chunks/-473_1405.glb",
+   "tris": 803,
+   "kb": 54,
+   "inst": "chunks/-473_1405.json",
+   "trees": 158,
+   "details": 87,
+   "props": 21
+  },
+  {
+   "x": -473,
+   "z": 1406,
+   "file": "chunks/-473_1406.glb",
+   "tris": 898,
+   "kb": 62,
+   "inst": "chunks/-473_1406.json",
+   "trees": 691,
+   "details": 238,
+   "props": 15
+  },
+  {
+   "x": -473,
+   "z": 1407,
+   "file": "chunks/-473_1407.glb",
+   "tris": 1063,
+   "kb": 71,
+   "inst": "chunks/-473_1407.json",
+   "trees": 34,
+   "details": 87,
+   "props": 11
+  },
+  {
+   "x": -473,
+   "z": 1411,
+   "file": "chunks/-473_1411.glb",
+   "tris": 23,
+   "kb": 2,
+   "inst": "chunks/-473_1411.json",
+   "trees": 232,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -473,
+   "z": 1412,
+   "file": "chunks/-473_1412.glb",
+   "tris": 397,
+   "kb": 27,
+   "inst": "chunks/-473_1412.json",
+   "trees": 83,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -473,
+   "z": 1413,
+   "file": "chunks/-473_1413.glb",
+   "tris": 288,
+   "kb": 14
+  },
+  {
+   "x": -472,
+   "z": 1403,
+   "file": "chunks/-472_1403.glb",
+   "tris": 98,
+   "kb": 9
+  },
+  {
+   "x": -472,
+   "z": 1404,
+   "file": "chunks/-472_1404.glb",
+   "tris": 2624,
+   "kb": 161,
+   "inst": "chunks/-472_1404.json",
+   "trees": 97,
+   "details": 373,
+   "props": 40
+  },
+  {
+   "x": -472,
+   "z": 1405,
+   "file": "chunks/-472_1405.glb",
+   "tris": 497,
+   "kb": 36,
+   "inst": "chunks/-472_1405.json",
+   "trees": 17,
+   "details": 14,
+   "props": 15
+  },
+  {
+   "x": -472,
+   "z": 1406,
+   "file": "chunks/-472_1406.glb",
+   "tris": 1290,
+   "kb": 83,
+   "inst": "chunks/-472_1406.json",
+   "trees": 46,
+   "details": 114,
+   "props": 25
+  },
+  {
+   "x": -472,
+   "z": 1407,
+   "file": "chunks/-472_1407.glb",
+   "tris": 5461,
+   "kb": 335,
+   "inst": "chunks/-472_1407.json",
+   "trees": 580,
+   "details": 659,
+   "props": 59
+  },
+  {
+   "x": -472,
+   "z": 1408,
+   "file": "chunks/-472_1408.glb",
+   "tris": 32,
+   "kb": 4,
+   "inst": "chunks/-472_1408.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -472,
+   "z": 1411,
+   "file": "chunks/-472_1411.glb",
+   "tris": 294,
+   "kb": 21,
+   "inst": "chunks/-472_1411.json",
+   "trees": 455,
+   "details": 0,
+   "props": 2
+  },
+  {
+   "x": -472,
+   "z": 1412,
+   "file": "chunks/-472_1412.glb",
+   "tris": 514,
+   "kb": 34,
+   "inst": "chunks/-472_1412.json",
+   "trees": 320,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -472,
+   "z": 1413,
+   "file": "chunks/-472_1413.glb",
+   "tris": 5415,
+   "kb": 243,
+   "inst": "chunks/-472_1413.json",
+   "trees": 11,
+   "details": 12,
+   "props": 2
+  },
+  {
+   "x": -471,
+   "z": 1402,
+   "file": "chunks/-471_1402.glb",
+   "tris": 313,
+   "kb": 25,
+   "inst": "chunks/-471_1402.json",
+   "trees": 24,
+   "details": 40,
+   "props": 6
+  },
+  {
+   "x": -471,
+   "z": 1403,
+   "file": "chunks/-471_1403.glb",
+   "tris": 1060,
+   "kb": 67,
+   "inst": "chunks/-471_1403.json",
+   "trees": 117,
+   "details": 41,
+   "props": 43
+  },
+  {
+   "x": -471,
+   "z": 1404,
+   "file": "chunks/-471_1404.glb",
+   "tris": 411,
+   "kb": 29,
+   "inst": "chunks/-471_1404.json",
+   "trees": 11,
+   "details": 0,
+   "props": 18
+  },
+  {
+   "x": -471,
+   "z": 1405,
+   "file": "chunks/-471_1405.glb",
+   "tris": 114,
+   "kb": 12,
+   "inst": "chunks/-471_1405.json",
+   "trees": 185,
+   "details": 0,
+   "props": 2
+  },
+  {
+   "x": -471,
+   "z": 1407,
+   "file": "chunks/-471_1407.glb",
+   "tris": 4320,
+   "kb": 245,
+   "inst": "chunks/-471_1407.json",
+   "trees": 442,
+   "details": 454,
+   "props": 560
+  },
+  {
+   "x": -471,
+   "z": 1408,
+   "file": "chunks/-471_1408.glb",
+   "tris": 1036,
+   "kb": 54,
+   "inst": "chunks/-471_1408.json",
+   "trees": 55,
+   "details": 32,
+   "props": 4
+  },
+  {
+   "x": -471,
+   "z": 1409,
+   "file": "chunks/-471_1409.glb",
+   "tris": 193,
+   "kb": 18,
+   "inst": "chunks/-471_1409.json",
+   "trees": 9,
+   "details": 14,
+   "props": 3
+  },
+  {
+   "x": -471,
+   "z": 1410,
+   "file": "chunks/-471_1410.glb",
+   "tris": 747,
+   "kb": 48,
+   "inst": "chunks/-471_1410.json",
+   "trees": 135,
+   "details": 19,
+   "props": 7
+  },
+  {
+   "x": -471,
+   "z": 1412,
+   "file": "chunks/-471_1412.glb",
+   "tris": 76,
+   "kb": 12,
+   "inst": "chunks/-471_1412.json",
+   "trees": 15,
+   "details": 4,
+   "props": 2
+  },
+  {
+   "x": -471,
+   "z": 1413,
+   "file": "chunks/-471_1413.glb",
+   "tris": 5608,
+   "kb": 244,
+   "inst": "chunks/-471_1413.json",
+   "trees": 7,
+   "details": 0,
+   "props": 1
+  },
+  {
+   "x": -470,
+   "z": 1402,
+   "file": "chunks/-470_1402.glb",
+   "tris": 407,
+   "kb": 30,
+   "inst": "chunks/-470_1402.json",
+   "trees": 25,
+   "details": 6,
+   "props": 24
+  },
+  {
+   "x": -470,
+   "z": 1403,
+   "file": "chunks/-470_1403.glb",
+   "tris": 1949,
+   "kb": 116,
+   "inst": "chunks/-470_1403.json",
+   "trees": 97,
+   "details": 160,
+   "props": 34
+  },
+  {
+   "x": -470,
+   "z": 1404,
+   "file": "chunks/-470_1404.glb",
+   "tris": 2405,
+   "kb": 146,
+   "inst": "chunks/-470_1404.json",
+   "trees": 204,
+   "details": 63,
+   "props": 32
+  },
+  {
+   "x": -470,
+   "z": 1405,
+   "file": "chunks/-470_1405.glb",
+   "tris": 670,
+   "kb": 44,
+   "inst": "chunks/-470_1405.json",
+   "trees": 39,
+   "details": 21,
+   "props": 27
+  },
+  {
+   "x": -470,
+   "z": 1406,
+   "file": "chunks/-470_1406.glb",
+   "tris": 1230,
+   "kb": 77,
+   "inst": "chunks/-470_1406.json",
+   "trees": 136,
+   "details": 125,
+   "props": 76
+  },
+  {
+   "x": -470,
+   "z": 1407,
+   "file": "chunks/-470_1407.glb",
+   "tris": 635,
+   "kb": 43,
+   "inst": "chunks/-470_1407.json",
+   "trees": 74,
+   "details": 33,
+   "props": 99
+  },
+  {
+   "x": -470,
+   "z": 1408,
+   "file": "chunks/-470_1408.glb",
+   "tris": 20,
+   "kb": 3,
+   "inst": "chunks/-470_1408.json",
+   "trees": 2,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -470,
+   "z": 1409,
+   "file": "chunks/-470_1409.glb",
+   "tris": 111,
+   "kb": 8,
+   "inst": "chunks/-470_1409.json",
+   "trees": 3,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -470,
+   "z": 1410,
+   "file": "chunks/-470_1410.glb",
+   "tris": 1612,
+   "kb": 87,
+   "inst": "chunks/-470_1410.json",
+   "trees": 175,
+   "details": 108,
+   "props": 1
+  },
+  {
+   "x": -470,
+   "z": 1411,
+   "file": "chunks/-470_1411.glb",
+   "tris": 333,
+   "kb": 24,
+   "inst": "chunks/-470_1411.json",
+   "trees": 11,
+   "details": 3,
+   "props": 5
+  },
+  {
+   "x": -470,
+   "z": 1413,
+   "file": "chunks/-470_1413.glb",
+   "tris": 1928,
+   "kb": 85,
+   "inst": "chunks/-470_1413.json",
+   "trees": 11,
+   "details": 0,
+   "props": 3
+  },
+  {
+   "x": -469,
+   "z": 1402,
+   "file": null,
+   "tris": 0,
+   "kb": 0,
+   "inst": "chunks/-469_1402.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -469,
+   "z": 1403,
+   "file": "chunks/-469_1403.glb",
+   "tris": 2996,
+   "kb": 183,
+   "inst": "chunks/-469_1403.json",
+   "trees": 145,
+   "details": 680,
+   "props": 54
+  },
+  {
+   "x": -469,
+   "z": 1404,
+   "file": "chunks/-469_1404.glb",
+   "tris": 762,
+   "kb": 49,
+   "inst": "chunks/-469_1404.json",
+   "trees": 517,
+   "details": 26,
+   "props": 11
+  },
+  {
+   "x": -469,
+   "z": 1405,
+   "file": "chunks/-469_1405.glb",
+   "tris": 350,
+   "kb": 28,
+   "inst": "chunks/-469_1405.json",
+   "trees": 273,
+   "details": 1,
+   "props": 92
+  },
+  {
+   "x": -469,
+   "z": 1406,
+   "file": "chunks/-469_1406.glb",
+   "tris": 317,
+   "kb": 22,
+   "inst": "chunks/-469_1406.json",
+   "trees": 9,
+   "details": 39,
+   "props": 3
+  },
+  {
+   "x": -469,
+   "z": 1407,
+   "file": "chunks/-469_1407.glb",
+   "tris": 763,
+   "kb": 46,
+   "inst": "chunks/-469_1407.json",
+   "trees": 243,
+   "details": 53,
+   "props": 4
+  },
+  {
+   "x": -469,
+   "z": 1408,
+   "file": "chunks/-469_1408.glb",
+   "tris": 77,
+   "kb": 9,
+   "inst": "chunks/-469_1408.json",
+   "trees": 0,
+   "details": 3,
+   "props": 0
+  },
+  {
+   "x": -469,
+   "z": 1409,
+   "file": "chunks/-469_1409.glb",
+   "tris": 107,
+   "kb": 8,
+   "inst": "chunks/-469_1409.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -469,
+   "z": 1410,
+   "file": "chunks/-469_1410.glb",
+   "tris": 326,
+   "kb": 20,
+   "inst": "chunks/-469_1410.json",
+   "trees": 5,
+   "details": 12,
+   "props": 0
+  },
+  {
+   "x": -469,
+   "z": 1411,
+   "file": "chunks/-469_1411.glb",
+   "tris": 121,
+   "kb": 9,
+   "inst": "chunks/-469_1411.json",
+   "trees": 22,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -469,
+   "z": 1413,
+   "file": "chunks/-469_1413.glb",
+   "tris": 206,
+   "kb": 19,
+   "inst": "chunks/-469_1413.json",
+   "trees": 13,
+   "details": 5,
+   "props": 11
+  },
+  {
+   "x": -468,
+   "z": 1404,
+   "file": "chunks/-468_1404.glb",
+   "tris": 299,
+   "kb": 21,
+   "inst": "chunks/-468_1404.json",
+   "trees": 209,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -468,
+   "z": 1405,
+   "file": "chunks/-468_1405.glb",
+   "tris": 255,
+   "kb": 22,
+   "inst": "chunks/-468_1405.json",
+   "trees": 8,
+   "details": 8,
+   "props": 1
+  },
+  {
+   "x": -468,
+   "z": 1406,
+   "file": "chunks/-468_1406.glb",
+   "tris": 347,
+   "kb": 24,
+   "inst": "chunks/-468_1406.json",
+   "trees": 13,
+   "details": 20,
+   "props": 1
+  },
+  {
+   "x": -468,
+   "z": 1407,
+   "file": "chunks/-468_1407.glb",
+   "tris": 399,
+   "kb": 25,
+   "inst": "chunks/-468_1407.json",
+   "trees": 212,
+   "details": 33,
+   "props": 1
+  },
+  {
+   "x": -468,
+   "z": 1408,
+   "file": "chunks/-468_1408.glb",
+   "tris": 225,
+   "kb": 14
+  },
+  {
+   "x": -468,
+   "z": 1409,
+   "file": "chunks/-468_1409.glb",
+   "tris": 456,
+   "kb": 22
+  },
+  {
+   "x": -468,
+   "z": 1410,
+   "file": "chunks/-468_1410.glb",
+   "tris": 626,
+   "kb": 36,
+   "inst": "chunks/-468_1410.json",
+   "trees": 5,
+   "details": 73,
+   "props": 4
+  },
+  {
+   "x": -468,
+   "z": 1411,
+   "file": "chunks/-468_1411.glb",
+   "tris": 908,
+   "kb": 58,
+   "inst": "chunks/-468_1411.json",
+   "trees": 1018,
+   "details": 80,
+   "props": 11
+  },
+  {
+   "x": -468,
+   "z": 1412,
+   "file": "chunks/-468_1412.glb",
+   "tris": 408,
+   "kb": 27,
+   "inst": "chunks/-468_1412.json",
+   "trees": 98,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -468,
+   "z": 1413,
+   "file": "chunks/-468_1413.glb",
+   "tris": 8280,
+   "kb": 354,
+   "inst": "chunks/-468_1413.json",
+   "trees": 215,
+   "details": 16,
+   "props": 34
+  },
+  {
+   "x": -468,
+   "z": 1414,
+   "file": "chunks/-468_1414.glb",
+   "tris": 1882,
+   "kb": 79
+  },
+  {
+   "x": -467,
+   "z": 1405,
+   "file": "chunks/-467_1405.glb",
+   "tris": 691,
+   "kb": 47,
+   "inst": "chunks/-467_1405.json",
+   "trees": 18,
+   "details": 25,
+   "props": 3
+  },
+  {
+   "x": -467,
+   "z": 1406,
+   "file": "chunks/-467_1406.glb",
+   "tris": 77,
+   "kb": 8,
+   "inst": "chunks/-467_1406.json",
+   "trees": 8,
+   "details": 69,
+   "props": 1
+  },
+  {
+   "x": -467,
+   "z": 1407,
+   "file": "chunks/-467_1407.glb",
+   "tris": 74,
+   "kb": 10,
+   "inst": "chunks/-467_1407.json",
+   "trees": 8,
+   "details": 2,
+   "props": 0
+  },
+  {
+   "x": -467,
+   "z": 1408,
+   "file": "chunks/-467_1408.glb",
+   "tris": 44,
+   "kb": 6
+  },
+  {
+   "x": -467,
+   "z": 1409,
+   "file": "chunks/-467_1409.glb",
+   "tris": 506,
+   "kb": 24
+  },
+  {
+   "x": -467,
+   "z": 1410,
+   "file": "chunks/-467_1410.glb",
+   "tris": 3366,
+   "kb": 197,
+   "inst": "chunks/-467_1410.json",
+   "trees": 300,
+   "details": 212,
+   "props": 27
+  },
+  {
+   "x": -467,
+   "z": 1411,
+   "file": "chunks/-467_1411.glb",
+   "tris": 976,
+   "kb": 61,
+   "inst": "chunks/-467_1411.json",
+   "trees": 235,
+   "details": 119,
+   "props": 12
+  },
+  {
+   "x": -467,
+   "z": 1412,
+   "file": "chunks/-467_1412.glb",
+   "tris": 360,
+   "kb": 27,
+   "inst": "chunks/-467_1412.json",
+   "trees": 11,
+   "details": 0,
+   "props": 11
+  },
+  {
+   "x": -467,
+   "z": 1413,
+   "file": "chunks/-467_1413.glb",
+   "tris": 2176,
+   "kb": 111,
+   "inst": "chunks/-467_1413.json",
+   "trees": 44,
+   "details": 78,
+   "props": 16
+  },
+  {
+   "x": -466,
+   "z": 1403,
+   "file": "chunks/-466_1403.glb",
+   "tris": 9,
+   "kb": 2,
+   "inst": "chunks/-466_1403.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -466,
+   "z": 1404,
+   "file": "chunks/-466_1404.glb",
+   "tris": 297,
+   "kb": 23,
+   "inst": "chunks/-466_1404.json",
+   "trees": 13,
+   "details": 3,
+   "props": 6
+  },
+  {
+   "x": -466,
+   "z": 1406,
+   "file": "chunks/-466_1406.glb",
+   "tris": 4,
+   "kb": 1
+  },
+  {
+   "x": -466,
+   "z": 1407,
+   "file": "chunks/-466_1407.glb",
+   "tris": 241,
+   "kb": 19,
+   "inst": "chunks/-466_1407.json",
+   "trees": 6,
+   "details": 5,
+   "props": 1
+  },
+  {
+   "x": -466,
+   "z": 1408,
+   "file": "chunks/-466_1408.glb",
+   "tris": 316,
+   "kb": 18
+  },
+  {
+   "x": -466,
+   "z": 1409,
+   "file": "chunks/-466_1409.glb",
+   "tris": 833,
+   "kb": 40,
+   "inst": "chunks/-466_1409.json",
+   "trees": 2,
+   "details": 6,
+   "props": 0
+  },
+  {
+   "x": -466,
+   "z": 1410,
+   "file": "chunks/-466_1410.glb",
+   "tris": 2240,
+   "kb": 130,
+   "inst": "chunks/-466_1410.json",
+   "trees": 756,
+   "details": 70,
+   "props": 22
+  },
+  {
+   "x": -466,
+   "z": 1411,
+   "file": "chunks/-466_1411.glb",
+   "tris": 2092,
+   "kb": 126,
+   "inst": "chunks/-466_1411.json",
+   "trees": 817,
+   "details": 66,
+   "props": 22
+  },
+  {
+   "x": -466,
+   "z": 1412,
+   "file": "chunks/-466_1412.glb",
+   "tris": 362,
+   "kb": 25,
+   "inst": "chunks/-466_1412.json",
+   "trees": 16,
+   "details": 0,
+   "props": 8
+  },
+  {
+   "x": -466,
+   "z": 1413,
+   "file": "chunks/-466_1413.glb",
+   "tris": 1024,
+   "kb": 62,
+   "inst": "chunks/-466_1413.json",
+   "trees": 1469,
+   "details": 13,
+   "props": 25
+  },
+  {
+   "x": -465,
+   "z": 1403,
+   "file": "chunks/-465_1403.glb",
+   "tris": 48,
+   "kb": 7,
+   "inst": "chunks/-465_1403.json",
+   "trees": 2,
+   "details": 1,
+   "props": 0
+  },
+  {
+   "x": -465,
+   "z": 1404,
+   "file": "chunks/-465_1404.glb",
+   "tris": 5,
+   "kb": 1
+  },
+  {
+   "x": -465,
+   "z": 1406,
+   "file": "chunks/-465_1406.glb",
+   "tris": 27,
+   "kb": 5,
+   "inst": "chunks/-465_1406.json",
+   "trees": 8,
+   "details": 1,
+   "props": 0
+  },
+  {
+   "x": -465,
+   "z": 1407,
+   "file": "chunks/-465_1407.glb",
+   "tris": 27,
+   "kb": 6
+  },
+  {
+   "x": -465,
+   "z": 1408,
+   "file": "chunks/-465_1408.glb",
+   "tris": 332,
+   "kb": 18
+  },
+  {
+   "x": -465,
+   "z": 1409,
+   "file": "chunks/-465_1409.glb",
+   "tris": 1457,
+   "kb": 87,
+   "inst": "chunks/-465_1409.json",
+   "trees": 24,
+   "details": 176,
+   "props": 6
+  },
+  {
+   "x": -465,
+   "z": 1410,
+   "file": "chunks/-465_1410.glb",
+   "tris": 592,
+   "kb": 36,
+   "inst": "chunks/-465_1410.json",
+   "trees": 272,
+   "details": 102,
+   "props": 3
+  },
+  {
+   "x": -465,
+   "z": 1411,
+   "file": "chunks/-465_1411.glb",
+   "tris": 51,
+   "kb": 8,
+   "inst": "chunks/-465_1411.json",
+   "trees": 464,
+   "details": 0,
+   "props": 3
+  },
+  {
+   "x": -465,
+   "z": 1413,
+   "file": "chunks/-465_1413.glb",
+   "tris": 551,
+   "kb": 33,
+   "inst": "chunks/-465_1413.json",
+   "trees": 16,
+   "details": 6,
+   "props": 3
+  },
+  {
+   "x": -464,
+   "z": 1405,
+   "file": "chunks/-464_1405.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -464,
+   "z": 1406,
+   "file": "chunks/-464_1406.glb",
+   "tris": 1,
+   "kb": 1
+  },
+  {
+   "x": -464,
+   "z": 1407,
+   "file": "chunks/-464_1407.glb",
+   "tris": 49,
+   "kb": 7
+  },
+  {
+   "x": -464,
+   "z": 1408,
+   "file": "chunks/-464_1408.glb",
+   "tris": 509,
+   "kb": 25
+  },
+  {
+   "x": -464,
+   "z": 1409,
+   "file": "chunks/-464_1409.glb",
+   "tris": 3489,
+   "kb": 166,
+   "inst": "chunks/-464_1409.json",
+   "trees": 1,
+   "details": 24,
+   "props": 0
+  },
+  {
+   "x": -464,
+   "z": 1410,
+   "file": "chunks/-464_1410.glb",
+   "tris": 1874,
+   "kb": 97,
+   "inst": "chunks/-464_1410.json",
+   "trees": 748,
+   "details": 43,
+   "props": 5
+  },
+  {
+   "x": -464,
+   "z": 1411,
+   "file": "chunks/-464_1411.glb",
+   "tris": 78,
+   "kb": 9,
+   "inst": "chunks/-464_1411.json",
+   "trees": 89,
+   "details": 0,
+   "props": 3
+  },
+  {
+   "x": -464,
+   "z": 1413,
+   "file": "chunks/-464_1413.glb",
+   "tris": 3852,
+   "kb": 188,
+   "inst": "chunks/-464_1413.json",
+   "trees": 58,
+   "details": 27,
+   "props": 12
+  },
+  {
+   "x": -463,
+   "z": 1404,
+   "file": "chunks/-463_1404.glb",
+   "tris": 207,
+   "kb": 16,
+   "inst": "chunks/-463_1404.json",
+   "trees": 2,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -463,
+   "z": 1405,
+   "file": "chunks/-463_1405.glb",
+   "tris": 231,
+   "kb": 21,
+   "inst": "chunks/-463_1405.json",
+   "trees": 15,
+   "details": 2,
+   "props": 2
+  },
+  {
+   "x": -463,
+   "z": 1406,
+   "file": "chunks/-463_1406.glb",
+   "tris": 53,
+   "kb": 8,
+   "inst": "chunks/-463_1406.json",
+   "trees": 9,
+   "details": 1,
+   "props": 0
+  },
+  {
+   "x": -463,
+   "z": 1407,
+   "file": "chunks/-463_1407.glb",
+   "tris": 199,
+   "kb": 13
+  },
+  {
+   "x": -463,
+   "z": 1408,
+   "file": "chunks/-463_1408.glb",
+   "tris": 2189,
+   "kb": 94
+  },
+  {
+   "x": -463,
+   "z": 1409,
+   "file": "chunks/-463_1409.glb",
+   "tris": 4479,
+   "kb": 193,
+   "inst": "chunks/-463_1409.json",
+   "trees": 159,
+   "details": 3,
+   "props": 0
+  },
+  {
+   "x": -463,
+   "z": 1410,
+   "file": "chunks/-463_1410.glb",
+   "tris": 1979,
+   "kb": 101,
+   "inst": "chunks/-463_1410.json",
+   "trees": 952,
+   "details": 36,
+   "props": 27
+  },
+  {
+   "x": -463,
+   "z": 1412,
+   "file": "chunks/-463_1412.glb",
+   "tris": 272,
+   "kb": 23,
+   "inst": "chunks/-463_1412.json",
+   "trees": 88,
+   "details": 8,
+   "props": 8
+  },
+  {
+   "x": -463,
+   "z": 1413,
+   "file": "chunks/-463_1413.glb",
+   "tris": 2404,
+   "kb": 131,
+   "inst": "chunks/-463_1413.json",
+   "trees": 77,
+   "details": 40,
+   "props": 36
+  },
+  {
+   "x": -462,
+   "z": 1404,
+   "file": "chunks/-462_1404.glb",
+   "tris": 277,
+   "kb": 22,
+   "inst": "chunks/-462_1404.json",
+   "trees": 135,
+   "details": 0,
+   "props": 7
+  },
+  {
+   "x": -462,
+   "z": 1405,
+   "file": "chunks/-462_1405.glb",
+   "tris": 1254,
+   "kb": 82,
+   "inst": "chunks/-462_1405.json",
+   "trees": 105,
+   "details": 59,
+   "props": 26
+  },
+  {
+   "x": -462,
+   "z": 1406,
+   "file": "chunks/-462_1406.glb",
+   "tris": 113,
+   "kb": 13,
+   "inst": "chunks/-462_1406.json",
+   "trees": 1,
+   "details": 3,
+   "props": 0
+  },
+  {
+   "x": -462,
+   "z": 1407,
+   "file": "chunks/-462_1407.glb",
+   "tris": 157,
+   "kb": 10,
+   "inst": "chunks/-462_1407.json",
+   "trees": 1,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -462,
+   "z": 1408,
+   "file": "chunks/-462_1408.glb",
+   "tris": 159,
+   "kb": 15,
+   "inst": "chunks/-462_1408.json",
+   "trees": 11,
+   "details": 6,
+   "props": 0
+  },
+  {
+   "x": -462,
+   "z": 1409,
+   "file": "chunks/-462_1409.glb",
+   "tris": 25,
+   "kb": 5
+  },
+  {
+   "x": -462,
+   "z": 1410,
+   "file": "chunks/-462_1410.glb",
+   "tris": 539,
+   "kb": 36,
+   "inst": "chunks/-462_1410.json",
+   "trees": 38,
+   "details": 15,
+   "props": 9
+  },
+  {
+   "x": -462,
+   "z": 1411,
+   "file": "chunks/-462_1411.glb",
+   "tris": 326,
+   "kb": 26,
+   "inst": "chunks/-462_1411.json",
+   "trees": 14,
+   "details": 5,
+   "props": 2
+  },
+  {
+   "x": -462,
+   "z": 1412,
+   "file": "chunks/-462_1412.glb",
+   "tris": 242,
+   "kb": 19,
+   "inst": "chunks/-462_1412.json",
+   "trees": 26,
+   "details": 0,
+   "props": 1
+  },
+  {
+   "x": -462,
+   "z": 1413,
+   "file": "chunks/-462_1413.glb",
+   "tris": 146,
+   "kb": 13,
+   "inst": "chunks/-462_1413.json",
+   "trees": 47,
+   "details": 0,
+   "props": 3
+  },
+  {
+   "x": -461,
+   "z": 1402,
+   "file": "chunks/-461_1402.glb",
+   "tris": 33,
+   "kb": 6,
+   "inst": "chunks/-461_1402.json",
+   "trees": 1,
+   "details": 0,
+   "props": 8
+  },
+  {
+   "x": -461,
+   "z": 1403,
+   "file": "chunks/-461_1403.glb",
+   "tris": 392,
+   "kb": 28,
+   "inst": "chunks/-461_1403.json",
+   "trees": 25,
+   "details": 12,
+   "props": 10
+  },
+  {
+   "x": -461,
+   "z": 1404,
+   "file": "chunks/-461_1404.glb",
+   "tris": 446,
+   "kb": 33,
+   "inst": "chunks/-461_1404.json",
+   "trees": 88,
+   "details": 1,
+   "props": 3
+  },
+  {
+   "x": -461,
+   "z": 1405,
+   "file": "chunks/-461_1405.glb",
+   "tris": 31,
+   "kb": 6,
+   "inst": "chunks/-461_1405.json",
+   "trees": 192,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -461,
+   "z": 1406,
+   "file": "chunks/-461_1406.glb",
+   "tris": 152,
+   "kb": 10,
+   "inst": "chunks/-461_1406.json",
+   "trees": 5,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -461,
+   "z": 1407,
+   "file": "chunks/-461_1407.glb",
+   "tris": 113,
+   "kb": 8
+  },
+  {
+   "x": -461,
+   "z": 1408,
+   "file": "chunks/-461_1408.glb",
+   "tris": 10,
+   "kb": 2
+  },
+  {
+   "x": -461,
+   "z": 1409,
+   "file": "chunks/-461_1409.glb",
+   "tris": 53,
+   "kb": 6,
+   "inst": "chunks/-461_1409.json",
+   "trees": 1,
+   "details": 18,
+   "props": 1
+  },
+  {
+   "x": -461,
+   "z": 1410,
+   "file": "chunks/-461_1410.glb",
+   "tris": 483,
+   "kb": 35,
+   "inst": "chunks/-461_1410.json",
+   "trees": 21,
+   "details": 33,
+   "props": 18
+  },
+  {
+   "x": -461,
+   "z": 1411,
+   "file": "chunks/-461_1411.glb",
+   "tris": 655,
+   "kb": 46,
+   "inst": "chunks/-461_1411.json",
+   "trees": 16,
+   "details": 44,
+   "props": 5
+  },
+  {
+   "x": -461,
+   "z": 1412,
+   "file": "chunks/-461_1412.glb",
+   "tris": 319,
+   "kb": 26,
+   "inst": "chunks/-461_1412.json",
+   "trees": 41,
+   "details": 14,
+   "props": 8
+  },
+  {
+   "x": -461,
+   "z": 1413,
+   "file": "chunks/-461_1413.glb",
+   "tris": 351,
+   "kb": 27,
+   "inst": "chunks/-461_1413.json",
+   "trees": 307,
+   "details": 51,
+   "props": 3
+  },
+  {
+   "x": -460,
+   "z": 1402,
+   "file": "chunks/-460_1402.glb",
+   "tris": 67,
+   "kb": 8,
+   "inst": "chunks/-460_1402.json",
+   "trees": 0,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -460,
+   "z": 1403,
+   "file": "chunks/-460_1403.glb",
+   "tris": 483,
+   "kb": 34,
+   "inst": "chunks/-460_1403.json",
+   "trees": 121,
+   "details": 10,
+   "props": 7
+  },
+  {
+   "x": -460,
+   "z": 1404,
+   "file": "chunks/-460_1404.glb",
+   "tris": 5,
+   "kb": 1,
+   "inst": "chunks/-460_1404.json",
+   "trees": 354,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -460,
+   "z": 1405,
+   "file": "chunks/-460_1405.glb",
+   "tris": 6,
+   "kb": 2,
+   "inst": "chunks/-460_1405.json",
+   "trees": 152,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -460,
+   "z": 1406,
+   "file": "chunks/-460_1406.glb",
+   "tris": 14,
+   "kb": 3
+  },
+  {
+   "x": -460,
+   "z": 1407,
+   "file": "chunks/-460_1407.glb",
+   "tris": 2,
+   "kb": 1
+  },
+  {
+   "x": -460,
+   "z": 1410,
+   "file": "chunks/-460_1410.glb",
+   "tris": 743,
+   "kb": 51,
+   "inst": "chunks/-460_1410.json",
+   "trees": 43,
+   "details": 71,
+   "props": 12
+  },
+  {
+   "x": -460,
+   "z": 1411,
+   "file": "chunks/-460_1411.glb",
+   "tris": 82,
+   "kb": 9,
+   "inst": "chunks/-460_1411.json",
+   "trees": 50,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -460,
+   "z": 1412,
+   "file": "chunks/-460_1412.glb",
+   "tris": 375,
+   "kb": 24,
+   "inst": "chunks/-460_1412.json",
+   "trees": 216,
+   "details": 10,
+   "props": 0
+  },
+  {
+   "x": -459,
+   "z": 1403,
+   "file": "chunks/-459_1403.glb",
+   "tris": 477,
+   "kb": 32,
+   "inst": "chunks/-459_1403.json",
+   "trees": 71,
+   "details": 51,
+   "props": 15
+  },
+  {
+   "x": -459,
+   "z": 1404,
+   "file": "chunks/-459_1404.glb",
+   "tris": 27,
+   "kb": 3,
+   "inst": "chunks/-459_1404.json",
+   "trees": 239,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -459,
+   "z": 1405,
+   "file": "chunks/-459_1405.glb",
+   "tris": 30,
+   "kb": 3,
+   "inst": "chunks/-459_1405.json",
+   "trees": 88,
+   "details": 0,
+   "props": 0
+  },
+  {
+   "x": -459,
+   "z": 1406,
+   "file": "chunks/-459_1406.glb",
+   "tris": 647,
+   "kb": 41,
+   "inst": "chunks/-459_1406.json",
+   "trees": 23,
+   "details": 68,
+   "props": 16
+  },
+  {
+   "x": -459,
+   "z": 1407,
+   "file": "chunks/-459_1407.glb",
+   "tris": 351,
+   "kb": 27,
+   "inst": "chunks/-459_1407.json",
+   "trees": 24,
+   "details": 31,
+   "props": 13
+  },
+  {
+   "x": -459,
+   "z": 1408,
+   "file": "chunks/-459_1408.glb",
+   "tris": 104,
+   "kb": 11,
+   "inst": "chunks/-459_1408.json",
+   "trees": 101,
+   "details": 0,
+   "props": 2
+  },
+  {
+   "x": -459,
+   "z": 1409,
+   "file": "chunks/-459_1409.glb",
+   "tris": 482,
+   "kb": 35,
+   "inst": "chunks/-459_1409.json",
+   "trees": 14,
+   "details": 1,
+   "props": 13
+  }
+ ],
+ "tiles": [
+  {
+   "x": -127,
+   "z": 353,
+   "file": "tiles/-127_353.glb",
+   "city": "karachi",
+   "tris": 446
+  },
+  {
+   "x": -127,
+   "z": 354,
+   "file": "tiles/-127_354.glb",
+   "city": "karachi",
+   "tris": 2659
+  },
+  {
+   "x": -127,
+   "z": 355,
+   "file": "tiles/-127_355.glb",
+   "city": "karachi",
+   "tris": 1768
+  },
+  {
+   "x": -127,
+   "z": 356,
+   "file": "tiles/-127_356.glb",
+   "city": "karachi",
+   "tris": 1077
+  },
+  {
+   "x": -127,
+   "z": 357,
+   "file": "tiles/-127_357.glb",
+   "city": "karachi",
+   "tris": 844
+  },
+  {
+   "x": -127,
+   "z": 358,
+   "file": "tiles/-127_358.glb",
+   "city": "karachi",
+   "tris": 1024
+  },
+  {
+   "x": -127,
+   "z": 359,
+   "file": "tiles/-127_359.glb",
+   "city": "karachi",
+   "tris": 283
+  },
+  {
+   "x": -126,
+   "z": 352,
+   "file": "tiles/-126_352.glb",
+   "city": "karachi",
+   "tris": 213
+  },
+  {
+   "x": -126,
+   "z": 353,
+   "file": "tiles/-126_353.glb",
+   "city": "karachi",
+   "tris": 3352
+  },
+  {
+   "x": -126,
+   "z": 354,
+   "file": "tiles/-126_354.glb",
+   "city": "karachi",
+   "tris": 1820
+  },
+  {
+   "x": -126,
+   "z": 355,
+   "file": "tiles/-126_355.glb",
+   "city": "karachi",
+   "tris": 295
+  },
+  {
+   "x": -126,
+   "z": 356,
+   "file": "tiles/-126_356.glb",
+   "city": "karachi",
+   "tris": 1084
+  },
+  {
+   "x": -126,
+   "z": 357,
+   "file": "tiles/-126_357.glb",
+   "city": "karachi",
+   "tris": 3424
+  },
+  {
+   "x": -126,
+   "z": 358,
+   "file": "tiles/-126_358.glb",
+   "city": "karachi",
+   "tris": 971
+  },
+  {
+   "x": -126,
+   "z": 359,
+   "file": "tiles/-126_359.glb",
+   "city": "karachi",
+   "tris": 593
+  },
+  {
+   "x": -126,
+   "z": 360,
+   "file": "tiles/-126_360.glb",
+   "city": "karachi",
+   "tris": 1
+  },
+  {
+   "x": -125,
+   "z": 352,
+   "file": "tiles/-125_352.glb",
+   "city": "karachi",
+   "tris": 561
+  },
+  {
+   "x": -125,
+   "z": 353,
+   "file": "tiles/-125_353.glb",
+   "city": "karachi",
+   "tris": 1674
+  },
+  {
+   "x": -125,
+   "z": 354,
+   "file": "tiles/-125_354.glb",
+   "city": "karachi",
+   "tris": 714
+  },
+  {
+   "x": -125,
+   "z": 355,
+   "file": "tiles/-125_355.glb",
+   "city": "karachi",
+   "tris": 12
+  },
+  {
+   "x": -125,
+   "z": 356,
+   "file": "tiles/-125_356.glb",
+   "city": "karachi",
+   "tris": 1906
+  },
+  {
+   "x": -125,
+   "z": 357,
+   "file": "tiles/-125_357.glb",
+   "city": "karachi",
+   "tris": 1004
+  },
+  {
+   "x": -125,
+   "z": 358,
+   "file": "tiles/-125_358.glb",
+   "city": "karachi",
+   "tris": 549
+  },
+  {
+   "x": -125,
+   "z": 359,
+   "file": "tiles/-125_359.glb",
+   "city": "karachi",
+   "tris": 791
+  },
+  {
+   "x": -125,
+   "z": 360,
+   "file": "tiles/-125_360.glb",
+   "city": "karachi",
+   "tris": 3
+  },
+  {
+   "x": -125,
+   "z": 361,
+   "file": "tiles/-125_361.glb",
+   "city": "karachi",
+   "tris": 1
+  },
+  {
+   "x": -124,
+   "z": 351,
+   "file": "tiles/-124_351.glb",
+   "city": "karachi",
+   "tris": 133
+  },
+  {
+   "x": -124,
+   "z": 352,
+   "file": "tiles/-124_352.glb",
+   "city": "karachi",
+   "tris": 1858
+  },
+  {
+   "x": -124,
+   "z": 353,
+   "file": "tiles/-124_353.glb",
+   "city": "karachi",
+   "tris": 795
+  },
+  {
+   "x": -124,
+   "z": 354,
+   "file": "tiles/-124_354.glb",
+   "city": "karachi",
+   "tris": 1240
+  },
+  {
+   "x": -124,
+   "z": 355,
+   "file": "tiles/-124_355.glb",
+   "city": "karachi",
+   "tris": 2168
+  },
+  {
+   "x": -124,
+   "z": 356,
+   "file": "tiles/-124_356.glb",
+   "city": "karachi",
+   "tris": 366
+  },
+  {
+   "x": -124,
+   "z": 357,
+   "file": "tiles/-124_357.glb",
+   "city": "karachi",
+   "tris": 1334
+  },
+  {
+   "x": -124,
+   "z": 358,
+   "file": "tiles/-124_358.glb",
+   "city": "karachi",
+   "tris": 849
+  },
+  {
+   "x": -124,
+   "z": 359,
+   "file": "tiles/-124_359.glb",
+   "city": "karachi",
+   "tris": 264
+  },
+  {
+   "x": -124,
+   "z": 360,
+   "file": "tiles/-124_360.glb",
+   "city": "karachi",
+   "tris": 850
+  },
+  {
+   "x": -124,
+   "z": 361,
+   "file": "tiles/-124_361.glb",
+   "city": "karachi",
+   "tris": 97
+  },
+  {
+   "x": -123,
+   "z": 351,
+   "file": "tiles/-123_351.glb",
+   "city": "karachi",
+   "tris": 1302
+  },
+  {
+   "x": -123,
+   "z": 352,
+   "file": "tiles/-123_352.glb",
+   "city": "karachi",
+   "tris": 1611
+  },
+  {
+   "x": -123,
+   "z": 353,
+   "file": "tiles/-123_353.glb",
+   "city": "karachi",
+   "tris": 3561
+  },
+  {
+   "x": -123,
+   "z": 354,
+   "file": "tiles/-123_354.glb",
+   "city": "karachi",
+   "tris": 1831
+  },
+  {
+   "x": -123,
+   "z": 355,
+   "file": "tiles/-123_355.glb",
+   "city": "karachi",
+   "tris": 1764
+  },
+  {
+   "x": -123,
+   "z": 356,
+   "file": "tiles/-123_356.glb",
+   "city": "karachi",
+   "tris": 1239
+  },
+  {
+   "x": -123,
+   "z": 357,
+   "file": "tiles/-123_357.glb",
+   "city": "karachi",
+   "tris": 1054
+  },
+  {
+   "x": -123,
+   "z": 358,
+   "file": "tiles/-123_358.glb",
+   "city": "karachi",
+   "tris": 1091
+  },
+  {
+   "x": -123,
+   "z": 360,
+   "file": "tiles/-123_360.glb",
+   "city": "karachi",
+   "tris": 175
+  },
+  {
+   "x": -123,
+   "z": 361,
+   "file": "tiles/-123_361.glb",
+   "city": "karachi",
+   "tris": 1399
+  },
+  {
+   "x": -122,
+   "z": 351,
+   "file": "tiles/-122_351.glb",
+   "city": "karachi",
+   "tris": 1887
+  },
+  {
+   "x": -122,
+   "z": 352,
+   "file": "tiles/-122_352.glb",
+   "city": "karachi",
+   "tris": 2435
+  },
+  {
+   "x": -122,
+   "z": 353,
+   "file": "tiles/-122_353.glb",
+   "city": "karachi",
+   "tris": 2175
+  },
+  {
+   "x": -122,
+   "z": 354,
+   "file": "tiles/-122_354.glb",
+   "city": "karachi",
+   "tris": 2391
+  },
+  {
+   "x": -122,
+   "z": 355,
+   "file": "tiles/-122_355.glb",
+   "city": "karachi",
+   "tris": 776
+  },
+  {
+   "x": -122,
+   "z": 356,
+   "file": "tiles/-122_356.glb",
+   "city": "karachi",
+   "tris": 559
+  },
+  {
+   "x": -122,
+   "z": 357,
+   "file": "tiles/-122_357.glb",
+   "city": "karachi",
+   "tris": 2247
+  },
+  {
+   "x": -122,
+   "z": 358,
+   "file": "tiles/-122_358.glb",
+   "city": "karachi",
+   "tris": 1777
+  },
+  {
+   "x": -122,
+   "z": 359,
+   "file": "tiles/-122_359.glb",
+   "city": "karachi",
+   "tris": 1671
+  },
+  {
+   "x": -122,
+   "z": 360,
+   "file": "tiles/-122_360.glb",
+   "city": "karachi",
+   "tris": 334
+  },
+  {
+   "x": -122,
+   "z": 361,
+   "file": "tiles/-122_361.glb",
+   "city": "karachi",
+   "tris": 241
+  },
+  {
+   "x": -121,
+   "z": 350,
+   "file": "tiles/-121_350.glb",
+   "city": "karachi",
+   "tris": 229
+  },
+  {
+   "x": -121,
+   "z": 351,
+   "file": "tiles/-121_351.glb",
+   "city": "karachi",
+   "tris": 1029
+  },
+  {
+   "x": -121,
+   "z": 352,
+   "file": "tiles/-121_352.glb",
+   "city": "karachi",
+   "tris": 613
+  },
+  {
+   "x": -121,
+   "z": 353,
+   "file": "tiles/-121_353.glb",
+   "city": "karachi",
+   "tris": 1176
+  },
+  {
+   "x": -121,
+   "z": 354,
+   "file": "tiles/-121_354.glb",
+   "city": "karachi",
+   "tris": 1458
+  },
+  {
+   "x": -121,
+   "z": 355,
+   "file": "tiles/-121_355.glb",
+   "city": "karachi",
+   "tris": 2173
+  },
+  {
+   "x": -121,
+   "z": 356,
+   "file": "tiles/-121_356.glb",
+   "city": "karachi",
+   "tris": 1557
+  },
+  {
+   "x": -121,
+   "z": 357,
+   "file": "tiles/-121_357.glb",
+   "city": "karachi",
+   "tris": 2247
+  },
+  {
+   "x": -121,
+   "z": 358,
+   "file": "tiles/-121_358.glb",
+   "city": "karachi",
+   "tris": 3834
+  },
+  {
+   "x": -121,
+   "z": 359,
+   "file": "tiles/-121_359.glb",
+   "city": "karachi",
+   "tris": 1319
+  },
+  {
+   "x": -121,
+   "z": 360,
+   "file": "tiles/-121_360.glb",
+   "city": "karachi",
+   "tris": 1041
+  },
+  {
+   "x": -121,
+   "z": 361,
+   "file": "tiles/-121_361.glb",
+   "city": "karachi",
+   "tris": 43
+  },
+  {
+   "x": -120,
+   "z": 350,
+   "file": "tiles/-120_350.glb",
+   "city": "karachi",
+   "tris": 2144
+  },
+  {
+   "x": -120,
+   "z": 351,
+   "file": "tiles/-120_351.glb",
+   "city": "karachi",
+   "tris": 681
+  },
+  {
+   "x": -120,
+   "z": 352,
+   "file": "tiles/-120_352.glb",
+   "city": "karachi",
+   "tris": 701
+  },
+  {
+   "x": -120,
+   "z": 353,
+   "file": "tiles/-120_353.glb",
+   "city": "karachi",
+   "tris": 467
+  },
+  {
+   "x": -120,
+   "z": 354,
+   "file": "tiles/-120_354.glb",
+   "city": "karachi",
+   "tris": 262
+  },
+  {
+   "x": -120,
+   "z": 355,
+   "file": "tiles/-120_355.glb",
+   "city": "karachi",
+   "tris": 435
+  },
+  {
+   "x": -120,
+   "z": 356,
+   "file": "tiles/-120_356.glb",
+   "city": "karachi",
+   "tris": 178
+  },
+  {
+   "x": -120,
+   "z": 357,
+   "file": "tiles/-120_357.glb",
+   "city": "karachi",
+   "tris": 1022
+  },
+  {
+   "x": -120,
+   "z": 358,
+   "file": "tiles/-120_358.glb",
+   "city": "karachi",
+   "tris": 1316
+  },
+  {
+   "x": -120,
+   "z": 359,
+   "file": "tiles/-120_359.glb",
+   "city": "karachi",
+   "tris": 1079
+  },
+  {
+   "x": -120,
+   "z": 360,
+   "file": "tiles/-120_360.glb",
+   "city": "karachi",
+   "tris": 1
+  },
+  {
+   "x": -119,
+   "z": 350,
+   "file": "tiles/-119_350.glb",
+   "city": "karachi",
+   "tris": 553
+  },
+  {
+   "x": -119,
+   "z": 351,
+   "file": "tiles/-119_351.glb",
+   "city": "karachi",
+   "tris": 890
+  },
+  {
+   "x": -119,
+   "z": 352,
+   "file": "tiles/-119_352.glb",
+   "city": "karachi",
+   "tris": 672
+  },
+  {
+   "x": -119,
+   "z": 353,
+   "file": "tiles/-119_353.glb",
+   "city": "karachi",
+   "tris": 1002
+  },
+  {
+   "x": -119,
+   "z": 354,
+   "file": "tiles/-119_354.glb",
+   "city": "karachi",
+   "tris": 1105
+  },
+  {
+   "x": -119,
+   "z": 355,
+   "file": "tiles/-119_355.glb",
+   "city": "karachi",
+   "tris": 602
+  },
+  {
+   "x": -119,
+   "z": 356,
+   "file": "tiles/-119_356.glb",
+   "city": "karachi",
+   "tris": 1218
+  },
+  {
+   "x": -119,
+   "z": 357,
+   "file": "tiles/-119_357.glb",
+   "city": "karachi",
+   "tris": 788
+  },
+  {
+   "x": -119,
+   "z": 358,
+   "file": "tiles/-119_358.glb",
+   "city": "karachi",
+   "tris": 390
+  },
+  {
+   "x": -118,
+   "z": 349,
+   "file": "tiles/-118_349.glb",
+   "city": "karachi",
+   "tris": 707
+  },
+  {
+   "x": -118,
+   "z": 350,
+   "file": "tiles/-118_350.glb",
+   "city": "karachi",
+   "tris": 891
+  },
+  {
+   "x": -118,
+   "z": 351,
+   "file": "tiles/-118_351.glb",
+   "city": "karachi",
+   "tris": 881
+  },
+  {
+   "x": -118,
+   "z": 352,
+   "file": "tiles/-118_352.glb",
+   "city": "karachi",
+   "tris": 300
+  },
+  {
+   "x": -118,
+   "z": 353,
+   "file": "tiles/-118_353.glb",
+   "city": "karachi",
+   "tris": 1337
+  },
+  {
+   "x": -118,
+   "z": 354,
+   "file": "tiles/-118_354.glb",
+   "city": "karachi",
+   "tris": 1433
+  },
+  {
+   "x": -118,
+   "z": 355,
+   "file": "tiles/-118_355.glb",
+   "city": "karachi",
+   "tris": 3
+  },
+  {
+   "x": -118,
+   "z": 356,
+   "file": "tiles/-118_356.glb",
+   "city": "karachi",
+   "tris": 1546
+  },
+  {
+   "x": -118,
+   "z": 357,
+   "file": "tiles/-118_357.glb",
+   "city": "karachi",
+   "tris": 171
+  },
+  {
+   "x": -117,
+   "z": 349,
+   "file": "tiles/-117_349.glb",
+   "city": "karachi",
+   "tris": 309
+  },
+  {
+   "x": -117,
+   "z": 350,
+   "file": "tiles/-117_350.glb",
+   "city": "karachi",
+   "tris": 939
+  },
+  {
+   "x": -117,
+   "z": 351,
+   "file": "tiles/-117_351.glb",
+   "city": "karachi",
+   "tris": 74
+  },
+  {
+   "x": -117,
+   "z": 352,
+   "file": "tiles/-117_352.glb",
+   "city": "karachi",
+   "tris": 266
+  },
+  {
+   "x": -117,
+   "z": 353,
+   "file": "tiles/-117_353.glb",
+   "city": "karachi",
+   "tris": 979
+  },
+  {
+   "x": -117,
+   "z": 354,
+   "file": "tiles/-117_354.glb",
+   "city": "karachi",
+   "tris": 793
+  },
+  {
+   "x": -117,
+   "z": 355,
+   "file": "tiles/-117_355.glb",
+   "city": "karachi",
+   "tris": 219
+  },
+  {
+   "x": -117,
+   "z": 356,
+   "file": "tiles/-117_356.glb",
+   "city": "karachi",
+   "tris": 451
+  },
+  {
+   "x": -116,
+   "z": 349,
+   "file": "tiles/-116_349.glb",
+   "city": "karachi",
+   "tris": 431
+  },
+  {
+   "x": -116,
+   "z": 350,
+   "file": "tiles/-116_350.glb",
+   "city": "karachi",
+   "tris": 804
+  },
+  {
+   "x": -116,
+   "z": 352,
+   "file": "tiles/-116_352.glb",
+   "city": "karachi",
+   "tris": 631
+  },
+  {
+   "x": -116,
+   "z": 353,
+   "file": "tiles/-116_353.glb",
+   "city": "karachi",
+   "tris": 715
+  },
+  {
+   "x": -116,
+   "z": 354,
+   "file": "tiles/-116_354.glb",
+   "city": "karachi",
+   "tris": 637
+  },
+  {
+   "x": -115,
+   "z": 349,
+   "file": "tiles/-115_349.glb",
+   "city": "karachi",
+   "tris": 79
+  },
+  {
+   "x": -115,
+   "z": 350,
+   "file": "tiles/-115_350.glb",
+   "city": "karachi",
+   "tris": 882
+  },
+  {
+   "x": -115,
+   "z": 351,
+   "file": "tiles/-115_351.glb",
+   "city": "karachi",
+   "tris": 763
+  },
+  {
+   "x": -115,
+   "z": 352,
+   "file": "tiles/-115_352.glb",
+   "city": "karachi",
+   "tris": 794
+  },
+  {
+   "x": -115,
+   "z": 353,
+   "file": "tiles/-115_353.glb",
+   "city": "karachi",
+   "tris": 1203
+  },
+  {
+   "x": -115,
+   "z": 354,
+   "file": "tiles/-115_354.glb",
+   "city": "karachi",
+   "tris": 149
+  },
+  {
+   "x": -114,
+   "z": 350,
+   "file": "tiles/-114_350.glb",
+   "city": "karachi",
+   "tris": 57
+  },
+  {
+   "x": -114,
+   "z": 351,
+   "file": "tiles/-114_351.glb",
+   "city": "karachi",
+   "tris": 787
+  },
+  {
+   "x": -114,
+   "z": 352,
+   "file": "tiles/-114_352.glb",
+   "city": "karachi",
+   "tris": 203
+  },
+  {
+   "x": -114,
+   "z": 353,
+   "file": "tiles/-114_353.glb",
+   "city": "karachi",
+   "tris": 70
+  }
+ ]
+}

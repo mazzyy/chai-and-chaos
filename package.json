@@ -1,0 +1,22 @@
+{
+  "name": "jinnistan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "map:fetch": "tools/.venv/bin/python tools/map/fetch.py --status build",
+    "map:build": "tools/.venv/bin/python tools/map/build.py --preview",
+    "unreal:export": "tools/.venv/bin/python tools/unreal/export_for_unreal.py"
+  },
+  "dependencies": {
+    "three": "^0.181.0",
+    "three-mesh-bvh": "^0.10.0"
+  },
+  "devDependencies": {
+    "gltfpack": "^1.3.0",
+    "vite": "^7.2.0"
+  }
+}
