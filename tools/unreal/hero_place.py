@@ -151,6 +151,11 @@ def look():
         if k != "RoughnessTex":                                   # M_Surface samples roughness as linear colour; keep the old one
             MEL.set_material_instance_texture_parameter_value(pav, k, EAL.load_asset(f"{GAME}/Hero/Textures/{t}"))
     MEL.update_material_instance(pav)
+    dry = EAL.load_asset(f"{GAME}/Hero/Textures/T_Hero_drygrass_c")
+    if dry:
+        gr = EAL.load_asset(f"{GAME}/Materials/Instances/MI_Grass")
+        MEL.set_material_instance_texture_parameter_value(gr, "BaseColorTex", dry)
+        MEL.update_material_instance(gr)
     log("look applied")
 
 
