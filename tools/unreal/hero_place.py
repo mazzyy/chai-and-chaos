@@ -116,6 +116,12 @@ def place():
     log(f"{swapped}/{len(strip)} chunk meshes swapped, {removed} instances removed, {n} hero meshes placed")
 
 
+# Soft Karachi daylight (reference videos): pale dusty sky, bright haze, low contrast, deep but soft shade under balconies.
+# The haze covers the whole sky, so FOG_COLOR sets how bright the sky looks.
+# FOG_COLOR must match the Clear preset in JinnistanWeather.cpp (the game re-sets the fog colour every frame).
+FOG_COLOR = (1.22, 1.20, 1.15)
+
+
 def look():
     """pale, hazy, less saturated light + grey paving instead of red brick (whole city)"""
     def setp(o, **k):
@@ -126,22 +132,48 @@ def look():
                 unreal.log_warning(f"[hero-place] {a}: {e}")
     for a in eas.get_all_level_actors():
         if isinstance(a, unreal.DirectionalLight):
-            setp(a.get_component_by_class(unreal.DirectionalLightComponent), temperature=5900.0, light_source_angle=1.1, indirect_lighting_intensity=1.5, volumetric_scattering_intensity=1.0)
+            # wider sun disc = softer shadow edges; less bounce so the shade under balconies stays deep
+            setp(a.get_component_by_class(unreal.DirectionalLightComponent), temperature=5900.0, light_source_angle=1.8, indirect_lighting_intensity=1.2,
+                 volumetric_scattering_intensity=1.0, contact_shadow_length=0.06)
         elif isinstance(a, unreal.SkyLight):
-            setp(a.get_component_by_class(unreal.SkyLightComponent), intensity=2.0, lower_hemisphere_color=unreal.LinearColor(.34, .31, .27, 1))
+            setp(a.get_component_by_class(unreal.SkyLightComponent), intensity=1.6, lower_hemisphere_color=unreal.LinearColor(.36, .33, .29, 1))
+        elif isinstance(a, unreal.SkyAtmosphere):
+            # a bit less blue (Rayleigh) plus 3x the dust (Mie) spread wide, more multiple scattering, sandy planet ground and a
+            # brighter sky dome = a pale, milky sky. More Mie than this (0.04) turns the distant city orange.
+            # Leave other_absorption_scale (ozone) at the engine default 0.00188: 0.4 turns the whole scene deep blue.
+            setp(a.get_component_by_class(unreal.SkyAtmosphereComponent), rayleigh_scattering_scale=0.028,
+                 rayleigh_scattering=unreal.LinearColor(.175, .41, 1.0, 1), mie_scattering_scale=0.025, mie_absorption_scale=0.0002,
+                 mie_anisotropy=0.5, multi_scattering_factor=1.8, ground_albedo=unreal.Color(r=190, g=176, b=150, a=255),
+                 sky_luminance_factor=unreal.LinearColor(2.2, 2.2, 2.2, 1))   # brighter sky dome only (not the sun)
+        elif isinstance(a, unreal.VolumetricCloud):
+            # few, thin, light clouds in a dusty sky (the engine's default cloud was a thick grey ceiling). The engine
+            # instance is copied into the project so nothing on the engine install changes.
+            cc = a.get_component_by_class(unreal.VolumetricCloudComponent)
+            mi_path = f"{GAME}/Materials/MI_CloudsHaze"
+            mi = EAL.load_asset(mi_path) if EAL.does_asset_exist(mi_path) else \
+                EAL.duplicate_asset("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst", mi_path)
+            if mi:
+                MEL.set_material_instance_scalar_parameter_value(mi, "Cloud_GlobalCoverage", -0.42)
+                MEL.set_material_instance_scalar_parameter_value(mi, "Cloud_GlobalDensity", 0.004)
+                MEL.update_material_instance(mi)
+                setp(cc, material=mi)
+            setp(cc, layer_height=5.0, sky_light_cloud_bottom_occlusion=0.15, ground_albedo=unreal.Color(r=200, g=188, b=168, a=255))
         elif isinstance(a, unreal.ExponentialHeightFog):
             c = a.get_component_by_class(unreal.ExponentialHeightFogComponent)
-            setp(c, fog_density=0.016, fog_height_falloff=0.09, volumetric_fog_albedo=unreal.Color(r=232, g=226, b=216, a=255))
+            setp(c, fog_density=0.016, fog_height_falloff=0.09, volumetric_fog_albedo=unreal.Color(r=236, g=230, b=218, a=255),
+                 directional_inscattering_luminance=unreal.LinearColor(.55, .48, .36, 1), directional_inscattering_exponent=6.0)
             for p in ("fog_inscattering_luminance", "fog_inscattering_color"):
                 try:
-                    c.set_editor_property(p, unreal.LinearColor(.60, .58, .54, 1)); break
+                    c.set_editor_property(p, unreal.LinearColor(*FOG_COLOR, 1)); break
                 except Exception:
                     pass
         elif isinstance(a, unreal.PostProcessVolume) and a.get_actor_label() == "PostProcess":
             s = a.get_editor_property("settings")
-            for k, v in dict(white_temp=6500.0, color_saturation=unreal.Vector4(.86, .86, .86, 1), color_contrast=unreal.Vector4(1.03, 1.03, 1.03, 1),
-                             color_gain_highlights=unreal.Vector4(1.0, .99, .97, 1), color_gain_shadows=unreal.Vector4(1.12, 1.10, 1.06, 1),
-                             ambient_occlusion_intensity=.7, auto_exposure_bias=.35, scene_fringe_intensity=0.0, vignette_intensity=.2, bloom_intensity=.35).items():
+            # no blanket shadow lift (it made the shade murky); AO with a wider radius darkens under balconies and awnings instead
+            for k, v in dict(white_temp=6500.0, color_saturation=unreal.Vector4(.82, .82, .82, 1), color_contrast=unreal.Vector4(.94, .94, .94, 1),
+                             color_gain_highlights=unreal.Vector4(.98, .97, .95, 1), color_gain_shadows=unreal.Vector4(1.0, 1.0, 1.0, 1),
+                             ambient_occlusion_intensity=.85, ambient_occlusion_radius=200.0, auto_exposure_bias=.5, scene_fringe_intensity=0.0,
+                             vignette_intensity=.15, bloom_intensity=.4).items():
                 s.set_editor_property(f"override_{k}", True)
                 s.set_editor_property(k, v)
             a.set_editor_property("settings", s)

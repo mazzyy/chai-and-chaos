@@ -1,0 +1,4 @@
+[optimize] saddar1.glb: 297,554 -> 59,324 triangles, 2048px baked, 15,219 KB -> 1,926 KB, preview assets/ref/previews/saddar1.png
+          2640543744  maximum resident set size
+[optimize] saddar3.glb: 283,403 -> 59,816 triangles, 2048px baked, 14,724 KB -> 1,886 KB, preview assets/ref/previews/saddar3.png
+          2668445696  maximum resident set size

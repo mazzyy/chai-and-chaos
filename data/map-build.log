@@ -1,0 +1,19 @@
+[build] karachi-saddar: 7450 buildings, 1270 roads, 281 areas, 0 coastline ways, sea=no
+[build] karachi-mazar: 2150 buildings, 1080 roads, 158 areas, 0 coastline ways, sea=no
+[build] karachi-clifton: 3657 buildings, 1233 roads, 262 areas, 3 coastline ways, sea=yes
+[build] karachi-seaview: 6914 buildings, 1326 roads, 343 areas, 1 coastline ways, sea=yes
+[build] karachi-airport: 383 buildings, 2041 roads, 177 areas, 0 coastline ways, sea=no
+[build] karachi-roads: 0 buildings, 3983 roads, 0 areas, 68 coastline ways, sea=yes
+[build] trimmed to 36.1 km2 of city (57% of the district boxes)
+[setpiece] saddar3: 483 m2, 18.2 m high, scale 32.5, yaw -114 deg
+[setpiece] saddar1: 391 m2, 19.3 m high, scale 21.8, yaw 44 deg
+[setpiece] saddar5: 874 m2, 15.0 m high, scale 31.3, yaw 95 deg
+[setpiece] mazar-e-quaid: 5968 m2, 43.0 m high, scale 80.4, yaw 8 deg
+[setpiece] empress-market: 5298 m2, 45.8 m high, scale 86.5, yaw 28 deg
+[build] trees: 66,036 in 6s
+[build] 62 flyovers/bridges, 9 underpasses
+[build] 20194 buildings, 402 chunks, 9 workers
+[build]   400/402 chunks
+[build] low-detail city: 47 tiles, 291,911 tris, 9,346 KB
+[build] wrote 401 chunks (1,561,255 tris, 65,602 trees), 122 tiles in 43s
+[build] preview -> /Users/soomro/Desktop/Projects/GTA Pakistan/assets/game/world/preview_karachi.png

@@ -19,7 +19,8 @@ EAL, MEL, MP = iw.EAL, iw.MEL, unreal.MaterialProperty
 ROOT = f"{iw.GAME_ROOT}/Hero"
 MATS, TEX, DEST = f"{ROOT}/Materials", f"{ROOT}/Textures", f"{ROOT}/{STREET}"
 SRC, TSRC = REPO / "build" / "hero" / STREET, REPO / "assets" / "staging" / "hero" / "tex"
-TILE = dict(paint=2.5, plaster=4, plasterold=4, stone=2.4, concrete=4, metal=1.5, shutter=1.28, wood=1.2, fabric=1.5, slabs=2.4, road=8, kerb=2, wpink=4, wteal=4, wochre=4.4, wcream=4, wconc=4, wbase=2.9, shutterp=1.7, louvre=.98, bamboo=.95, awning=1.5, roof=8)
+TILE = dict(paint=2.5, plaster=4, plasterold=4, stone=2.4, concrete=4, metal=1.5, shutter=1.28, wood=1.2, fabric=1.5, slabs=2.4, road=8, kerb=2, wpink=4, wteal=4, wochre=4.4, wcream=4, wconc=4, wbase=2.9, shutterp=1.7, louvre=.98, bamboo=.95, awning=1.5, roof=8,
+            cwhite=4, cwhite2=4, cgrey=3, ccream=3.3, cslab=2.4, cwood=1.6, cjaali=1.2, verge=3, dust=4)      # Clifton / DHA (owner's images)
 ASPECT = dict(shutter=2.0, shutterp=2.0, bamboo=2.0, awning=2.0, louvre=1 / .98, wbase=1.25)
 SHIFT = dict(louvre=(0, 1), wbase=(1, 0), slabs=(0, 0), road=(0, 0), roof=(1, 1))
 SETNAME = {"kerb": "plasterold"}
@@ -134,6 +135,21 @@ def simple(name, rough, spec=0.5, emissive=0.0, texture=None, two=False, col=Non
     return mat
 
 
+def tinted(name, texture):
+    """leaf cut-out coloured by the vertex colour (Clifton conocarpus / bougainvillea cards)"""
+    mat = iw.new_material(name, MATS)
+    for k, v in (("used_with_nanite", True), ("two_sided", True), ("blend_mode", unreal.BlendMode.BLEND_MASKED)):
+        mat.set_editor_property(k, v)
+    t = iw.expr(mat, unreal.MaterialExpressionTextureSample, -800, 0, texture=texture)
+    vc = iw.expr(mat, unreal.MaterialExpressionVertexColor, -800, 300)
+    c = iw.custom(mat, -400, 0, "return T * VC.rgb * 1.1;", ["T", "VC"], unreal.CustomMaterialOutputType.CMOT_FLOAT3, "tinted leaf")
+    MEL.connect_material_expressions(t, "RGB", c, "T"); MEL.connect_material_expressions(vc, "", c, "VC")
+    MEL.connect_material_property(c, "", MP.MP_BASE_COLOR); MEL.connect_material_property(t, "A", MP.MP_OPACITY_MASK)
+    MEL.connect_material_property(iw.expr(mat, unreal.MaterialExpressionConstant, -400, 300, r=.8), "", MP.MP_ROUGHNESS)
+    MEL.recompile_material(mat); EAL.save_loaded_asset(mat)
+    return mat
+
+
 def cutout(name, texture, leaf):
     mat = iw.new_material(name, MATS)
     for k, v in (("used_with_nanite", True), ("two_sided", leaf), ("blend_mode", unreal.BlendMode.BLEND_MASKED), ("dither_opacity_mask", not leaf)):
@@ -152,7 +168,8 @@ def cutout(name, texture, leaf):
 
 
 T = {}
-for s in ("paving", "wpink", "wteal", "wochre", "wcream", "wconc", "wbase", "shutterp", "louvre", "bamboo", "awning", "roof", "paint", "plaster", "plasterold", "stone", "concrete", "metal", "shutter", "wood", "fabric", "slabs", "road"):
+for s in ("paving", "wpink", "wteal", "wochre", "wcream", "wconc", "wbase", "shutterp", "louvre", "bamboo", "awning", "roof", "paint", "plaster", "plasterold", "stone", "concrete", "metal", "shutter", "wood", "fabric", "slabs", "road",
+          "cwhite", "cwhite2", "cgrey", "ccream", "cslab", "cwood", "cjaali", "verge", "dust"):
     T[s] = (tex(f"{s}_c.jpg", "c"), tex(f"{s}_n.jpg", "n"), tex(f"{s}_m.png", "m"))
 goods = tex("goods_c.jpg", "c")
 log(f"textures in, goods size {goods.blueprint_get_size_x()}")
@@ -165,7 +182,7 @@ for s, t in TILE.items():
     for k, v in (("C", c), ("N", n), ("M", m)):
         MEL.set_material_instance_texture_parameter_value(inst, k, v)
     MEL.set_material_instance_scalar_parameter_value(inst, "TileMetres", float(t))
-    MEL.set_material_instance_scalar_parameter_value(inst, "DirtK", {"slabs": .5, "road": .4, "fabric": .6, "paint": .8, "metal": .8, "wpink": .55, "wteal": .5, "wochre": .45, "wcream": .55, "wconc": .45, "stone": .5, "wbase": .2, "shutter": .5, "shutterp": .4, "louvre": .4, "bamboo": .5, "awning": .5, "roof": .4}.get(s, 1.0))
+    MEL.set_material_instance_scalar_parameter_value(inst, "DirtK", {"cwhite": .5, "cwhite2": .5, "cgrey": .5, "ccream": .35, "cslab": .4, "cwood": .3, "cjaali": .4, "verge": .2, "dust": .3, **{"slabs": .5, "road": .4, "fabric": .6, "paint": .8, "metal": .8, "wpink": .55, "wteal": .5, "wochre": .45, "wcream": .55, "wconc": .45, "stone": .5, "wbase": .2, "shutter": .5, "shutterp": .4, "louvre": .4, "bamboo": .5, "awning": .5, "roof": .4}}.get(s, 1.0))
     MEL.set_material_instance_scalar_parameter_value(inst, "TexA", float(ASPECT.get(s, 1.0)))
     for pn, k_ in (("TexSU", 0), ("TexSV", 1)):
         MEL.set_material_instance_scalar_parameter_value(inst, pn, float(SHIFT.get(s, (1, 1))[k_]))
@@ -188,6 +205,11 @@ mats["foliage"] = cutout("M_HeroLeaf", tex("leaf.png", "c"), True)
 mats["decal"] = cutout("M_HeroDecal", tex("decals.png", "c"), False)
 mats["goods"] = simple("M_HeroGoods", 0.7, texture=goods)
 mats["signs"] = EAL.load_asset(f"{iw.GAME_ROOT}/Materials/M_Signs")
+mats["conoc"] = tinted("M_HeroConoc", tex("conoc.png", "c"))
+mats["bougain"] = tinted("M_HeroBougain", tex("bougain.png", "c"))
+mats["glow"] = simple("M_HeroGlow", 0.4, emissive=float(os.environ.get("JINNISTAN_GLOW", 40)), glow=(1.0, .9, .75))
+mats["solar"] = simple("M_HeroSolar", 0.12, 0.8, col=(0.015, 0.022, 0.05))
+mats["bark"] = EAL.load_asset("/Game/Jinnistan/Hero/nature/Materials/M_Bark")
 log("materials built")
 
 old = {s: EAL.load_asset(f"{iw.GAME_ROOT}/Materials/Instances/MI_{s.capitalize()}") for s in ("asphalt", "concrete", "paving", "grass", "sand", "dirt", "gravel", "marking", "wire", "prop")}
@@ -195,6 +217,7 @@ old["roof"] = old["trim"] = old["concrete"]
 old["metal"] = old["lamp"] = old["prop"]
 old["facade"] = EAL.load_asset(f"{iw.GAME_ROOT}/Materials/M_Facade")
 old["signs"] = mats["signs"]
+mats["lawn"] = old["grass"]
 sub = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 
 
