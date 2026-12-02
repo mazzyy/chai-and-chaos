@@ -24,6 +24,7 @@ import villa_kit as VK  # noqa: E402
 import billboard_kit as BB
 N_ADS_ = BB.N_ADS  # noqa: E402
 import traffic_kit as TK  # noqa: E402
+import props_place as PP  # noqa: E402
 from kit import lin, tube  # noqa: E402
 
 NAME, PREFIX = "dha_district", "DH_"
@@ -95,6 +96,7 @@ def put_cell(store, prefix, rect, m):
             d.setdefault(mat, []).extend(lst)
 ground, poles, clutter, conoc = K.Mesh(), K.Mesh(), K.Mesh(), K.Mesh()
 plots, houses, gates, gens, instances = [], [], [], [], []
+street_props = []
 taken = []
 
 # ------------------------------------------------------------------ plots, square to their street, never overlapping
@@ -189,6 +191,7 @@ for i, P in enumerate(plots):
     gates.append((pf.xz((g0 + g1) / 2, 0), pf.xz((pu0 + pu1) / 2, 0)))
     if r.random() < .3:
         gens.append((pf, (g1 + .2, g1 + 1.8) if g1 + 1.8 < PW else (g0 - 1.8, g0 - .2)))
+    street_props.append(dict(pf=pf, st=st["name"], g0=g0, g1=g1, pu0=pu0, pu1=pu1, guard=guard, gr0=gr0, r=random.Random(SEED * 7 + i)))
     P["kind"], P["style"] = "house", st["name"]
     put_cell(meshes, f"{PREFIX}Block", rect, m)
     px = K.Mesh()
@@ -278,13 +281,37 @@ for pf, hu0, hu1, hv0, hv1, top in houses:                              # servic
         K.catenary(poles, near[0] - UP * .5, pf.P(hu0 + .4, hv0 - .05, top - 1.6), .6, .008, rng)
 allp = [B[[0, 2]] for B in lights] + [T[1][[0, 2]] for T in epoles_all]
 for pf, (a_, b_) in gens:
-    if allp and min(np.linalg.norm(pf.xz((a_ + b_) / 2, -.8) - q) for q in allp) < 2.2:
+    c = pf.xz((a_ + b_) / 2, -.85)
+    if allp and min(np.linalg.norm(c - q) for q in allp) < 2.2:
         continue
-    q = pf.face(clutter, "front", a_, b_, -1.2, -.4)
-    q.box("metal", 0, q.L, VK.P0 - .1, 1.1, -.8, 0, lin(196, 196, 190), .5, back=True)
-    q.box("metal", .1, .5, .4, .9, 0, .01, lin(40, 40, 40), .6)
-    q.box("metal", q.L - .3, q.L - .1, 1.1, 1.5, -.5, -.3, lin(60, 60, 60), .5)
-
+    PP.put(instances, "cl-generator", O, c, -pf.n, ground=VK.P0)
+for sp in street_props:                                  # gas meters, dustbins, planters, AC on guard rooms
+    pf, r = sp["pf"], sp["r"]
+    if r.random() < .45:
+        PP.put(instances, "cl-gas-riser", O, pf.xz(sp["pu1"] + 1.15 if sp["pu1"] + 1.4 < PW else sp["pu0"] - .9, -.08), -pf.n, ground=VK.P0)
+    if r.random() < .35:
+        u = sp["pu0"] - .8 if sp["pu0"] > 1.2 else sp["pu1"] + .8
+        c = pf.xz(u, -.7)
+        if not allp or min(np.linalg.norm(c - q) for q in allp) > 1.5:
+            PP.put(instances, "cl-dustbin", O, c, -pf.n, ground=VK.P0)
+    if sp["st"].startswith(("modern", "stone")) and r.random() < .4:
+        for u in (sp["g0"] - 1.1, sp["g1"] + 1.1):
+            if .5 < u < PW - .5:
+                PP.put(instances, "cl-planter", O, pf.xz(u, -.65), -pf.n, ground=VK.P0)
+    if sp["guard"] and r.random() < .5:
+        PP.put(instances, "cl-ac-split", O, pf.xz(sp["gr0"] + 1.0, VK.WALL_T + 2.32), pf.n, ground=1.5)
+for si, S in enumerate(streets):                         # street-name signs at both ends of every lane
+    if not S["plots"] or S["line"].length < 60:
+        continue
+    for s_, side in ((5.0, 1), (S["line"].length - 5.0, -1)):
+        p, t, n = frame_at(S["line"], s_)
+        c = p + n * side * (S["half"] + 1.0)
+        if area.contains(Point(*c)) and not roads_u.contains(Point(*c)):
+            PP.put(instances, "cl-street-sign", O, c, t * (1 if s_ < 10 else -1), ground=VK.P0)
+for J, legs in TK.find_junctions([(S_["line"], S_["half"], S_["hw"]) for S_ in streets], area):   # pushed-aside barriers at junctions
+    for v, h in legs[:2]:
+        v = np.asarray(v); n = np.array([-v[1], v[0]])
+        PP.put(instances, "cl-barrier", O, J + v * (h + 12) + n * (h + .3), v, ground=.04)
 
 # ------------------------------------------------------------------ verge trees: Unreal-based neem instances + conocarpus columns
 def conocarpus(m, B, h, r_, seed):
@@ -329,7 +356,7 @@ for x in np.arange(-RADIUS, RADIUS, 20.0):
         if area.buffer(20).intersects(Point(x + 10, z + 10)):
             q = [np.array([x, .03, z]), np.array([x + 20, .03, z]), np.array([x + 20, .03, z + 20]), np.array([x, .03, z + 20])]
             ground.quad("verge", q, np.array([0, 1.0, 0]), [(v[0], v[2]) for v in q], lin(226, 214, 196), .45, 0)
-bb, used, kk = K.Mesh(), [], 0                                          # billboards along the main roads round the lanes
+bb, used, kk, faces = K.Mesh(), [], 0, []                                          # billboards along the main roads round the lanes
 for S in streets:
     if S["hw"] not in ("secondary", "primary", "tertiary") or S["line"].length < 80:
         continue
@@ -341,7 +368,7 @@ for S in streets:
                 or any(np.linalg.norm(b - u) < 50 for u in used):
             continue
         BB.unipole(bb, b, t, H=9.5, W=10.0, Hp=3.4, k_front=BB.PARTY_QM if kk == 0 else kk % N_ADS_, k_back=(kk + 2) % N_ADS_, vee=40 if kk % 3 == 1 else 0)
-        used.append(b); kk += 1
+        used.append(b); faces.append((b, t)); kk += 1
 print(kk, "billboards")
 sig = K.Mesh()
 juncs = TK.find_junctions([(S["line"], S["half"], S["hw"]) for S in streets], area, kinds=("primary", "secondary", "tertiary"))
@@ -373,6 +400,6 @@ layout = dict(origin=O.tolist(), half=3.2, prefix=PREFIX, meshes=sorted(meshes),
               shots={"street": [20, 1.6, 1.7, 40, 0, 4.5, 24], "gate": [95, -2.6, 1.65, 6, -7.5, 2.0, 26], "lane": [150, 2.4, 1.7, 60, 0, 9, 30],
                      "corner": [40, -4.5, 1.7, 12, -9, 4, 24], "top": [125, -90, 110, 60, 20, 2, 20], "drone": [60, -40, 35, 140, 0, 6, 24]},
               preview_towers=[dict(glb=str(ROOT / f"build/hero/towers/{t['mesh']}.glb"), e=t["e"], s=t["s"], yaw=t["yaw"]) for t in tw if t["mesh"] == "TW_Icon"])
-layout["cams"] = [dict(name=f"billboard{i}", pos=[u[0] + O[0] + 26, u[1] + O[1] + 16, 2.0], target=[u[0] + O[0], u[1] + O[1], 10.5], lens=22) for i, u in enumerate(used[:2])]
+layout["cams"] = [dict(name=f"billboard{i}", pos=[u[0] + t_[0] * 30 + t_[1] * 6 + O[0], u[1] + t_[1] * 30 - t_[0] * 6 + O[1], 3.0], target=[u[0] + O[0], u[1] + O[1], 10.5], lens=26) for i, (u, t_) in enumerate(faces[:2])]
 (OUT / "layout.json").write_text(json.dumps(layout, default=float))
 print(f"{len(meshes)} meshes, {tot:,} triangles, {len(instances)} tree instances ->", OUT)

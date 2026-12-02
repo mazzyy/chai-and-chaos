@@ -7,7 +7,7 @@ SIG = os.path.join(T, "..", "..", "..", "game", "textures", "signs.jpg")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for f in sorted(glob.glob(D + "/*.glb")): bpy.ops.import_scene.gltf(filepath=f)
 TILE = dict(plaster=4, plasterold=4, stone=3, concrete=4, metal=1.5, shutter=2.2, wood=1.2, fabric=1.5, slabs=3, road=8, goods=1, signs=1, kerb=2, paint=2.5, dust=4, roof=8, cwhite=4, cwhite2=4, cgrey=3, ccream=3.3, cslab=2.4, cwood=1.6, cjaali=1.2, verge=3, cmarble=2.4, poster=1, led=1)
-TEX = dict(kerb="plasterold", led="poster2", poster="poster2")
+TEX = dict(kerb="plasterold", led="poster3", poster="poster3")
 def build(m):
     n = m.name.split(".")[0]; m.use_nodes = True; t = m.node_tree; t.nodes.clear()
     o = t.nodes.new("ShaderNodeOutputMaterial"); b = t.nodes.new("ShaderNodeBsdfPrincipled"); t.links.new(b.outputs[0], o.inputs[0])

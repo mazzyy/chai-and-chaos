@@ -86,7 +86,8 @@ def place():
     k = 0
     for i, it in enumerate(L.get("instances", [])):
         stem = Path(it["glb"]).stem
-        mesh = EAL.load_asset(INST.get(stem, ""))
+        cand = [INST[stem]] if stem in INST else [f"{GAME}/Hero/props/{n_}/StaticMeshes/{n_}" for n_ in (stem, stem.replace("-", "_"))]
+        mesh = next((EAL.load_asset(c_) for c_ in cand if EAL.does_asset_exist(c_)), None)
         if not mesh:
             continue
         a = eas.spawn_actor_from_object(mesh, unreal.Vector(it["e"] * 100, it["s"] * 100, it.get("y", 0) * 100))

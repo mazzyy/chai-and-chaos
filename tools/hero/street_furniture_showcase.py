@@ -19,12 +19,12 @@ pf.flat(g, "verge", -20, 260, -60, -14, .1, lin(236, 226, 210), .5)
 pf.flat(g, "verge", -20, 260, 26, 60, .1, lin(236, 226, 210), .5)
 pf.flat(g, "road", 110, 122, -60, 60, .045, lin(118, 116, 112), .55)               # a crossing road for the junction
 Z = lambda z: z - 60                                                               # pf origin z offset
-BB.unipole(m, (10, Z(-8)), (1, 0), k_front=0, k_back=1)                            # flat unipole
-BB.unipole(m, (40, Z(-8)), (1, 0), k_front=2, k_back=3, vee=40)                    # V unipole
+BB.unipole(m, (10, Z(-8)), (1, 0), k_front=7, k_back=1)                            # flat unipole
+BB.unipole(m, (40, Z(-8)), (1, 0), k_front=8, k_back=3, vee=40)                    # V unipole
 blk = VK.PF((60, Z(-40)), (1, 0), (0, 1), 0); blk.box(m, "cwhite", 0, 18, 0, 12, 0, 16, lin(244, 240, 230), .6)   # a block for roof + wrap
-BB.rooftop(m, (69, Z(-34)), (0, 1), 16, W=12, k=4)
-BB.wrap(m, (62, Z(-28)), (76, Z(-28)), (0, 1), 3.5, 13.5, 5)
-BB.led(m, (95, Z(-6)), (0, 1), k=1)
+BB.rooftop(m, (69, Z(-34)), (0, 1), 16, W=12, k=10)
+BB.wrap(m, (62, Z(-28)), (76, Z(-28)), (0, 1), 3.5, 13.5, 9)
+BB.led(m, (95, Z(-6)), (0, 1), k=11)
 BB.gantry(m, (140, Z(-1.5)), (140, Z(13.5)), k_front=2, k_back=0)
 for x in (170, 185):                                                               # lamp-post banners on two street lights
     B = np.array([x, 0.2, Z(-1)])

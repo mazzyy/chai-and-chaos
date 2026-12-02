@@ -31,7 +31,12 @@ rt = unreal.RenderingLibrary.create_render_target2d(W, 1600, 900, unreal.Texture
 cap = eas.spawn_actor_from_class(unreal.SceneCapture2D, unreal.Vector(0, 0, 0)); c = cap.get_component_by_class(unreal.SceneCaptureComponent2D)
 for k, v in (("texture_target", rt), ("capture_source", unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR), ("capture_every_frame", True), ("always_persist_rendering_state", True)): c.set_editor_property(k, v)
 S = {"i": 0, "f": 0, "t0": time.time()}
+CAMS = {c["name"]: c for c in L.get("cams", [])}
 def aim(i):
+    if names[i] in CAMS:                                         # fixed camera from layout.json (world metres)
+        cm = CAMS[names[i]]; A = unreal.Vector(*[v * 100 for v in cm["pos"]]); B = unreal.Vector(*[v * 100 for v in cm["target"]])
+        rot = unreal.MathLibrary.find_look_at_rotation(A, B); c.set_editor_property("fov_angle", float(math.degrees(2 * math.atan(18.0 / cm.get("lens", 24)))))
+        cap.set_actor_location_and_rotation(A, rot, False, False); unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).set_level_viewport_camera_info(A, rot); return
     d, off, h, ahead, so, th, fov = SH[names[i]]; p, t = at(d); n = (-t[1], t[0]); p2, t2 = at(d + ahead); n2 = (-t2[1], t2[0])
     A = unreal.Vector((p[0] + n[0] * off) * 100, (p[1] + n[1] * off) * 100, h * 100); B = unreal.Vector((p2[0] + n2[0] * so) * 100, (p2[1] + n2[1] * so) * 100, th * 100)
     rot = unreal.MathLibrary.find_look_at_rotation(A, B); c.set_editor_property("fov_angle", float(fov)); cap.set_actor_location_and_rotation(A, rot, False, False)

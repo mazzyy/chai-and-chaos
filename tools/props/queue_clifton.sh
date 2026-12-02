@@ -4,11 +4,11 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 QUEUE=("cl-generator 3000 512" "cl-planter 3000 512" "cl-dustbin 1500 256" "cl-barrier 1500 256" "cl-gas-riser 1500 256"
-       "cl-water-cooler 2000 512" "cl-street-sign 800 256" "cl-bench 1500 512" "cl-ac-split 2500 512" "cl-kiosk 3000 512" "cl-pavilion 20000 2048" "cl-water-tank 1500 512")
+       "cl-water-cooler 2000 512" "cl-street-sign 800 256" "cl-bench 1500 512" "cl-ac-split 2500 512" "cl-kiosk 3000 512 7" "cl-pavilion 20000 2048 7" "cl-water-tank 1500 512")
 # TRELLIS needs most of the Mac's memory: before each model, wait until Unreal has been closed for 10 minutes in a row
 wait_for_unreal() {
   local quiet=0
-  while (( quiet < 10 )); do
+  while (( quiet < 2 )); do
     if pgrep -f "UnrealEditor" >/dev/null; then
       (( quiet > 0 )) && echo "[queue] $(date '+%H:%M') Unreal opened again, waiting"
       quiet=0

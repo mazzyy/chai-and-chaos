@@ -10,17 +10,17 @@ import kit as K
 from kit import lin, tube
 
 UP = np.array([0, 1.0, 0])
-N_ADS, PARTY_3P, PARTY_QM = 7, 7, 8                 # poster sheet cells (tools/hero/posters.py): 0..6 ads, 7 and 8 used once each
-PART = {7: (.167, .833)}                            # the 3P poster is 2:1: only the middle of its cell
+N_ADS, PARTY_3P, PARTY_QM = 12, 12, 13              # poster sheet cells (tools/hero/posters.py): 0..11 ads, 12 and 13 used once each
+PART = {12: (.167, .833)}                            # the 3P poster is 2:1: only the middle of its cell
 STEEL, DARK, RUST = lin(146, 150, 150), lin(38, 40, 42), lin(120, 84, 60)
 
 
 def cell_uv(k, u0=0.0, u1=1.0):
     """uv of poster k (optionally only the part u0..u1 across it, for narrow banners)"""
-    c, r = k % 2, (k // 2) % 6
+    c, r = k % 2, (k // 2) % 12
     a, b = c / 2 + .002, (c + 1) / 2 - .002
     a, b = a + (b - a) * u0, a + (b - a) * u1
-    v0, v1 = r / 6 + .002, (r + 1) / 6 - .002
+    v0, v1 = r / 12 + .001, (r + 1) / 12 - .001
     return [(a, v1), (b, v1), (b, v0), (a, v0)]                     # bottom-left, bottom-right, top-right, top-left
 
 

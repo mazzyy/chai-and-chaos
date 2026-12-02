@@ -25,6 +25,7 @@ import landmark_kit as LK  # noqa: E402
 import billboard_kit as BB
 N_ADS_ = BB.N_ADS  # noqa: E402
 import traffic_kit as TK  # noqa: E402
+import props_place as PP  # noqa: E402
 
 NAME, PREFIX = "clifton_mall", "CM_"
 OUT = ROOT / "build" / "hero" / NAME
@@ -381,6 +382,7 @@ def mall_podium(m, poly, H, seed, roads_u, plaza_inst):
 
 # ------------------------------------------------------------------ build
 meshes = {}
+PAV = [None]
 roofs = []
 plaza_palms = []
 ENTRANCE = {}
@@ -498,7 +500,7 @@ for x, z in plaza_palms:
     inst.append(dict(glb=str(ROOT / "build/hero/nature/NT_Palm.glb"), e=x + O[0], s=z + O[1], y=.6, yaw=rng.uniform(0, 360), scale=rng.uniform(7.5, 9.0), kind="palm"))
 # billboards: unipoles along the main roads, a gantry over the widest road, rooftop frames on a few blocks
 bb = K.Mesh()
-kk, used = 0, []
+kk, used, faces = 0, [], []
 for L, h, hw, nm in roads:
     if hw not in ("primary", "secondary") or L.length < 60:
         continue
@@ -514,7 +516,7 @@ for L, h, hw, nm in roads:
             BB.unipole(bb, b, t, W=9.0, Hp=4.5, k_front=BB.PARTY_3P, k_back=3)
         else:
             BB.unipole(bb, b, t, k_front=kk % N_ADS_, k_back=(kk + 3) % N_ADS_, vee=40 if kk % 2 else 0)
-        used.append(b); kk += 1
+        used.append(b); faces.append((b, t)); kk += 1
 prim = max([r for r in roads if r[2] == "primary"], key=lambda r: r[0].length, default=None)
 if prim:
     L, h = prim[0], prim[1]
@@ -544,6 +546,50 @@ for J, legs in juncs:
     TK.junction(sig, J, legs, rng)
 print(len(juncs), "signalled junctions")
 meshes[f"{PREFIX}Signals"] = sig
+# ---- street props
+if ENTRANCE:                                             # forecourt: benches, water coolers, dustbins, planters
+    ep, en, ed = ENTRANCE["p"], ENTRANCE["n"], ENTRANCE["d"]
+    for j in (-1, 1):
+        for k in (11.0, 18.0, 25.0):
+            c = ep + en * k + ed * j * 12.5
+            if not roads_u.buffer(1).contains(Point(*c)):
+                PP.put(inst, "cl-bench", O, c, -ed * j, ground=.2)
+        PP.put(inst, "cl-water-cooler", O, ep + en * 5.5 + ed * j * 11.0, en, ground=.2)
+        PP.put(inst, "cl-dustbin", O, ep + en * 6.0 + ed * j * 9.5, en, ground=.2)
+        for k in (8.0, 15.0, 22.0):
+            c = ep + en * k + ed * j * 15.0
+            if not roads_u.buffer(1).contains(Point(*c)):
+                PP.put(inst, "cl-planter", O, c, en, ground=.2, extra=1.2)
+    for j in (-1, 1):                                    # barriers stacked at the drop-off
+        PP.put(inst, "cl-barrier", O, ep + en * 30 + ed * j * 4.0, ed, ground=.2)
+nk = 0
+for L, h, hw, nm in roads:                               # kiosks on the main roads' footpaths
+    if hw != "primary" or nk >= 3 or L.length < 80:
+        continue
+    p = L.interpolate(L.length * .35); q = L.interpolate(L.length * .35 + 1)
+    t = np.array([q.x - p.x, q.y - p.y]); t /= np.linalg.norm(t); n = np.array([-t[1], t[0]])
+    for sgn in (1, -1):
+        c = np.array([p.x, p.y]) + n * sgn * (h + 2.6)
+        if inner.contains(Point(*c)) and not roads_u.buffer(.8).contains(Point(*c)) and not any(B["poly"].buffer(1).contains(Point(*c)) for B in blds):
+            PP.put(inst, "cl-kiosk", O, c, -n * sgn, ground=.2); nk += 1
+            PP.put(inst, "cl-dustbin", O, c + t * 1.6, -n * sgn, ground=.2)
+            break
+for J, legs in juncs:                                    # street signs at junction corners
+    v, h = legs[0]
+    v = np.asarray(v); n = np.array([-v[1], v[0]])
+    c = J + v * (h + 4) - n * (h + 2.0)
+    if not roads_u.contains(Point(*c)):
+        PP.put(inst, "cl-street-sign", O, c, v, ground=.2)
+sandp = [g for g in (unary_union(sand).intersection(inner).geoms if sand and hasattr(unary_union(sand).intersection(inner), "geoms") else ([unary_union(sand).intersection(inner)] if sand else []))]
+if sandp and False:                                      # pavilion skipped (owner, 2 Dec)
+    g = max(sandp, key=lambda q: q.area)
+    c = np.array(g.representative_point().coords[0])
+    near = min(roads, key=lambda r: r[0].distance(Point(*c)))[0]
+    pr = near.interpolate(near.project(Point(*c)))
+    PP.put(inst, "cl-pavilion", O, c, np.array([pr.x - c[0], pr.y - c[1]]), ground=.12)
+    PAV[0] = c
+print(sum(1 for i in inst if i["kind"] == "prop"), "props")
+inst[:] = [it for it in inst if it["kind"] != "palm" or all(np.hypot(it["e"] - O[0] - u[0], it["s"] - O[1] - u[1]) > 9 for u in used)]   # palms keep clear of billboards
 meshes[f"{PREFIX}Billboards"] = bb
 meshes[f"{PREFIX}Poles"] = poles
 
@@ -584,8 +630,13 @@ if juncs:                                                   # look at a signalle
     J = juncs[0][0]
     cams.append(dict(name="junction", pos=[J[0] + O[0] - 30, J[1] + O[1] - 22, 2.0], target=[J[0] + O[0], J[1] + O[1], 3.0], lens=22))
     cams.append(dict(name="junction_air", pos=[J[0] + O[0] - 60, J[1] + O[1] - 60, 45], target=[J[0] + O[0], J[1] + O[1], 0], lens=24))
-for i, u in enumerate(used[:2]):
-    cams.append(dict(name=f"billboard{i}", pos=[u[0] + O[0] + 28, u[1] + O[1] + 18, 2.0], target=[u[0] + O[0], u[1] + O[1], 11], lens=22))
+for i, (u, t_) in enumerate(faces[:2]):
+    cams.append(dict(name=f"billboard{i}", pos=[u[0] + t_[0] * 30 + t_[1] * 6 + O[0], u[1] + t_[1] * 30 - t_[0] * 6 + O[1], 3.0], target=[u[0] + O[0], u[1] + O[1], 12.5], lens=26))
+if PAV[0] is not None:
+    cams.append(dict(name="pavilion", pos=[PAV[0][0] + O[0] + 18, PAV[0][1] + O[1] - 20, 4.0], target=[PAV[0][0] + O[0], PAV[0][1] + O[1], 4.0], lens=26))
+if ENTRANCE:
+    fc = ENTRANCE["p"] + ENTRANCE["n"] * 32 + ENTRANCE["d"] * 6
+    cams.append(dict(name="props_forecourt", pos=[fc[0] + O[0], fc[1] + O[1], 1.7], target=[ENTRANCE["p"][0] + O[0], ENTRANCE["p"][1] + O[1], 2.5], lens=22))
 layout["cams"] = cams
 (OUT / "layout.json").write_text(json.dumps(layout, default=float))
 print(f"{len(meshes)} meshes, {tot:,} triangles, {len(inst)} palms ->", OUT)
