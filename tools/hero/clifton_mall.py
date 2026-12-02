@@ -21,6 +21,10 @@ import common as C  # noqa: E402
 from export_for_unreal import GLBWriter  # noqa: E402
 import kit as K  # noqa: E402
 from kit import lin, tube  # noqa: E402
+import landmark_kit as LK  # noqa: E402
+import billboard_kit as BB
+N_ADS_ = BB.N_ADS  # noqa: E402
+import traffic_kit as TK  # noqa: E402
 
 NAME, PREFIX = "clifton_mall", "CM_"
 OUT = ROOT / "build" / "hero" / NAME
@@ -233,22 +237,174 @@ def apartments(m, poly, floors, seed, roads_u):
     return H
 
 
+def frame_of(poly, sea=(0, 1)):
+    """centre, long axis d, across axis n (pointing to the sea), length, width of a footprint"""
+    mr = poly.minimum_rotated_rectangle
+    c = list(mr.exterior.coords)
+    e0, e1 = np.array(c[1]) - np.array(c[0]), np.array(c[2]) - np.array(c[1])
+    if np.linalg.norm(e0) < np.linalg.norm(e1):
+        e0, e1 = e1, e0
+    d, L, W = e0 / np.linalg.norm(e0), float(np.linalg.norm(e0)), float(np.linalg.norm(e1))
+    n = np.array([-d[1], d[0]])
+    if n @ np.array(sea) < 0:
+        n = -n
+    cc = np.array(mr.centroid.coords[0])
+    return cc, d, n, L, W
+
+
+def floors(m, ring_fn, H, glass, band, k_floor=3.6):
+    """curtain wall by floors: glass, then a thin light spandrel band; ring_fn(y) -> list of (x, z) around the tower"""
+    y = 0.0
+    while y < H - .1:
+        for y0, y1, mat, col in ((y, min(y + k_floor - .7, H), "glass", glass), (min(y + k_floor - .7, H), min(y + k_floor, H), "metal", band)):
+            if y1 - y0 < .05:
+                continue
+            A, B = ring_fn(y0), ring_fn(y1)
+            secs = [[np.array([p[0], y0, p[1]]) for p in A], [np.array([p[0], y1, p[1]]) for p in B]]
+            LK.loft(m, mat, secs, col, .9, cap_top=False)
+        y += k_floor
+
+
+def sail_twins(m, poly, H=150.0):
+    """two towers side by side, each a curved blue glass sail facing the sea, with white spines rising to points"""
+    c, d, n, L, W = frame_of(poly)
+    wt = L / 2 - 2.5
+    for sgn in (-1, 1):
+        cc = c + d * sgn * (wt / 2 + 1.6)
+        back = cc - n * W * .42
+        def ring(y, cc=cc, back=back):
+            k = 14
+            pts = [back - d * wt / 2, back + d * wt / 2]
+            for i in range(1, k):                                   # curved front: a bulging arc
+                t = i / k
+                u = wt / 2 - wt * t
+                bulge = W * .84 + W * .16 * math.sin(math.pi * t)
+                lean = -2.5 * (y / H) ** 2                             # the sail leans back a little at the top
+                pts.append(back + d * u + n * (bulge + lean))
+            return pts[:1] + pts[1:]
+        floors(m, ring, H, lin(140, 190, 236), lin(200, 220, 236))
+        top = ring(H)
+        LK.loft(m, "metal", [[np.array([p[0], H, p[1]]) for p in top], [np.array([p[0], H + 1.2, p[1]]) for p in top]], lin(236, 238, 240), .9)
+        for side in (-1, 1):                                          # white spines up the two edges, ending in points
+            base = back + d * side * wt / 2 + n * W * .45
+            LK.blade(m, "cwhite", base, n, W * .9, 1.6, W * .5, 1.1, H + 4, 16 if side == sgn else 7, lin(250, 250, 250), .9, steps=10)
+        bk = K.Frame(m, back + d * wt / 2, back - d * wt / 2, -n, 0)  # white back with narrow window slots
+        bk.rect("cwhite", 0, bk.L, 0, H, 0, lin(250, 250, 250), .85)
+        for u in np.arange(1.5, bk.L - 1, 3.0):
+            bk.rect("glass", u, u + .9, 8, H - 4, .02, lin(150, 190, 230), 1)
+
+
+def blade_tower(m, poly, H=118.0):
+    """glass blocks either side of a tall white concave blade that rises well above the roof to a point"""
+    c, d, n, L, W = frame_of(poly)
+    box = [c - d * L * .45 - n * W * .45, c + d * L * .45 - n * W * .45, c + d * L * .45 + n * W * .45, c - d * L * .45 + n * W * .45]
+    floors(m, lambda y: box, H, lin(110, 170, 230), lin(190, 210, 230))
+    from shapely.geometry import Polygon as Pg
+    cap(m, "roof", Pg(box), H, lin(200, 200, 196), .7)
+    LK.blade(m, "cwhite", c + n * W * .47, d, L * .42, 4.0, 1.2, 2.0, H + 6, 24, lin(252, 252, 252), .9, steps=12)
+    LK.blade(m, "cwhite", c - n * W * .47, d, L * .3, 3.0, 1.0, 1.6, H + 2, 10, lin(252, 252, 252), .9, steps=8)
+    f = K.Frame(m, c - d * L * .5 - n * W * .5, c + d * L * .5 - n * W * .5, -n, 0)
+    f.box("cwhite", -1, f.L + 1, 0, 9, 0, 2, lin(250, 250, 250), .85, back=True)
+
+
+def mall_podium(m, poly, H, seed, roads_u, plaza_inst):
+    """the white mall: square-panel grid, lit shops under white sail shades, big arch with a glowing vault, sign band"""
+    r = random.Random(seed)
+    es = edges(poly)
+    main = max(es, key=lambda e: e[3] * (2 if roads_u.distance(Point(*((e[0] + e[1]) / 2))) < 30 else 1))
+    W_ = lin(248, 248, 246)
+    for a, b, n, L in es:
+        f = K.Frame(m, a, b, n, seed)
+        f.rect("glass", 0, L, 0, 6.0, 0, lin(150, 170, 180), 1)
+        for u in np.arange(0, L - 5.9, 6.0):
+            f.box("cwhite", u, u + .5, 0, 6.0, 0, .35, W_, .9)
+            f.rect("glow", u + .5, u + 6, .2, 5.8, -4.0, lin(*r.choice(((250, 236, 214), (236, 240, 246), (252, 226, 200)))), 1)
+            f.box("glow", u + 1, u + 5.5, 5.4, 5.5, -3.5, -.6, lin(255, 250, 240), 1)
+            for k in range(r.randint(1, 3)):
+                x = u + r.uniform(1, 4.8)
+                f.box("metal", x, x + r.uniform(.5, 1.2), 0, r.uniform(1.2, 2.2), -r.uniform(1.4, 3.0), -r.uniform(.8, 1.3), lin(*r.choice(((40, 40, 44), (200, 60, 60), (230, 230, 226), (60, 90, 140)))), .8)
+            if L > 12:                                                       # white triangular sail shade over the shop
+                p0, p1, p2 = f.P(u + .3, 6.3, .1), f.P(u + 5.9, 6.3, .1), f.P(u + 3.1, 4.4, 3.4)
+                nn = np.cross(p1 - p0, p2 - p0); nn = nn / (np.linalg.norm(nn) + 1e-9)
+                m.tri("cwhite", [p0, p1, p2], nn, [(0, 0), (1, 0), (.5, 1)], lin(252, 252, 250), .95, 0)          # both faces: thin sail
+                m.tri("cwhite", [p0, p2, p1], -nn, [(0, 0), (.5, 1), (1, 0)], lin(240, 240, 238), .95, 0)
+        f.rect("cwhite", 0, L, 6.0, H, 0, W_, .9)
+        for u in np.arange(0, L, 2.4):                                       # square panel grid
+            f.box("metal", u, u + .05, 6.0, H, 0, .03, lin(200, 200, 198), .9)
+        for y in np.arange(6.0, H, 2.4):
+            f.box("metal", 0, L, y, y + .05, 0, .03, lin(200, 200, 198), .9)
+        f.box("cwhite", -.2, L + .2, H, H + 1.4, -.3, .3, W_, .9, back=True)
+        if L > 20:                                                           # sign band: plain back-lit boxes (no brands)
+            for u in np.arange(3, L - 10, 16):
+                f.box("metal", u, u + 11, H - 4.4, H - 1.4, .03, .45, lin(26, 26, 28), .9)
+                f.box("glow", u + 1.2, u + 9.8, H - 3.5, H - 2.3, .45, .47, lin(*r.choice(((255, 255, 255), (250, 210, 120), (190, 220, 255)))), 1)
+        if a is main[0]:                                                     # the arch entrance with its glowing vault
+            uc = L / 2
+            ENTRANCE.update(p=f.P(uc, 0, 0)[[0, 2]], n=np.array(n, float), d=np.array(f.d[[0, 2]], float))
+            for u0_, u1_ in ((uc - 9.5, uc - 9.2), (uc + 9.2, uc + 9.5)):      # entrance block: sides + top, open front
+                f.box("cwhite", u0_, u1_, 0, H + 3, 0, 3.0, W_, .9)
+            f.box("cwhite", uc - 9.5, uc + 9.5, H + 2.6, H + 3, 0, 3.0, W_, .9)
+            g = K.Frame(m, f.P(uc - 9.5, 0, 3.0)[[0, 2]], f.P(uc + 9.5, 0, 3.0)[[0, 2]], f.n[[0, 2]], seed)
+            g.wall("cwhite", 0, 19, 0, H + 3, [(3.0, 16.0, 0, 8.0, 1)], W_, 0, .9)
+            for k in range(24):                                              # arch rim, a little proud
+                t0, t1 = math.pi * k / 24, math.pi * (k + 1) / 24
+                g.rod("metal", (9.5 - 6.7 * math.cos(t0), 8.0 + 6.7 * math.sin(t0), .15), (9.5 - 6.7 * math.cos(t1), 8.0 + 6.7 * math.sin(t1), .15), .25, W_, .9)
+            vc = g.P(9.5, 0, -1.0)
+            LK.half_dome(m, "glow", vc[[0, 2]], -f.n[[0, 2]], 6.4, 8.0, lin(255, 214, 140), 1)   # warm coffered vault
+            g.rect("glow", 3.2, 15.8, 0, 8.0, -7.0, lin(255, 232, 196), 1)
+            g.rect("glass", 3.2, 15.8, 0, 4.2, -6.5, lin(200, 210, 214), 1)
+            g.box("metal", 4.5, 14.5, 9.0, 10.6, 0, .4, lin(30, 30, 32), .9)                        # name board (blank, lit edge)
+            g.box("glow", 4.8, 14.2, 9.3, 10.3, .4, .42, lin(255, 250, 240), 1)
+            # forecourt: palms in round planters with lit trunks, bollards
+            for i_ in range(-3, 4):
+                for j_ in (8.0, 15.0, 22.0):
+                    if i_ == 0 and j_ < 16:
+                        continue
+                    pc = f.P(uc + i_ * 7.0, 0, j_)
+                    if roads_u.buffer(2).contains(Point(pc[0], pc[2])):
+                        continue
+                    LK.arc_band(m, "cwhite", (pc[0], pc[2]), 1.1, 1.4, 0, 2 * math.pi, .2, .7, W_, .9, k=20)
+                    LK.disc(m, "lawn", (pc[0], pc[2]), 1.15, .62, lin(90, 110, 60), .8, k=20)
+                    for q in range(26):                                       # fairy lights wound up the trunk
+                        t0, t1 = q * .55, (q + 1) * .55
+                        A = pc + np.array([.3 * math.cos(t0), .7 + q * .13, .3 * math.sin(t0)])
+                        B = pc + np.array([.3 * math.cos(t1), .7 + (q + 1) * .13, .3 * math.sin(t1)])
+                        tube(m, "glow", A, B, .025, .025, lin(255, 230, 170), 1, 0, 3)
+                    plaza_inst.append((pc[0], pc[2]))
+            for i_ in np.arange(-24, 25, 3.0):
+                bp = f.P(uc + i_, 0, 27.5)
+                if not roads_u.buffer(1).contains(Point(bp[0], bp[2])):
+                    tube(m, "metal", bp, bp + UP * .9, .09, .09, lin(40, 40, 42), .8, 0, 8)
+                    tube(m, "glow", bp + UP * .9, bp + UP * 1.0, .095, .095, lin(255, 240, 220), 1, 0, 8)
+    cap(m, "roof", poly, H, lin(186, 184, 178), .6)
+
+
 # ------------------------------------------------------------------ build
 meshes = {}
+roofs = []
+plaza_palms = []
+ENTRANCE = {}
 roads_u = unary_union([L.buffer(h) for L, h, *_ in roads])
 for i, B in enumerate(blds):
     m = K.Mesh()
     p, lv, nm = B["poly"], B["levels"], B["name"]
     if "Mall" in nm:
-        podium(m, p, 26.0, i, roads_u)
+        mall_podium(m, p, 24.0, i, roads_u, plaza_palms)
         kind = "mall"
+    elif nm == "Habour Front":
+        sail_twins(m, p, 150.0)
+        kind = "sailtowers"
+    elif nm == "Dolmen Executive Tower":
+        blade_tower(m, p, 118.0)
+        kind = "bladetower"
     elif lv and lv >= 13 or B["kind"] == "commercial" and p.area > 1500:
         H = {"Habour Front": 150.0, "Dolmen Executive Tower": 118.0}.get(nm, (lv or 28) * FLOOR + 8)
         glass_tower(m, p, H, i, rng.choice(((120, 170, 180), (110, 150, 176), (140, 176, 170))))
         kind = "tower"
     else:
-        apartments(m, p, lv or rng.choice((3, 4, 4, 5, 6)), i, roads_u)
+        Hb = apartments(m, p, lv or rng.choice((3, 4, 4, 5, 6)), i, roads_u)
         kind = "block"
+        roofs.append((p, Hb, m))
     meshes[f"{PREFIX}B{i:03d}_{kind}"] = m
     px = K.Mesh()
     cap(px, "concrete", p.buffer(-.8), 1.0, lin(150, 150, 150))
@@ -259,6 +415,8 @@ gnd = K.Mesh()
 inner = area.buffer(20)
 road_poly = roads_u.intersection(inner)
 park_poly = unary_union(parks).intersection(inner).difference(road_poly) if parks else Polygon()
+if ENTRANCE:                                            # the forecourt in front of the arch is a plaza, not parking
+    park_poly = park_poly.difference(Point(*(ENTRANCE["p"] + ENTRANCE["n"] * 12)).buffer(30))
 foot = unary_union([L.buffer(h + 3.6) for L, h, *_ in roads]).intersection(inner).difference(road_poly)
 bfoot = unary_union([B["poly"].buffer(6) for B in blds]).intersection(inner).difference(road_poly).difference(park_poly)
 plaza = unary_union([foot, bfoot])
@@ -323,7 +481,7 @@ for L, h, hw, nm in roads:
             if not inner.contains(Point(*b)) or roads_u.contains(Point(*b)) or any(B["poly"].buffer(1.5).contains(Point(*b)) for B in blds):
                 continue
             if hw == "primary" or rng.random() < .5:
-                inst.append(dict(glb=str(ROOT / "build/hero/nature/NT_Palm.glb"), e=b[0] + O[0], s=b[1] + O[1], y=.2, yaw=rng.uniform(0, 360), scale=rng.uniform(.9, 1.2), kind="palm"))
+                inst.append(dict(glb=str(ROOT / "build/hero/nature/NT_Palm.glb"), e=b[0] + O[0], s=b[1] + O[1], y=.2, yaw=rng.uniform(0, 360), scale=rng.uniform(8.0, 11.0), kind="palm"))
             if (int(s) // 14) % 2 == 0:                                  # double-arm street lamp
                 B3 = np.array([b[0] - t[0] * 3, .2, b[1] - t[1] * 3])
                 tube(poles, "metal", B3, B3 + UP * 10, .11, .07, lin(160, 162, 160), .5, 0, 8)
@@ -333,7 +491,60 @@ for L, h, hw, nm in roads:
                     fh = K.Frame(poles, tip[[0, 2]] - t * .3, tip[[0, 2]] + t * .3, np.array([n[0], n[1]]) * sg, 0)
                     fh.box("metal", 0, .6, 9.85, 10.05, -.3, .3, lin(70, 72, 72), .6, back=True)
                     fh.box("glow", .05, .55, 9.84, 9.85, -.25, .25, lin(255, 240, 210), 1, back=True)
+                if (int(s) // 28) % 2 == 0:                                                    # festival / brand banners on the lamp
+                    BB.pole_banners(poles, (B3[0], B3[2]), t, H=4.5, k=int(s) % N_ADS_)
         s += rng.uniform(11, 15)
+for x, z in plaza_palms:
+    inst.append(dict(glb=str(ROOT / "build/hero/nature/NT_Palm.glb"), e=x + O[0], s=z + O[1], y=.6, yaw=rng.uniform(0, 360), scale=rng.uniform(7.5, 9.0), kind="palm"))
+# billboards: unipoles along the main roads, a gantry over the widest road, rooftop frames on a few blocks
+bb = K.Mesh()
+kk, used = 0, []
+for L, h, hw, nm in roads:
+    if hw not in ("primary", "secondary") or L.length < 60:
+        continue
+    for s_ in np.arange(30, L.length - 20, 75):
+        p = L.interpolate(s_); q = L.interpolate(min(s_ + 1, L.length))
+        t = np.array([q.x - p.x, q.y - p.y]); t /= np.linalg.norm(t) + 1e-9
+        n = np.array([-t[1], t[0]])
+        b = np.array([p.x, p.y]) + n * (h + 4.5)
+        if not inner.contains(Point(*b)) or roads_u.buffer(1).contains(Point(*b)) or any(B["poly"].buffer(7).contains(Point(*b)) for B in blds) \
+                or any(np.linalg.norm(b - u) < 45 for u in used):
+            continue
+        if kk == 0:                                           # the one 3P party billboard (2:1), the back shows an ad
+            BB.unipole(bb, b, t, W=9.0, Hp=4.5, k_front=BB.PARTY_3P, k_back=3)
+        else:
+            BB.unipole(bb, b, t, k_front=kk % N_ADS_, k_back=(kk + 3) % N_ADS_, vee=40 if kk % 2 else 0)
+        used.append(b); kk += 1
+prim = max([r for r in roads if r[2] == "primary"], key=lambda r: r[0].length, default=None)
+if prim:
+    L, h = prim[0], prim[1]
+    p = L.interpolate(L.length * .4); q = L.interpolate(L.length * .4 + 1)
+    t = np.array([q.x - p.x, q.y - p.y]); t /= np.linalg.norm(t); n = np.array([-t[1], t[0]])
+    BB.gantry(bb, np.array([p.x, p.y]) - n * (h + .8), np.array([p.x, p.y]) + n * (h + .8), k_front=4, k_back=5)
+for p_, Hb, m_ in sorted(roofs, key=lambda r: -r[0].area)[:5]:
+    c = np.array(p_.representative_point().coords[0])
+    near = min(roads, key=lambda r: r[0].distance(Point(*c)))[0]
+    pr = near.interpolate(near.project(Point(*c)))
+    dvec = np.array([pr.x - c[0], pr.y - c[1]]); dvec /= np.linalg.norm(dvec) + 1e-9
+    if p_.buffer(-1).contains(Point(*(c + np.array([-dvec[1], dvec[0]]) * 5))) and p_.buffer(-1).contains(Point(*(c - np.array([-dvec[1], dvec[0]]) * 5))):
+        BB.rooftop(m_, c, dvec, Hb + .9, k=kk % N_ADS_); kk += 1
+for p_, Hb, m_ in sorted([r for r in roofs if r[1] > 18], key=lambda r: -r[1])[:2]:          # vinyl wraps on the tallest blocks
+    es_ = [e for e in edges(p_) if e[3] > 10]
+    if es_:
+        a, b, n, L_ = min(es_, key=lambda e: roads_u.distance(Point(*((e[0] + e[1]) / 2))))
+        BB.wrap(m_, a + (b - a) / L_ * 1.0, b - (b - a) / L_ * 1.0, n, 6.0, Hb - 2.5, kk % N_ADS_); kk += 1
+if ENTRANCE:                                                                                  # LED screen at the forecourt edge
+    ep, en, ed = ENTRANCE["p"], ENTRANCE["n"], ENTRANCE["d"]
+    spot = ep + en * 27 + ed * 18
+    if not roads_u.buffer(1).contains(Point(*spot)):
+        BB.led(bb, spot, en, k=1)
+sig = K.Mesh()
+juncs = TK.find_junctions([(L, h, hw) for L, h, hw, nm in roads], inner)
+for J, legs in juncs:
+    TK.junction(sig, J, legs, rng)
+print(len(juncs), "signalled junctions")
+meshes[f"{PREFIX}Signals"] = sig
+meshes[f"{PREFIX}Billboards"] = bb
 meshes[f"{PREFIX}Poles"] = poles
 
 tot = 0
@@ -351,13 +562,30 @@ L0 = min(roads, key=lambda r: r[0].distance(mall["poly"]))[0]
 pa = L0.interpolate(L0.project(ent))
 d = np.array([ent.x - pa.x, ent.y - pa.y]); d /= np.linalg.norm(d)
 side = np.array([-d[1], d[0]])
-line = [[float(pa.x + side[0] * k + O[0]), float(pa.y + side[1] * k + O[1])] for k in np.linspace(-120, 120, 25)]
+if ENTRANCE:                                     # shots look at the arch entrance from the forecourt
+    ep, en, ed = ENTRANCE["p"], ENTRANCE["n"], ENTRANCE["d"]
+    base = ep + en * 40
+    line = [[float(base[0] + ed[0] * k + O[0]), float(base[1] + ed[1] * k + O[1])] for k in np.linspace(-120, 120, 25)]
+    sg = 1 if (ed[1] * en[0] - ed[0] * en[1]) > 0 else -1                 # which side of the line the mall is on (preview's frame)
+    ent_shots = {"entrance": [120, -sg * 4, 1.7, .1, sg * 40, 7, 22], "forecourt": [105, sg * 6, 1.7, 18, sg * 40, 10, 18],
+                 "approach": [120, -sg * 25, 2.0, .1, sg * 40, 20, 24]}
+else:
+    line = [[float(pa.x + side[0] * k + O[0]), float(pa.y + side[1] * k + O[1])] for k in np.linspace(-120, 120, 25)]
+    ent_shots = {}
 tw = json.loads((ROOT / "build/hero/towers/layout.json").read_text())["towers"]
 layout = dict(origin=O.tolist(), half=5.6, prefix=PREFIX, meshes=sorted(meshes), clear=[W_(B["poly"].buffer(1)) for B in blds], corridor=W_(area),
               line=line, lots=[], extras=[], originals=[W_(B["poly"]) for B in blds], instances=inst,
-              no_collision=[f"{PREFIX}Poles"], proxy_prefix=f"{PREFIX}Proxy", remove_setpieces=[],
+              no_collision=[f"{PREFIX}Poles", f"{PREFIX}Signals"], proxy_prefix=f"{PREFIX}Proxy", remove_setpieces=[],
               shots={"front": [120, 24, 1.7, 10, -30, 14, 22], "road": [30, 2, 1.7, 80, 0, 8, 24], "drone": [60, 170, 110, 70, -90, 10, 22],
-                     "plaza": [100, 9, 1.7, 30, -35, 9, 20]},
+                     "plaza": [100, 9, 1.7, 30, -35, 9, 20], **ent_shots},
               preview_towers=[dict(glb=str(ROOT / f"build/hero/towers/{t['mesh']}.glb"), e=t["e"], s=t["s"], yaw=t["yaw"]) for t in tw if t["mesh"] == "TW_Icon"])
+cams = []
+if juncs:                                                   # look at a signalled junction from street level and from above
+    J = juncs[0][0]
+    cams.append(dict(name="junction", pos=[J[0] + O[0] - 30, J[1] + O[1] - 22, 2.0], target=[J[0] + O[0], J[1] + O[1], 3.0], lens=22))
+    cams.append(dict(name="junction_air", pos=[J[0] + O[0] - 60, J[1] + O[1] - 60, 45], target=[J[0] + O[0], J[1] + O[1], 0], lens=24))
+for i, u in enumerate(used[:2]):
+    cams.append(dict(name=f"billboard{i}", pos=[u[0] + O[0] + 28, u[1] + O[1] + 18, 2.0], target=[u[0] + O[0], u[1] + O[1], 11], lens=22))
+layout["cams"] = cams
 (OUT / "layout.json").write_text(json.dumps(layout, default=float))
 print(f"{len(meshes)} meshes, {tot:,} triangles, {len(inst)} palms ->", OUT)

@@ -21,6 +21,9 @@ import common as C  # noqa: E402
 from export_for_unreal import GLBWriter  # noqa: E402
 import kit as K  # noqa: E402
 import villa_kit as VK  # noqa: E402
+import billboard_kit as BB
+N_ADS_ = BB.N_ADS  # noqa: E402
+import traffic_kit as TK  # noqa: E402
 from kit import lin, tube  # noqa: E402
 
 NAME, PREFIX = "dha_district", "DH_"
@@ -237,12 +240,9 @@ for si, S in enumerate(streets):
         b = p + n * (WL - .45)
         if area.contains(Point(*b)) and clear_of(b):
             B = np.array([b[0], .1, b[1]])
-            tube(poles, "metal", B, B + UP * 7.2, .09, .06, lin(150, 152, 150), .5, 0, 8)
-            tip = B + UP * 7.45 - np.array([n[0], 0, n[1]]) * 1.6
-            tube(poles, "metal", B + UP * 6.9, tip, .04, .04, lin(150, 152, 150), .5, 0, 6)
-            hf = K.Frame(poles, tip[[0, 2]] - t * .25, tip[[0, 2]] + t * .25, -n, 0)
-            hf.box("metal", 0, .5, tip[1] - .12, tip[1] + .02, -.35, .25, lin(70, 72, 72), .6, back=True)
-            hf.box("glow", .05, .45, tip[1] - .13, tip[1] - .12, -.3, .2, lin(255, 240, 210), 1, back=True)
+            # the game's own street light (TRELLIS model used for all city street lights), arm over the road
+            instances.append(dict(glb=str(ROOT / "build/unreal/props/SM_StreetLight.glb"), e=b[0] + O[0], s=b[1] + O[1], y=.1,
+                                  yaw=math.degrees(math.atan2(-n[1], -n[0])), scale=1.0, kind="light"))
             lights.append(B)
             s += 33
         else:
@@ -329,6 +329,27 @@ for x in np.arange(-RADIUS, RADIUS, 20.0):
         if area.buffer(20).intersects(Point(x + 10, z + 10)):
             q = [np.array([x, .03, z]), np.array([x + 20, .03, z]), np.array([x + 20, .03, z + 20]), np.array([x, .03, z + 20])]
             ground.quad("verge", q, np.array([0, 1.0, 0]), [(v[0], v[2]) for v in q], lin(226, 214, 196), .45, 0)
+bb, used, kk = K.Mesh(), [], 0                                          # billboards along the main roads round the lanes
+for S in streets:
+    if S["hw"] not in ("secondary", "primary", "tertiary") or S["line"].length < 80:
+        continue
+    L = S["line"]
+    for s_ in np.arange(25, L.length - 15, 70):
+        p, t, n = frame_at(L, s_)
+        b = p + n * (S["half"] + 4.2)
+        if not area.contains(Point(*b)) or roads_u.buffer(1).contains(Point(*b)) or any(q.buffer(2).contains(Point(*b)) for q in taken) \
+                or any(np.linalg.norm(b - u) < 50 for u in used):
+            continue
+        BB.unipole(bb, b, t, H=9.5, W=10.0, Hp=3.4, k_front=BB.PARTY_QM if kk == 0 else kk % N_ADS_, k_back=(kk + 2) % N_ADS_, vee=40 if kk % 3 == 1 else 0)
+        used.append(b); kk += 1
+print(kk, "billboards")
+sig = K.Mesh()
+juncs = TK.find_junctions([(S["line"], S["half"], S["hw"]) for S in streets], area, kinds=("primary", "secondary", "tertiary"))
+for J, legs in juncs:
+    TK.junction(sig, J, legs, rng)
+print(len(juncs), "signalled junctions")
+meshes[f"{PREFIX}Signals"] = sig
+meshes[f"{PREFIX}Billboards"] = bb
 meshes[f"{PREFIX}Ground"], meshes[f"{PREFIX}Poles"], meshes[f"{PREFIX}Clutter"], meshes[f"{PREFIX}Conocarpus"] = ground, poles, clutter, conoc
 meshes.update(proxies)
 
@@ -348,9 +369,10 @@ seg = [list(S27.interpolate(d).coords[0]) for d in np.linspace(S27.length - 30, 
 layout = dict(origin=O.tolist(), half=3.2, prefix=PREFIX, meshes=sorted(meshes), clear=[W_(P["rect"].buffer(.5, join_style="mitre")) for P in plots],
               corridor=W_(area), line=[[float(x + O[0]), float(y + O[1])] for x, y in seg], lots=[], extras=[],
               originals=[W_(p) for p in polys if p.intersects(area)], instances=instances,
-              no_collision=[f"{PREFIX}Poles", f"{PREFIX}Clutter", f"{PREFIX}Conocarpus"], proxy_prefix=f"{PREFIX}Proxy", remove_setpieces=[],
+              no_collision=[f"{PREFIX}Poles", f"{PREFIX}Clutter", f"{PREFIX}Conocarpus", f"{PREFIX}Signals"], proxy_prefix=f"{PREFIX}Proxy", remove_setpieces=[],
               shots={"street": [20, 1.6, 1.7, 40, 0, 4.5, 24], "gate": [95, -2.6, 1.65, 6, -7.5, 2.0, 26], "lane": [150, 2.4, 1.7, 60, 0, 9, 30],
                      "corner": [40, -4.5, 1.7, 12, -9, 4, 24], "top": [125, -90, 110, 60, 20, 2, 20], "drone": [60, -40, 35, 140, 0, 6, 24]},
               preview_towers=[dict(glb=str(ROOT / f"build/hero/towers/{t['mesh']}.glb"), e=t["e"], s=t["s"], yaw=t["yaw"]) for t in tw if t["mesh"] == "TW_Icon"])
+layout["cams"] = [dict(name=f"billboard{i}", pos=[u[0] + O[0] + 26, u[1] + O[1] + 16, 2.0], target=[u[0] + O[0], u[1] + O[1], 10.5], lens=22) for i, u in enumerate(used[:2])]
 (OUT / "layout.json").write_text(json.dumps(layout, default=float))
 print(f"{len(meshes)} meshes, {tot:,} triangles, {len(instances)} tree instances ->", OUT)

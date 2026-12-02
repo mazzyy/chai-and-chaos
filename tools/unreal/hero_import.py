@@ -20,7 +20,7 @@ ROOT = f"{iw.GAME_ROOT}/Hero"
 MATS, TEX, DEST = f"{ROOT}/Materials", f"{ROOT}/Textures", f"{ROOT}/{STREET}"
 SRC, TSRC = REPO / "build" / "hero" / STREET, REPO / "assets" / "staging" / "hero" / "tex"
 TILE = dict(paint=2.5, plaster=4, plasterold=4, stone=2.4, concrete=4, metal=1.5, shutter=1.28, wood=1.2, fabric=1.5, slabs=2.4, road=8, kerb=2, wpink=4, wteal=4, wochre=4.4, wcream=4, wconc=4, wbase=2.9, shutterp=1.7, louvre=.98, bamboo=.95, awning=1.5, roof=8,
-            cwhite=4, cwhite2=4, cgrey=3, ccream=3.3, cslab=2.4, cwood=1.6, cjaali=1.2, verge=3, dust=4)      # Clifton / DHA (owner's images)
+            cwhite=4, cwhite2=4, cgrey=3, ccream=3.3, cslab=2.4, cwood=1.6, cjaali=1.2, verge=3, dust=4, cmarble=2.4)      # Clifton / DHA (owner's images)
 ASPECT = dict(shutter=2.0, shutterp=2.0, bamboo=2.0, awning=2.0, louvre=1 / .98, wbase=1.25)
 SHIFT = dict(louvre=(0, 1), wbase=(1, 0), slabs=(0, 0), road=(0, 0), roof=(1, 1))
 SETNAME = {"kerb": "plasterold"}
@@ -113,7 +113,7 @@ return c * lerp(1.0, 0.6, Wet);""", ins, F3, "Hero colour")
     return mat
 
 
-def simple(name, rough, spec=0.5, emissive=0.0, texture=None, two=False, col=None, glow=(.85, .95, 1.0), metal=0.0):
+def simple(name, rough, spec=0.5, emissive=0.0, texture=None, two=False, col=None, glow=(.85, .95, 1.0), metal=0.0, emissive_tex=0.0):
     mat = iw.new_material(name, MATS)
     mat.set_editor_property("used_with_nanite", True)          # a packaged game cannot add this later
     mat.set_editor_property("two_sided", two)
@@ -127,6 +127,10 @@ def simple(name, rough, spec=0.5, emissive=0.0, texture=None, two=False, col=Non
     MEL.connect_material_property(src, pin, MP.MP_BASE_COLOR)
     for v, p in ((rough, MP.MP_ROUGHNESS), (spec, MP.MP_SPECULAR), (metal, MP.MP_METALLIC)):
         MEL.connect_material_property(X(unreal.MaterialExpressionConstant, -500, 200, r=v), "", p)
+    if emissive_tex and texture:                                 # self-lit picture (LED screens)
+        k = X(unreal.MaterialExpressionMultiply, -300, 400, const_b=float(emissive_tex))
+        MEL.connect_material_expressions(src, "RGB", k, "A")
+        MEL.connect_material_property(k, "", MP.MP_EMISSIVE_COLOR)
     if emissive:
         e = X(unreal.MaterialExpressionConstant3Vector, -500, 400, constant=unreal.LinearColor(emissive * glow[0], emissive * glow[1], emissive * glow[2], 1))
         MEL.connect_material_property(e, "", MP.MP_EMISSIVE_COLOR)
@@ -169,7 +173,7 @@ def cutout(name, texture, leaf):
 
 T = {}
 for s in ("paving", "wpink", "wteal", "wochre", "wcream", "wconc", "wbase", "shutterp", "louvre", "bamboo", "awning", "roof", "paint", "plaster", "plasterold", "stone", "concrete", "metal", "shutter", "wood", "fabric", "slabs", "road",
-          "cwhite", "cwhite2", "cgrey", "ccream", "cslab", "cwood", "cjaali", "verge", "dust"):
+          "cwhite", "cwhite2", "cgrey", "ccream", "cslab", "cwood", "cjaali", "verge", "dust", "cmarble"):
     T[s] = (tex(f"{s}_c.jpg", "c"), tex(f"{s}_n.jpg", "n"), tex(f"{s}_m.png", "m"))
 goods = tex("goods_c.jpg", "c")
 log(f"textures in, goods size {goods.blueprint_get_size_x()}")
@@ -208,6 +212,8 @@ mats["signs"] = EAL.load_asset(f"{iw.GAME_ROOT}/Materials/M_Signs")
 mats["conoc"] = tinted("M_HeroConoc", tex("conoc.png", "c"))
 mats["bougain"] = tinted("M_HeroBougain", tex("bougain.png", "c"))
 mats["glow"] = simple("M_HeroGlow", 0.4, emissive=float(os.environ.get("JINNISTAN_GLOW", 40)), glow=(1.0, .9, .75))
+mats["poster"] = simple("M_HeroPoster", 0.45, texture=tex("poster2_c.jpg", "c"))
+mats["led"] = simple("M_HeroLED", 0.25, texture=EAL.load_asset(f"{TEX}/T_Hero_poster2_c"), emissive_tex=float(os.environ.get("JINNISTAN_LED", 6)))
 mats["solar"] = simple("M_HeroSolar", 0.12, 0.8, col=(0.015, 0.022, 0.05))
 mats["bark"] = EAL.load_asset("/Game/Jinnistan/Hero/nature/Materials/M_Bark")
 log("materials built")
@@ -240,7 +246,7 @@ def bring(path, dest, table, nanite):
     ns = mesh.get_editor_property("nanite_settings")
     if nanite or ns.get_editor_property("enabled"):
         ns.set_editor_property("enabled", nanite)
-        ns.set_editor_property("target_minimum_residency_in_kb", 16384)   # fully resident: no spiky half-streamed shapes
+        ns.set_editor_property("target_minimum_residency_in_kb", int(os.environ.get("JINNISTAN_RESIDENCY", 16384)))   # fully resident: no spiky half-streamed shapes (keep small for big districts)
         sub.set_nanite_settings(mesh, ns, apply_changes=True)
     EAL.save_loaded_asset(mesh)
     return mesh

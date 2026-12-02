@@ -14,7 +14,7 @@ EAL = unreal.EditorAssetLibrary
 GAME = "/Game/Jinnistan"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 INST = {"TR_Neem_A": f"{GAME}/Hero/vegetation/TR_Neem_A/StaticMeshes/TR_Neem_A", "TR_Neem_B": f"{GAME}/Hero/vegetation/TR_Neem_B/StaticMeshes/TR_Neem_B",
-        "NT_Palm": f"{GAME}/Hero/nature/Plants/NT_Palm/StaticMeshes/NT_Palm"}
+        "NT_Palm": f"{GAME}/Hero/nature/Plants/NT_Palm/StaticMeshes/NT_Palm", "SM_StreetLight": f"{GAME}/Props/SM_StreetLight/StaticMeshes/SM_StreetLight"}
 
 
 def log(m):

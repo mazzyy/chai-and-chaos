@@ -23,3 +23,4 @@ Nothing goes into the game before you have seen the preview.
 | `cl-bench.png` | A grey precast concrete park bench with a slatted wooden seat, slightly weathered. |
 | `cl-ac-split.png` | A modern white split air-conditioner outdoor unit with a round fan grille, on two steel wall brackets, copper pipes coming out of the side. |
 | `cl-kiosk.png` | A small square roadside snack kiosk (about 1.5 x 1.5 m) made of painted green steel sheet with a hinged front counter flap open, empty shelves inside. |
+| `cl-water-tank.png` | A typical Karachi rooftop plastic water tank (about 1000 litres): black or blue ribbed plastic with horizontal ridges, a round screw lid on top, an inlet pipe and a small overflow pipe, slightly dusty and sun-faded, standing on a low brick-and-cement stand. |

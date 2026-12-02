@@ -96,4 +96,9 @@ if flat != 1.0:                                   # squash the crown (umbrella-l
 tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in (tree, leaves))
 print("DRESS done", len(made), "twigs, total tris", tris)
 bpy.ops.object.select_all(action="DESELECT"); tree.select_set(True); leaves.select_set(True)
+bpy.context.view_layer.objects.active = tree
+bpy.ops.object.join()                                  # one object -> one Unreal static mesh named after the file
+tree = bpy.context.view_layer.objects.active
+tree.name = tree.data.name = os.path.splitext(os.path.basename(out))[0]
+bpy.ops.object.select_all(action="DESELECT"); tree.select_set(True)
 bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_image_format="JPEG", export_image_quality=90)

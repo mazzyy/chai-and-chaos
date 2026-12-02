@@ -63,3 +63,7 @@ for n, f in (("bougain", "Bougainvillea Sprays Cutout.png"), ("conoc", "Conocarp
     from scipy import ndimage as nd
     i = nd.distance_transform_edt(al < .5, return_distances=False, return_indices=True); c = np.where((al > .5)[..., None], c, c[i[0], i[1]])
     o_ = np.dstack([c, al]); Image.fromarray((o_ * 255).astype(np.uint8), "RGBA").resize((2048, 1024), Image.LANCZOS).save(OUT / f"{n}.png"); print(n, im.size)
+# white marble for the monuments: the owner's limestone slabs, colour taken out, veins kept
+sl2 = np.asarray(Image.open(OUT / "cslab_c.jpg"), np.float32) / 255
+g_ = sl2.mean(-1, keepdims=True); mar = np.clip(g_ + (sl2 - g_) * .18, 0, 1); mar = np.clip((mar - mar.mean()) * 1.6 + .86, 0, 1) * np.array([1.0, .99, .97])
+out("cmarble", mar, bump=1.2, rough=(.35, -.1), paint=.85)
