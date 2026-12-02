@@ -9,6 +9,21 @@ import kit as K
 OUT = ROOT / "build/hero/nature"; OUT.mkdir(parents=True, exist_ok=True)
 V = lambda *a: np.array(a, float); info = {}
 def save(n, m): w = GLBWriter(); w.mesh(n, m.prims()); w.write(OUT / f"{n}.glb"); print(n, m.ntris())
+def skin(m, pts, rr, k):
+    """continuous limb: shared rings, one steady frame along the curve, smooth normals, bark UV in whole repeats"""
+    P = np.array(pts); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    a = np.cross(T[0], V(1, 0, 0) if abs(T[0][0]) < .9 else V(0, 0, 1)); a /= np.linalg.norm(a); R, N_, vv = [], [], 0.0
+    rep = max(1, round(2 * math.pi * rr[0] / .55)); vs = []
+    for i, p in enumerate(P):
+        a = a - T[i] * (a @ T[i]); a /= np.linalg.norm(a); b = np.cross(T[i], a)
+        d = [a * math.cos(2 * math.pi * q / k) + b * math.sin(2 * math.pi * q / k) for q in range(k + 1)]
+        R.append([p + x * rr[i] for x in d]); N_.append(d)
+        if i: vv += np.linalg.norm(P[i] - P[i - 1])
+        vs.append(vv)
+    for i in range(len(P) - 1):
+        for q in range(k):
+            uv = [(rep * q / k, -vs[i]), (rep * (q + 1) / k, -vs[i]), (rep * (q + 1) / k, -vs[i + 1]), (rep * q / k, -vs[i + 1])]
+            m.quad("bark", [R[i][q], R[i][q + 1], R[i + 1][q + 1], R[i + 1][q]], np.array([N_[i][q], N_[i][q + 1], N_[i + 1][q + 1], N_[i + 1][q]]), uv, (1, 1, 1), 1)
 def tree(name, seed, H, spread, trunk):
     """natural crown: leaning forked trunk, limbs that reach up then out, drooping tips"""
     r, m, tw = random.Random(seed), K.Mesh(), []
@@ -16,9 +31,9 @@ def tree(name, seed, H, spread, trunk):
         n = 5 if lvl < 2 else 3; pts = [p]; d = d / np.linalg.norm(d)
         for i in range(n):
             d = d + V(r.gauss(0, .13), r.gauss(0, .06) + (.05 if lvl == 1 else -.03 * lvl), r.gauss(0, .13)); d /= np.linalg.norm(d); pts.append(pts[-1] + d * l / n)
-        for i in range(n):
-            a, b = rad * (1 - .5 * i / n), rad * (1 - .5 * (i + 1) / n)
-            K.tube(m, "bark", pts[i], pts[i + 1], a, b, (1, 1, 1), 1, 0, max(4, 10 - lvl * 2))
+        rr = [rad * (1 - .5 * i / n) for i in range(n + 1)]
+        if lvl == 0: rr[0] *= 1.45                               # root flare
+        skin(m, pts, rr, (14, 9, 6, 4)[lvl])
         if lvl >= 2:
             for i in range(1, n + 1):
                 for _ in range(2 if i < n else 3):
@@ -63,4 +78,17 @@ L = K.lin; DRY = [L(*c) for c in ((188, 172, 104), (168, 160, 86), (144, 148, 74
 tree("NT_TreeA", 5, 8.5, 1.0, .34); tree("NT_TreeB", 21, 7.4, 1.25, .28); tree("NT_TreeC", 34, 9.6, .85, .38)
 grass("NT_GrassLawn", 1, 34, .07, .2, .9, GREEN, .36); grass("NT_GrassMix", 2, 30, .12, .38, .8, GREEN[:3] + DRY[:3], .34); grass("NT_GrassTall", 3, 34, .3, .85, .75, DRY + GREEN[:2], .3)
 bush("NT_Bush", 6)
+def palm(name, seed):
+    """1 m tall date / coconut palm (instances scale it): smooth curved trunk, arching fronds with a folded midrib"""
+    r, m = random.Random(seed), K.Mesh(); pts = [V(math.sin(t * 1.4) * .07, t * .92 - .02, 0) for t in np.linspace(0, 1, 13)]; skin(m, pts, [.034] + [.026 - .008 * t for t in np.linspace(0, 1, 12)], 14); top = pts[-1]
+    for k in range(24):
+        a, up, L_ = 2 * math.pi * k / 24 + r.uniform(-.1, .1), r.uniform(-.25, .95), r.uniform(.34, .46); f, s = V(math.cos(a), 0, math.sin(a)), V(-math.sin(a), 0, math.cos(a)); P = []
+        for i in range(8):
+            t = i / 7; c = top + f * L_ * t * (1 - .15 * up) + V(0, L_ * (up * t * .75 - 1.15 * t * t * (.45 + .2 * abs(up))), 0); w = .085 * math.sin(math.pi * min(1, t * .92 + .08)); P.append((c - s * w - V(0, w * .45, 0), c, c + s * w - V(0, w * .45, 0)))
+        for i in range(7):
+            for q in (0, 1):
+                n = V(0, 1, 0) + s * (-.5 if q == 0 else .5); n /= np.linalg.norm(n)
+                m.quad("frond", [P[i][q], P[i][q + 1], P[i + 1][q + 1], P[i + 1][q]], n, [(q * .5, i / 7), (q * .5 + .5, i / 7), (q * .5 + .5, (i + 1) / 7), (q * .5, (i + 1) / 7)], (1, 1, 1), 1)
+    save(name, m)
+palm("NT_Palm", 3)
 (OUT / "trees.json").write_text(json.dumps(info))

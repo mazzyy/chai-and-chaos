@@ -43,5 +43,13 @@ q = WPL.get_intersecting_actor_descs(b); q = q[1] if isinstance(q, tuple) else q
 WPL.load_actors([d.get_editor_property("guid") for d in q]); log(f"loaded {len(q)} around the street")
 hero_place.place(); hero_place.look()
 unreal.EditorAssetLibrary.save_asset("/Game/Jinnistan/Materials/Instances/MI_Paving", only_if_is_dirty=False)
+unreal.EditorAssetLibrary.save_asset("/Game/Jinnistan/Materials/Instances/MI_Grass", only_if_is_dirty=False)
+hero_place.save()
+import nature_place
+nature_place.place(load_all=True)
+import tower_place, json as _j
+for t in _j.load(open(REPO + "/build/hero/towers/layout.json"))["towers"]:
+    q = WPL.get_intersecting_actor_descs(unreal.Box(unreal.Vector((t["e"] - 500) * 100, (t["s"] - 500) * 100, -500000), unreal.Vector((t["e"] + 500) * 100, (t["s"] + 500) * 100, 500000))); q = q[1] if isinstance(q, tuple) else q; WPL.load_actors([d.get_editor_property("guid") for d in q])
+tower_place.place()
 hero_place.save()
 log("ALL DONE")

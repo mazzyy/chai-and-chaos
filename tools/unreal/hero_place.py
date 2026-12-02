@@ -155,6 +155,7 @@ def look():
     if dry:
         gr = EAL.load_asset(f"{GAME}/Materials/Instances/MI_Grass")
         MEL.set_material_instance_texture_parameter_value(gr, "BaseColorTex", dry)
+        MEL.set_material_instance_scalar_parameter_value(gr, "RoughnessScale", 2.2)   # no white glitter against the sun
         MEL.update_material_instance(gr)
     log("look applied")
 

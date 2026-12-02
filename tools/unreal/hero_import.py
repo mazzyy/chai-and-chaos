@@ -226,12 +226,12 @@ def bring(path, dest, table, nanite):
 files = sorted(SRC.glob("*.glb"))
 only = os.environ.get("JINNISTAN_ONLY")
 for k, f in enumerate(files):
-    if not only or any(f.stem.startswith(o) for o in only.split(",")):
+    if os.environ.get("JINNISTAN_STRIP") != "1" and (not only or any(f.stem.startswith(o) for o in only.split(","))):
         bring(f, DEST, mats, "Proxy" not in f.stem and "Tree" not in f.stem)
     if k % 20 == 0:
         log(f"{k}/{len(files)}")
 for f in sorted((SRC / "strip").glob("*.glb")):
     if not only:
-        bring(f, f"{DEST}/Strip", old, "Chunk" in f.stem)
+        bring(f, f"{DEST}/Strip", old, False)      # no Nanite on cut chunks: small meshes, exact shapes
 EAL.save_directory(ROOT, only_if_is_dirty=True, recursive=True)
 log("ALL DONE")

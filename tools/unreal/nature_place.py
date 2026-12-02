@@ -21,6 +21,7 @@ def place(load_all=False):
             if not k: continue
             a.modify(); c.modify(); c_[k] += c.get_instance_count()
             if k == "Trees": c.set_editor_property("static_mesh", trees[sum(map(ord, l)) % 3]); c.set_cull_distances(49000, 70000)
+            elif k == "Palms": c.set_editor_property("static_mesh", EAL.load_asset(f"{N}/Plants/NT_Palm/StaticMeshes/NT_Palm"))
             elif k == "Bushes": c.set_editor_property("static_mesh", bush); c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION); c.set_cull_distances(12000, 18000)
             elif k == "Grass": c.set_editor_property("static_mesh", tall); c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION); c.set_cull_distances(5000, 7500)
             c.set_editor_property("affect_distance_field_lighting", False)

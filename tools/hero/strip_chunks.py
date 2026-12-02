@@ -11,7 +11,9 @@ sys.path.insert(0, str(ROOT / "tools" / "unreal"))
 import export_for_unreal as e
 D = ROOT / "build" / "hero" / sys.argv[1]; U = ROOT / "build" / "unreal"; OUT = D / "strip"; OUT.mkdir(exist_ok=True)
 L = json.loads((D / "layout.json").read_text()); W = json.loads((U / "world.json").read_text())
-clear = unary_union([Polygon(p) for p in L["clear"]]).buffer(1.3); corr = Polygon(L["corridor"])
+clear = unary_union([Polygon(p) for p in L["clear"]]).buffer(1.3); corr = Polygon(L["corridor"]) if L["corridor"] else Polygon()
+# whole original outlines: both triangles of every wall quad lie on them (cutting by corridor left half walls = slanted wedges)
+orig = unary_union([Polygon(p).buffer(0) for p in L["originals"]]).buffer(.4)
 done = []
 for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
     for c in items:
@@ -26,7 +28,12 @@ for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
             t = P[I].mean(1); x, y, z = t[:, 0] + c["east"], t[:, 1], t[:, 2] + c["south"]
             kill = np.zeros(len(I), bool)
             incl, inco = shapely.contains_xy(clear, x, z), shapely.contains_xy(corr, x, z)
-            if kind == "signs" or name in ("facade", "roof", "trim", "metal", "prop"): kill = incl | (inco & (y > .4))
+            if kind == "signs": kill = incl | (inco & (y > .4))
+            elif name in ("facade", "roof", "trim", "metal", "prop"):
+                kill = shapely.contains_xy(orig, x, z)
+                # a wall is two triangles with the same pair of ground points: if one goes, both go
+                q = np.round(P[I][:, :, [0, 2]], 2); key = [tuple(sorted({tuple(v) for v in t_})) for t_ in q]
+                dead = {k for k, d_ in zip(key, kill) if d_}; kill = np.array([k in dead for k in key]) if name == "facade" and len(key) else kill
             elif name in ("wire",): kill = inco | incl
             elif name in ("concrete", "marking", "lamp"): kill = inco | (incl & (y > .28))
             cut += int(kill.sum()); I = I[~kill]

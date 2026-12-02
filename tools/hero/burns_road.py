@@ -59,9 +59,10 @@ from shapely.ops import substring  # noqa: E402
 seg = substring(road, S0, S1)
 zone = seg.buffer(34, cap_style="flat")
 carriage = road.buffer(HALF + .35)
-blocks = []
+blocks, originals = [], []
 for p in polys:
     if p.distance(seg) < 14 and p.intersection(zone).area > 25:
+        originals.append(p)
         q = p.difference(road.buffer(HALF + 1.9)).simplify(.7)      # nothing may stand on the road
         for g in (q.geoms if q.geom_type == "MultiPolygon" else [q]):
             if g.area > 30:
@@ -540,6 +541,7 @@ clear = [[[float(x + O[0]), float(y + O[1])] for x, y in b.buffer(.6).exterior.c
 corr = strip.buffer(HALF + 4.2, cap_style="flat")
 layout = dict(origin=O.tolist(), half=HALF, meshes=sorted(meshes), clear=clear,
               corridor=[[float(x + O[0]), float(y + O[1])] for x, y in corr.exterior.coords],
-              line=[[float(x + O[0]), float(y + O[1])] for x, y in seg.coords], lots=lots, extras=extras)
+              line=[[float(x + O[0]), float(y + O[1])] for x, y in seg.coords], lots=lots, extras=extras,
+              originals=[[[float(x + O[0]), float(y + O[1])] for x, y in p.exterior.coords] for p in originals for p in (p.geoms if hasattr(p, "geoms") else [p])])
 (OUT / "layout.json").write_text(json.dumps(layout))
 print(f"{len(meshes)} meshes, {tot:,} triangles ->", OUT)
