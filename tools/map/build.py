@@ -410,6 +410,13 @@ def _frame(ln, d):
 
 
 def markings(roads, cbox, car):
+    """Road paint: tools/map/markings.py (centre and edge lines that stop before junctions, no lines between the
+    halves of a dual carriageway). The old rule below is kept for reference only."""
+    import markings as MK
+    return MK.paint(roads, cbox, car, None, MAIN, FOOT)
+
+
+def markings_old(roads, cbox, car):
     """Dashed centre lines on two-way roads, solid edge lines on main roads."""
     parts = []
     near = cbox.buffer(8)

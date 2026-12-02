@@ -1,0 +1,381 @@
+<title>Mini Pakistan Map Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: survey-sheet tool. Header strip, then map (left, large) beside a details column; reference sections below. */
+:root {
+  --bg: #eef0ea; --panel: #f8f9f5; --ink: #1c2622; --muted: #5c6a63; --line: #cfd6cd;
+  --accent: #0b6e4f; --accent-soft: #d7eadf; --water: #3a7ca5; --warn: #b4690e; --bad: #a8392b; --sea: #c9dbe4; --land: #e4e2d4;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --body: "Inter", system-ui, -apple-system, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131a17; --panel: #1a2320; --ink: #e5ece7; --muted: #9aaba2; --line: #2f3b36;
+  --accent: #4fc08f; --accent-soft: #1f3a2f; --water: #6fb2d8; --warn: #e3a345; --bad: #e0705f; --sea: #18303b; --land: #26302b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131a17; --panel: #1a2320; --ink: #e5ece7; --muted: #9aaba2; --line: #2f3b36;
+  --accent: #4fc08f; --accent-soft: #1f3a2f; --water: #6fb2d8; --warn: #e3a345; --bad: #e0705f; --sea: #18303b; --land: #26302b; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+h2 { font-size: 19px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
+.eyebrow { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+.head { display: grid; gap: 10px; }
+.lede { color: var(--muted); max-width: 70ch; margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: 600 13px var(--body); background: var(--panel); color: var(--ink); border: 0; padding: 7px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.seg button:focus-visible, .chk input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.budget { display: grid; gap: 6px; }
+.bar { position: relative; height: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+.bar span { height: 100%; display: block; }
+.bar .limit { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.total { font: 700 20px var(--display); font-variant-numeric: tabular-nums; }
+.total.over { color: var(--bad); }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+@media (max-width: 960px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.mapbox { position: relative; background: var(--sea); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: min(78vh, 760px); min-height: 420px; touch-action: none; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+canvas.drag { cursor: grabbing; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 260px; box-shadow: 0 4px 14px rgb(0 0 0 / .15); }
+.mapnote { position: absolute; left: 10px; bottom: 10px; font: 11px var(--mono); color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.zoom { position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: 10px; display: grid; gap: 4px; }
+.zoom button { width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 700 16px var(--body); cursor: pointer; }
+.side { display: grid; gap: 14px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.rlist { display: grid; gap: 4px; }
+.rbtn { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; text-align: left; width: 100%; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; color: var(--ink); font: 500 13px var(--body); cursor: pointer; }
+.rbtn:hover { border-color: var(--line); }
+.rbtn[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.rbtn i { width: 12px; height: 12px; border-radius: 3px; }
+.rbtn b { font: 500 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rbtn.later { opacity: .55; }
+.pill { display: inline-block; font: 500 11px var(--mono); padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.pill.now { border-color: var(--accent); color: var(--accent); }
+.places { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.places li { display: grid; gap: 2px; }
+.places strong { font-weight: 600; }
+.places span { color: var(--muted); font-size: 13px; }
+.own { font: 500 10px var(--mono); color: var(--warn); text-transform: uppercase; letter-spacing: .06em; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.tscroll { overflow-x: auto; }
+.gta { display: grid; gap: 6px; }
+.gta div { display: grid; grid-template-columns: 150px 1fr 70px; gap: 8px; align-items: center; font-size: 13px; }
+.gta em { display: block; height: 14px; border-radius: 3px; background: var(--muted); opacity: .55; }
+.gta .ours em { background: var(--accent); opacity: 1; }
+.gta span:last-child { font: 12px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .gta div { grid-template-columns: 100px 1fr 56px; } }
+.src { font-size: 12px; color: var(--muted); } .src a { color: var(--accent); }
+ol.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Jinnistan · world plan · metres east / south, north up</div>
+    <h1>Mini Pakistan map plan</h1>
+    <p class="lede">Karachi is already in the game. The whole world follows Pakistan's shape, simplified and squeezed (the empty plains about 1.1 km per degree, the north 1.8): Karachi in Sindh, a small Lahore in Punjab and a small Islamabad north of it, joined by motorways through farmland, forest and the Salt Range. Cities sit kilometres apart so the game can load each one while you drive. Playable land stays under 100 km²; mountains, forests and deserts are scenery beside the roads. Later regions (Balochistan coast, Kashmir, Hunza) are drawn but switched off.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Plan stage">
+        <button id="phase1" aria-pressed="true">Now: Lahore + Islamabad</button>
+        <button id="phase2" aria-pressed="false">Later: full mini Pakistan</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="trim"> Trim Karachi outskirts</label>
+      <label class="chk"><input type="checkbox" id="lyStruct" checked> Flyovers & underpasses</label>
+      <label class="chk"><input type="checkbox" id="lyRiver" checked> Rivers</label>
+      <label class="chk"><input type="checkbox" id="lyRoad" checked> Highways</label>
+      <label class="chk"><input type="checkbox" id="lyPlace" checked> Places</label>
+    </div>
+    <div class="budget">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <span class="eyebrow">Playable land, limit 100 km²</span>
+        <span class="total" id="total"></span>
+      </div>
+      <div class="bar" id="bar"><div class="limit" id="limit"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </header>
+
+  <section class="main">
+    <div class="mapbox" id="mapbox">
+      <canvas id="map" aria-label="Map of the planned world"></canvas>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit map">⤢</button></div>
+      <div class="mapnote" id="scale"></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <aside class="side">
+      <div class="card"><h2>Regions</h2><div class="rlist" id="rlist"></div></div>
+      <div class="card" id="detail"></div>
+    </aside>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Karachi: flyovers, underpasses and bridges on our land</h2>
+      <p class="lede" style="font-size:13px">From the OpenStreetMap data the game is built from. Today every one of these is drawn flat on the ground. Click a row to find it on the map.</p>
+      <div class="tscroll"><table id="ktable"><thead><tr><th>Structure</th><th>Type</th><th class="num">Length</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>How we build the road levels</h2>
+      <ol class="steps">
+        <li><strong>Read the levels.</strong> OSM marks every flyover (<code>bridge</code>), underpass (<code>tunnel</code>) and stacked road (<code>layer</code>). Our exporter ignores them today.</li>
+        <li><strong>Flyover deck.</strong> Raise the road to about 6.5 m, ramps at 5% (about 130 m long), concrete deck with crash barriers, round piers every 25–30 m, lamp posts on the deck.</li>
+        <li><strong>Underpass.</strong> Cut the road down about 6 m with retaining walls, a lit trench and a short covered box under the crossing road (Teen Talwar, Bahria, Khayaban-e-Rumi).</li>
+        <li><strong>River bridges.</strong> Longer spans with railings over water: Clifton Bridge, Lilly Bridge, Queen's Bridge, Natha Khan Bridge over the Malir.</li>
+        <li><strong>Interchanges for the new cities.</strong> Kalma Chowk (flyover over an underpass) in Lahore and the Zero Point cloverleaf in Islamabad, built from the same pieces.</li>
+        <li><strong>Collision and driving.</strong> Each deck gets its own collision so cars drive over and under; the minimap draws upper roads on top.</li>
+      </ol>
+      <p class="src">Missing on purpose (outside our built land): most of Lyari Expressway, Native Jetty Bridge, KPT flyover. They can come later as connectors.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Size against the GTA games</h2>
+      <div class="gta" id="gta"></div>
+      <p class="src">GTA areas are fan measurements of total area; Rockstar publishes none. Ours count playable land only (no sea).</p>
+    </div>
+    <div class="card">
+      <h2>Time to build</h2>
+      <div class="tscroll"><table id="ttable"><thead><tr><th>Work</th><th>Stage</th><th class="num">Days</th></tr></thead><tbody></tbody></table></div>
+      <p class="src">AI building time at today's pace (DHA district, mall block and two monuments took about one day). GTA V took a team of over a thousand people several years.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Sources</h2>
+    <div class="src" id="sources"></div>
+    <p class="src">Places marked <span class="own">own knowledge</span> are general knowledge of the place, not from these sources; check them against photos before modelling. Map data © OpenStreetMap contributors (ODbL).</p>
+  </section>
+</div>
+
+<script>/*PLAN*/</script>
+<script>/*GEO*/</script>
+<script>window.KARACHI = /*KARACHI*/;</script>
+<script>
+(() => {
+  const P = window.PLAN, K = window.KARACHI, CS = K.chunk, G = window.GEO;
+  // geometry comes from geo.js (Pakistan's real shape, scaled); text from plan.js. Places keep their spot inside each box.
+  P.regions = P.regions.filter(r => G.regions[r.id]).map(r => { const n = G.regions[r.id], oc = [(r.rect[0] + r.rect[2]) / 2, (r.rect[1] + r.rect[3]) / 2], nc = [(n[0] + n[2]) / 2, (n[1] + n[3]) / 2];
+    return { ...r, rect: n, places: r.places.map(p => ({ ...p, at: [p.at[0] - oc[0] + nc[0], p.at[1] - oc[1] + nc[1]] })) }; });
+  P.rivers = G.rivers; P.roads = G.roads;
+  const TERR = { snow: ["#e9eef2", "#9aa6ad"], mountain: ["#b9ad98", "#8a7d68"], forest: ["#7fa36d", "#4f7a43"], desert: ["#e2cfa4", "#c4ab76"], farm: ["#c8d39a", "#9fae6b"] };
+  const DIST = { s: ["Saddar", "#c9a45c"], m: ["Mazar / Jamshed", "#a9b48a"], c: ["Clifton / DHA", "#d4a7a0"], a: ["Airport", "#b8b2c9"], e: ["Sea View", "#9fc0c8"] };
+  // district code: first letter of the district name in karachi.json (saddar/mazar/clifton/airport/seaview -> s m c a s?) — seaview collides, so map explicitly
+  const code = d => d === "s" ? "s" : d;
+  const st = { phase: 1, trim: false, sel: "karachi", layers: { struct: true, river: true, road: true, place: true }, hl: null };
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const km2 = r => ((r[2] - r[0]) * (r[3] - r[1])) / 1e6;
+  const regionsOn = () => P.regions.filter(r => r.phase <= st.phase);
+  const roadsOn = () => P.roads.filter(r => r.phase <= st.phase);
+  const roadKm2 = () => roadsOn().reduce((a, r) => a + r.km2, 0);
+  const karachiChunks = () => K.chunks.filter(c => !(st.trim && c[3]));
+  const karachiKm2 = () => karachiChunks().length * CS * CS / 1e6;
+
+  // ---------- budget
+  function budget() {
+    const items = [["Karachi", karachiKm2(), "var(--accent)"], ...regionsOn().map(r => [r.name, km2(r.rect), r.color]), ["Motorway strips", roadKm2(), "var(--warn)"]];
+    const tot = items.reduce((a, b) => a + b[1], 0), max = Math.max(110, tot * 1.05);
+    const bar = document.getElementById("bar");
+    bar.querySelectorAll("span").forEach(s => s.remove());
+    items.forEach(([n, v, c]) => { const s = document.createElement("span"); s.style.width = (v / max * 100) + "%"; s.style.background = c; s.title = `${n}: ${v.toFixed(1)} km²`; bar.insertBefore(s, bar.firstChild.nextSibling ? null : null); bar.appendChild(s); });
+    document.getElementById("limit").style.left = (P.limitKm2 / max * 100) + "%";
+    const t = document.getElementById("total");
+    t.textContent = `${tot.toFixed(1)} km² of ${P.limitKm2}`; t.classList.toggle("over", tot > P.limitKm2);
+    document.getElementById("legend").innerHTML = items.map(([n, v, c]) => `<span><i style="background:${c}"></i>${n} ${v.toFixed(1)}</span>`).join("");
+    return tot;
+  }
+
+  // ---------- region list + detail
+  function rlist() {
+    const L = document.getElementById("rlist");
+    const rows = [{ id: "karachi", name: "Karachi (built)", color: css("--accent"), area: karachiKm2(), phase: 0 }, ...P.regions.map(r => ({ id: r.id, name: r.name, color: r.color, area: km2(r.rect), phase: r.phase })),
+      { id: "roads", name: "Between the cities", color: css("--warn"), area: roadKm2(), phase: 0 }];
+    L.innerHTML = rows.map(r => `<button class="rbtn${r.phase > st.phase ? " later" : ""}" data-id="${r.id}" aria-current="${st.sel === r.id}"><i style="background:${r.color}"></i><span>${r.name}${r.phase === 2 ? ' <span class="pill">later</span>' : r.phase === 1 ? ' <span class="pill now">now</span>' : ""}</span><b>${r.area.toFixed(1)} km²</b></button>`).join("");
+    L.querySelectorAll(".rbtn").forEach(b => b.onclick = () => { st.sel = b.dataset.id; rlist(); detail(); focus(st.sel); });
+  }
+  function detail() {
+    const D = document.getElementById("detail");
+    if (st.sel === "karachi") {
+      const n = K.structures.length, ov = K.structures.filter(s => s.kind === "over").length;
+      D.innerHTML = `<div class="eyebrow">Built · in the game now</div><h2>Karachi</h2>
+        <dl class="kv"><dt>Built land</dt><dd>${(K.chunks.length * CS * CS / 1e6).toFixed(1)} km² (${K.chunks.length} map pieces of 400 m)</dd>
+        <dt>Trimmed option</dt><dd>${(K.chunks.filter(c => !c[3]).length * CS * CS / 1e6).toFixed(1)} km², dropping the outskirt pieces farthest from any landmark (only needed for the full plan)</dd>
+        <dt>Road levels</dt><dd>${ov} flyovers / bridges and ${n - ov} underpasses on our land, all flat today</dd>
+        <dt>Hero detail</dt><dd>Burns Road, DHA 27th Street district, Dolmen-style mall block, Teen Talwar, Do Talwar, 3 towers</dd></dl>
+        <h3>Landmarks</h3><ul class="places">${K.landmarks.map(l => `<li><strong>${l.name}</strong></li>`).join("")}</ul>`;
+      return;
+    }
+    if (st.sel === "roads") {
+      D.innerHTML = `<div class="eyebrow">Playable road strips · ${roadKm2().toFixed(1)} km²</div><h2>Between the cities</h2>
+        <p class="lede" style="font-size:13px">Each motorway is a ${P.roads[0].wid} m wide playable strip. Everything beyond it (mountains, forests, deserts, farmland) is scenery: you see it from the road, but cliffs, fences and steep hills keep you on the strip, so it costs very little to draw and does not count toward the 100 km².</p>
+        <table><thead><tr><th>Road</th><th>Stage</th><th class="num">Km</th><th class="num">km²</th></tr></thead><tbody>${P.roads.map(r => `<tr><td>${r.n}</td><td><span class="pill${r.phase === 1 ? " now" : ""}">${r.phase === 1 ? "Now" : "Later"}</span></td><td class="num">${r.len_km}</td><td class="num">${r.km2}</td></tr>`).join("")}</tbody></table>
+        <h3>Stops on the way</h3><ul class="places">${G.stops.map(p => `<li><strong>${p.n}</strong><span>${p.a}</span><span class="own">own knowledge</span></li>`).join("")}</ul>
+        <h3>Scenery beside the roads</h3><ul class="places">${G.terrain.map(t => `<li><strong>${t.n}</strong></li>`).join("")}</ul>`;
+      return;
+    }
+    const r = P.regions.find(x => x.id === st.sel);
+    D.innerHTML = `<div class="eyebrow">${r.phase === 1 ? "Now" : "Later"} · ${km2(r.rect).toFixed(1)} km² · ${(r.rect[2] - r.rect[0]) / 1000} × ${(r.rect[3] - r.rect[1]) / 1000} km</div>
+      <h2>${r.name}</h2><p class="lede" style="font-size:13px">${r.biome}</p>
+      <h3>Famous places and their architecture</h3>
+      <ul class="places">${r.places.map(p => `<li><strong>${p.n}</strong><span>${p.a}</span>${p.own ? '<span class="own">own knowledge</span>' : `<span class="src">Source ${p.src + 1}</span>`}</li>`).join("")}</ul>
+      <dl class="kv"><dt>Road levels</dt><dd>${r.roads.join("; ")}</dd><dt>Reuses</dt><dd>${r.reuse}</dd><dt>Build time</dt><dd>about ${r.days} day${r.days === 1 ? "" : "s"}</dd></dl>`;
+  }
+
+  // ---------- map
+  const cv = document.getElementById("map"), box = document.getElementById("mapbox"), ctx = cv.getContext("2d"), tip = document.getElementById("tip");
+  let view = { x: 0, y: 0, s: 0.04 }, dpr = 1, W = 0, H = 0;
+  let moved = false;
+  function resize() { dpr = window.devicePixelRatio || 1; W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; moved ? draw() : fit(); }
+  const tx = (x, y) => [(x - view.x) * view.s + W / 2, (y - view.y) * view.s + H / 2];
+  function bounds() {
+    let r = [...K.frame]; const add = (x, y) => { r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); };
+    regionsOn().forEach(g => { add(g.rect[0], g.rect[1]); add(g.rect[2], g.rect[3]); });
+    roadsOn().forEach(g => g.pts.forEach(p => add(p[0], p[1])));
+    if (st.phase === 2) G.outline.forEach(p => add(p[0], p[1]));
+    return r;
+  }
+  function fit(b = bounds()) { view.x = (b[0] + b[2]) / 2; view.y = (b[1] + b[3]) / 2; view.s = Math.min(W / (b[2] - b[0]), H / (b[3] - b[1])) * 0.9; draw(); }
+  function focus(id) {
+    if (id === "karachi") return fit(K.frame);
+    if (id === "roads") return fit();
+    const r = P.regions.find(x => x.id === id); const pad = 900; fit([r.rect[0] - pad, r.rect[1] - pad, r.rect[2] + pad, r.rect[3] + pad]);
+  }
+  function poly(pts, w, col, dash) { ctx.beginPath(); pts.forEach((p, i) => { const [x, y] = tx(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
+  let hits = [];
+  function draw() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = css("--sea"); ctx.fillRect(0, 0, W, H);
+    hits = [];
+    // backdrop land (non-playable) north of the coast line
+    const b = bounds();
+    const fillPoly = (pts, fill, stroke, lw) => { ctx.beginPath(); pts.forEach((p, i) => { const [x, y] = tx(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.lineWidth = lw || 1; ctx.strokeStyle = stroke; ctx.stroke(); } };
+    // Pakistan, then scenery, then province names
+    fillPoly(G.outline, css("--land"), css("--ink"), 1.5);
+    ctx.save(); ctx.beginPath(); G.outline.forEach((p, i) => { const [x, y] = tx(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.clip();
+    G.terrain.forEach(t => { const c = TERR[t.kind]; ctx.globalAlpha = .55; fillPoly(t.pts, c[0]); ctx.globalAlpha = 1;
+      if (t.kind === "mountain" || t.kind === "snow") { const xs = t.pts.map(p => p[0]), ys = t.pts.map(p => p[1]); const step = 1400;   // little peak marks
+        for (let x = Math.min(...xs); x < Math.max(...xs); x += step) for (let y = Math.min(...ys); y < Math.max(...ys); y += step) {
+          const [px, py] = tx(x + (y % 2800 ? 700 : 0), y); const h = Math.max(3, 500 * view.s); ctx.beginPath(); ctx.moveTo(px - h, py + h * .6); ctx.lineTo(px, py - h * .8); ctx.lineTo(px + h, py + h * .6); ctx.strokeStyle = c[1]; ctx.lineWidth = 1; ctx.stroke(); } }
+      if (t.kind === "forest") { const xs = t.pts.map(p => p[0]), ys = t.pts.map(p => p[1]);
+        for (let x = Math.min(...xs); x < Math.max(...xs); x += 700) for (let y = Math.min(...ys); y < Math.max(...ys); y += 700) { const [px, py] = tx(x, y); ctx.beginPath(); ctx.arc(px, py, Math.max(1.5, 180 * view.s), 0, 7); ctx.fillStyle = c[1]; ctx.globalAlpha = .6; ctx.fill(); ctx.globalAlpha = 1; } } });
+    ctx.restore();
+    ctx.font = `600 ${Math.max(11, Math.min(18, 900 * view.s))}px ${css("--display")}`; ctx.fillStyle = css("--muted");
+    G.provinces.forEach(p => { const [x, y] = tx(p.at[0], p.at[1]); ctx.fillText(p.n.toUpperCase(), x - ctx.measureText(p.n.toUpperCase()).width / 2, y); });
+    // km grid
+    ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; const step = view.s > 0.15 ? 1000 : 2000;
+    for (let x = Math.floor((b[0] - 3000) / step) * step; x < b[2] + 3000; x += step) { const [px] = tx(x, 0); ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke(); }
+    for (let y = Math.floor((b[1] - 3000) / step) * step; y < b[3] + 3000; y += step) { const [, py] = tx(0, y); ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke(); }
+    // Karachi chunks
+    const sz = CS * view.s;
+    K.chunks.forEach(c => {
+      const [x, y] = tx(c[0], c[1]); const cut = st.trim && c[3];
+      ctx.fillStyle = (DIST[c[2]] || DIST.s)[1]; ctx.globalAlpha = cut ? 0.18 : 0.95; ctx.fillRect(x, y, sz + 0.5, sz + 0.5); ctx.globalAlpha = 1;
+    });
+    // district names
+    const cen = {}; K.chunks.forEach(c => { const k = c[2]; cen[k] = cen[k] || [0, 0, 0]; cen[k][0] += c[0] + CS / 2; cen[k][1] += c[1] + CS / 2; cen[k][2]++; });
+    ctx.font = `700 12px ${css("--display")}`;
+    Object.entries(cen).forEach(([k, v]) => { const [x, y] = tx(v[0] / v[2], v[1] / v[2]); ctx.fillStyle = css("--ink"); ctx.globalAlpha = .75; ctx.fillText((DIST[k] || DIST.s)[0], x - 30, y); ctx.globalAlpha = 1; });
+    // regions
+    P.regions.forEach(r => {
+      const on = r.phase <= st.phase; const [x0, y0] = tx(r.rect[0], r.rect[1]), [x1, y1] = tx(r.rect[2], r.rect[3]);
+      ctx.globalAlpha = on ? 0.55 : 0.12; ctx.fillStyle = r.color; ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.globalAlpha = 1;
+      ctx.lineWidth = st.sel === r.id ? 3 : 1.5; ctx.strokeStyle = on ? r.color : css("--line"); ctx.setLineDash(on ? [] : [6, 5]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); ctx.setLineDash([]);
+      if (x1 - x0 > 40) { ctx.fillStyle = css("--ink"); ctx.globalAlpha = on ? 1 : .5; ctx.font = `700 ${Math.max(11, Math.min(15, (x1 - x0) / 10))}px ${css("--display")}`; ctx.fillText(r.name, x0 + 6, y0 + 16); ctx.globalAlpha = 1; }
+      hits.push({ t: "region", id: r.id, r: [x0, y0, x1, y1] });
+    });
+    // rivers
+    if (st.layers.river) P.rivers.filter(r => r.phase <= st.phase).forEach(r => { poly(r.pts, Math.max(2, r.w * view.s), css("--water")); });
+    // highways
+    if (st.layers.road) P.roads.forEach(r => { const on = r.phase <= st.phase;
+      if (on) { ctx.globalAlpha = .28; poly(r.pts, Math.max(3, r.wid * view.s), css("--warn")); ctx.globalAlpha = 1; }
+      poly(r.pts, on ? 3 : 1.5, on ? css("--warn") : css("--muted"), on ? [] : [6, 5]); });
+    // Karachi structures
+    if (st.layers.struct) K.structures.forEach((s, i) => {
+      const hl = st.hl === i; poly(s.pts, hl ? 6 : 3, s.kind === "over" ? css("--bad") : "#7a4fbf", s.kind === "over" ? [] : [4, 3]);
+      const [x, y] = tx(s.pts[0][0], s.pts[0][1]); hits.push({ t: "struct", i, p: [x, y] });
+    });
+    // places
+    if (st.layers.place) {
+      ctx.font = `500 11px ${css("--body")}`;
+      K.landmarks.forEach(l => { const [x, y] = tx(l.e, l.s); dot(x, y, css("--ink")); if (view.s > 0.06) label(l.name, x, y); hits.push({ t: "place", n: l.name, a: "Karachi, in the game now", p: [x, y] }); });
+      G.stops.filter(p => p.phase <= st.phase).forEach(p => { const [x, y] = tx(p.at[0], p.at[1]); dot(x, y, css("--warn")); if (view.s > 0.03) label(p.n, x, y); hits.push({ t: "place", n: p.n, a: p.a, p: [x, y] }); });
+      regionsOn().forEach(r => r.places.forEach(p => { const [x, y] = tx(p.at[0], p.at[1]); dot(x, y, r.color); if (view.s > 0.06) label(p.n, x, y); hits.push({ t: "place", n: p.n, a: p.a, p: [x, y] }); }));
+    }
+    // scale bar
+    const km = view.s * 1000; document.getElementById("scale").textContent = `1 km = ${km.toFixed(0)} px · drag to move · wheel or +/− to zoom`;
+  }
+  function dot(x, y, c) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = css("--panel"); ctx.stroke(); }
+  function label(t, x, y) { ctx.lineWidth = 3; ctx.strokeStyle = css("--panel"); ctx.strokeText(t, x + 7, y + 4); ctx.fillStyle = css("--ink"); ctx.fillText(t, x + 7, y + 4); }
+  // interaction
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { moved = true; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false }; cv.setPointerCapture(e.pointerId); cv.classList.add("drag"); });
+  cv.addEventListener("pointermove", e => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; view.x = drag.vx - dx / view.s; view.y = drag.vy - dy / view.s; draw(); tip.hidden = true; return; }
+    const h = hits.filter(h => h.t !== "region").find(h => Math.hypot(h.p[0] - mx, h.p[1] - my) < 8);
+    if (h) { tip.hidden = false; tip.style.left = Math.min(mx + 12, W - 270) + "px"; tip.style.top = (my + 12) + "px";
+      tip.innerHTML = h.t === "struct" ? `<strong>${K.structures[h.i].name || "Unnamed " + (K.structures[h.i].kind === "over" ? "flyover / bridge" : "underpass")}</strong><br>${K.structures[h.i].kind === "over" ? "Flyover / bridge" : "Underpass"} · ${K.structures[h.i].m} m` : `<strong>${h.n}</strong><br>${h.a}`; }
+    else tip.hidden = true;
+  });
+  cv.addEventListener("pointerup", e => {
+    cv.classList.remove("drag");
+    if (drag && !drag.moved) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      const g = hits.filter(h => h.t === "region").find(h => mx >= h.r[0] && mx <= h.r[2] && my >= h.r[1] && my <= h.r[3]);
+      st.sel = g ? g.id : "karachi"; rlist(); detail(); draw(); }
+    drag = null;
+  });
+  cv.addEventListener("wheel", e => { e.preventDefault(); moved = true; const r = cv.getBoundingClientRect(), mx = e.clientX - r.left - W / 2, my = e.clientY - r.top - H / 2;
+    const k = Math.exp(-e.deltaY * 0.0015), wx = view.x + mx / view.s, wy = view.y + my / view.s; view.s = Math.min(2, Math.max(0.01, view.s * k)); view.x = wx - mx / view.s; view.y = wy - my / view.s; draw(); }, { passive: false });
+  document.getElementById("zin").onclick = () => { moved = true; view.s = Math.min(2, view.s * 1.4); draw(); };
+  document.getElementById("zout").onclick = () => { moved = true; view.s = Math.max(0.01, view.s / 1.4); draw(); };
+  document.getElementById("zfit").onclick = () => { moved = false; fit(); };
+
+  // ---------- controls
+  function setPhase(p) { st.phase = p; document.getElementById("phase1").setAttribute("aria-pressed", p === 1); document.getElementById("phase2").setAttribute("aria-pressed", p === 2);
+    if (p === 2 && !st.trim) { st.trim = true; document.getElementById("trim").checked = true; }
+    if (p === 1 && st.trim) { st.trim = false; document.getElementById("trim").checked = false; }
+    refresh(); fit(); }
+  document.getElementById("phase1").onclick = () => setPhase(1);
+  document.getElementById("phase2").onclick = () => setPhase(2);
+  document.getElementById("trim").onchange = e => { st.trim = e.target.checked; refresh(); };
+  [["lyStruct", "struct"], ["lyRiver", "river"], ["lyRoad", "road"], ["lyPlace", "place"]].forEach(([id, k]) => document.getElementById(id).onchange = e => { st.layers[k] = e.target.checked; draw(); });
+
+  // ---------- tables
+  function tables() {
+    const tb = document.querySelector("#ktable tbody");
+    const rows = K.structures.map((s, i) => ({ i, n: s.name || (s.kind === "over" ? "Unnamed flyover / ramp" : "Unnamed underpass"), k: s.kind, m: s.m })).sort((a, b) => (a.n.startsWith("Unnamed") - b.n.startsWith("Unnamed")) || b.m - a.m);
+    tb.innerHTML = rows.map(r => `<tr data-i="${r.i}" style="cursor:pointer"><td>${r.n}</td><td>${r.k === "over" ? "Flyover / bridge" : "Underpass"}</td><td class="num">${r.m} m</td></tr>`).join("");
+    tb.querySelectorAll("tr").forEach(tr => tr.onclick = () => { const s = K.structures[+tr.dataset.i]; st.hl = +tr.dataset.i; st.layers.struct = true; document.getElementById("lyStruct").checked = true;
+      const xs = s.pts.map(p => p[0]), ys = s.pts.map(p => p[1]); fit([Math.min(...xs) - 600, Math.min(...ys) - 600, Math.max(...xs) + 600, Math.max(...ys) + 600]); box.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    const g = document.getElementById("gta"); const tot = budget();
+    const ours = [["Our Karachi today", K.chunks.length * CS * CS / 1e6], ["Plan: now", K.chunks.length * CS * CS / 1e6 + P.regions.filter(r => r.phase === 1).reduce((a, r) => a + km2(r.rect), 0)],
+      ["Plan: full", K.chunks.filter(c => !c[3]).length * CS * CS / 1e6 + P.regions.reduce((a, r) => a + km2(r.rect), 0)]];
+    const all = [...P.gta.map(x => [x[0], x[1], 0]), ...ours.map(x => [x[0], x[1], 1])].sort((a, b) => a[1] - b[1]); const mx = Math.max(...all.map(x => x[1]));
+    g.innerHTML = all.map(([n, v, o]) => `<div class="${o ? "ours" : ""}"><span>${n}</span><em style="width:${v / mx * 100}%"></em><span>${v.toFixed(0)} km²</span></div>`).join("");
+    const T = document.querySelector("#ttable tbody");
+    const work = [["Flyovers, underpasses, bridges in Karachi (generator from OSM levels)", "Now", 1], ...P.regions.map(r => [r.name, r.phase === 1 ? "Now" : "Later", r.days]), ["Streaming, far views, minimap and fast travel for new regions", "Now", 0.5]];
+    const sum = p => work.filter(w => w[1] === p).reduce((a, w) => a + w[2], 0);
+    T.innerHTML = work.map(w => `<tr><td>${w[0]}</td><td><span class="pill${w[1] === "Now" ? " now" : ""}">${w[1]}</span></td><td class="num">${w[2]}</td></tr>`).join("") +
+      `<tr><td><strong>Now total</strong></td><td></td><td class="num"><strong>${sum("Now")}</strong></td></tr><tr><td><strong>Later total</strong></td><td></td><td class="num"><strong>${sum("Later")}</strong></td></tr>`;
+    document.getElementById("sources").innerHTML = P.sources.map((s, i) => `${i + 1}. <a href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`).join("<br>");
+  }
+  function refresh() { budget(); rlist(); detail(); draw(); }
+  window.addEventListener("resize", resize);
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  tables(); refresh(); resize(); fit();
+})();
+</script>
