@@ -71,7 +71,10 @@ def main():
             problems.append(f"{want}: materials changed")
         if (after["nanite"], after["residency"], after["trace"]) != (before["nanite"], before["residency"], before["trace"]):
             problems.append(f"{want}: settings {before['nanite'], before['residency']} -> {after['nanite'], after['residency']}")
-        tris = new.get_num_triangles(0)
+        try:
+            tris = new.get_static_mesh_description(0).get_triangle_count()   # source mesh (Nanite meshes report the fallback otherwise)
+        except Exception:
+            tris = new.get_num_triangles(0)
         if tris != it["tris"]:
             problems.append(f"{want}: {tris} triangles, file has {it['tris']}")
         done += 1

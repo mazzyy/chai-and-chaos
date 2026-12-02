@@ -598,6 +598,9 @@ def facade(f, rng, st, floors, deck, signs, detail=True):
     return top
 
 
+ROOF_AVOID = None      # optional shapely area (mesh coords) where no roof clutter may stand (e.g. next to a flyover deck)
+
+
 def roof_clutter(m, rng, poly, top, seed):
     from shapely.geometry import Point
     x0, y0, x1, y1 = poly.bounds
@@ -605,7 +608,7 @@ def roof_clutter(m, rng, poly, top, seed):
     def spot(r):
         for _ in range(20):
             p = Point(rng.uniform(x0, x1), rng.uniform(y0, y1))
-            if poly.buffer(-r).contains(p):
+            if poly.buffer(-r).contains(p) and (ROOF_AVOID is None or ROOF_AVOID.distance(p) > r + .5):
                 return np.array([p.x, top, p.y])
     up = np.array([0, 1.0, 0])
     for _ in range(rng.randint(1, 3)):
@@ -618,6 +621,8 @@ def roof_clutter(m, rng, poly, top, seed):
             tube(m, "concrete", p + [dx, 0, 0], p + [dx, .6, 0], .14, .14, lin(130, 124, 114), .5, seed, 4)
         tube(m, "metal", p + up * .6, p + up * (.6 + h * .85), r, r, c, .7, seed, 14)
         tube(m, "metal", p + up * (.6 + h * .85), p + up * (.6 + h), r, r * .4, c, .7, seed, 14, True)
+        tube(m, "metal", p + up * .6, p + up * .58, r, r, c, .6, seed, 14, True)                       # closed bottom
+        tube(m, "metal", p + up * (.6 + h), p + up * (.6 + h + .09), r * .42, r * .42, c, .7, seed, 14, True)   # screw lid
     if rng.random() < .6:
         p = spot(2)
         if p is not None:                                        # stair room

@@ -5,7 +5,7 @@ import json, math, os, time, unreal
 REPO = "/Users/soomro/Desktop/Projects/GTA Pakistan"
 OUT = os.environ["JR_OUT"]; os.makedirs(OUT, exist_ok=True)
 def log(m): unreal.log(f"[jr] {m}")
-CAMS = json.load(open(REPO + "/build/city/cams.json"))
+CAMS = json.load(open(os.environ.get("JR_CAMS", REPO + "/build/city/cams.json")))
 PL = [x for x in os.environ.get("JR_PLACES", "").split(",") if x]
 if PL: CAMS = [c for c in CAMS if c["name"].split("_")[0] in PL]
 RAD = float(os.environ.get("JR_RADIUS", 700))

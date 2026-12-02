@@ -17,5 +17,5 @@ newest=$(find "$UP/Content" "$UP/Source" "$UP/Config" -type f -newer "$APP" 2>/d
 if [ -z "$newest" ]; then echo "[build] game build is already newer than every change: skipping"; exit 0; fi
 echo "[build] $(date '+%H:%M') out of date (e.g. $newest): making the latest build"
 pkill -f UnrealTraceServer; pkill -f CrashReportClient
-tools/unreal/placement/cook_and_copy.sh
+bash tools/unreal/placement/cook_and_copy.sh
 echo "[build] $(date '+%H:%M') finished"

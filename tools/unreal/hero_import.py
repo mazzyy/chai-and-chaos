@@ -246,7 +246,7 @@ def bring(path, dest, table, nanite):
     ns = mesh.get_editor_property("nanite_settings")
     if nanite or ns.get_editor_property("enabled"):
         ns.set_editor_property("enabled", nanite)
-        ns.set_editor_property("target_minimum_residency_in_kb", int(os.environ.get("JINNISTAN_RESIDENCY", 16384)))   # fully resident: no spiky half-streamed shapes (keep small for big districts)
+        ns.set_editor_property("target_minimum_residency_in_kb", 0 if path.stem.startswith("FH_") else int(os.environ.get("JINNISTAN_RESIDENCY", 16384)))   # fully resident: no spiky half-streamed shapes (keep small for big districts)
         sub.set_nanite_settings(mesh, ns, apply_changes=True)
     EAL.save_loaded_asset(mesh)
     return mesh

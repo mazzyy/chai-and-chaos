@@ -31,13 +31,63 @@ def inside(poly, x, y):
     return r
 
 
+def _near_edge(poly, x, y, r):
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        t = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2))
+        if (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2 < r * r:
+            return True
+    return False
+
+
+class Outlines:
+    """removed map buildings: their balconies / ACs / doors / dishes (separate map props) must go with them"""
+    def __init__(self, polys, r=1.8):
+        self.r, self.cells = r, {}
+        for poly in polys:
+            xs = [q[0] for q in poly]; ys = [q[1] for q in poly]
+            for cx in range(int((min(xs) - r) // 50), int((max(xs) + r) // 50) + 1):
+                for cy in range(int((min(ys) - r) // 50), int((max(ys) + r) // 50) + 1):
+                    self.cells.setdefault((cx, cy), []).append(poly)
+
+    def hit(self, x, y, z):
+        for poly in self.cells.get((int(x // 50), int(y // 50)), ()):
+            if inside(poly, x, y):
+                return True
+            if _near_edge(poly, x, y, self.r if z > .8 else .6):       # wall-mounted things stick out; ground ones only at the wall
+                return True
+        return False
+
+
+def clear_props(actors, corrs, outl, bx):
+    removed = 0
+    for lbl, a in actors.items():
+        if not lbl.startswith("Props_"):
+            continue
+        for comp in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent):
+            kill = []
+            for i in range(comp.get_instance_count()):
+                r = comp.get_instance_transform(i, True)
+                t = r[1] if isinstance(r, tuple) else r
+                x, y, z = t.translation.x / 100, t.translation.y / 100, t.translation.z / 100
+                if not (bx[0] < x < bx[2] and bx[1] < y < bx[3]):
+                    continue
+                if any(inside(c_, x, y) for c_ in corrs) or (outl and outl.hit(x, y, z)):
+                    kill.append(i)
+            if kill:
+                a.modify(); comp.modify(); comp.remove_instances(kill); removed += len(kill)
+    return removed
+
+
 def place():
     L = json.loads((REPO / "build/hero" / STREET / "layout.json").read_text())
     sp = REPO / "build/hero" / STREET / "strip/strip.json"
     strip = json.loads(sp.read_text()) if sp.exists() else []
-    O, corr = L["origin"], L["corridor"]
+    O = L["origin"]
+    corrs = L.get("corridors") or [L["corridor"]]           # several outlines (e.g. one per flyover)
     nocol, proxy = set(L.get("no_collision", [])), L.get("proxy_prefix", "\0")
-    xs = [p[0] for p in corr]; ys = [p[1] for p in corr]
+    xs = [p[0] for c in corrs for p in c]; ys = [p[1] for c in corrs for p in c]
     bx = (min(xs) - 10, min(ys) - 10, max(xs) + 10, max(ys) + 10)
     actors = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
     tag = f"HERO_{STREET}_"
@@ -47,25 +97,21 @@ def place():
     swapped = 0
     for s in strip:
         nm = f"{s['name']}_{STREET}"
-        mesh = EAL.load_asset(f"{GAME}/Hero/{STREET}/Strip/{nm}/StaticMeshes/{nm}")
         a = actors.get(s["name"])
+        if s.get("empty"):                                    # everything in that chunk was replaced: hide it
+            if a:
+                a.modify(); a.set_actor_hidden_in_game(True); a.set_is_temporarily_hidden_in_editor(True)
+                sc = a.get_component_by_class(unreal.StaticMeshComponent); sc.modify(); sc.set_editor_property("visible", False); swapped += 1
+            continue
+        mesh = EAL.load_asset(f"{GAME}/Hero/{STREET}/Strip/{nm}/StaticMeshes/{nm}")
         if a and mesh:
             sc = a.get_component_by_class(unreal.StaticMeshComponent)
             a.modify(); sc.modify(); sc.set_editor_property("static_mesh", mesh); swapped += 1
-    removed = 0
-    for lbl, a in actors.items():                            # map trees, tanks, lamps... under the new area
-        if not lbl.startswith("Props_"):
-            continue
-        for comp in a.get_components_by_class(unreal.HierarchicalInstancedStaticMeshComponent):
-            kill = []
-            for i in range(comp.get_instance_count()):
-                r = comp.get_instance_transform(i, True)
-                t = r[1] if isinstance(r, tuple) else r
-                x, y = t.translation.x / 100, t.translation.y / 100
-                if bx[0] < x < bx[2] and bx[1] < y < bx[3] and inside(corr, x, y):
-                    kill.append(i)
-            if kill:
-                a.modify(); comp.modify(); comp.remove_instances(kill); removed += len(kill)
+    outl = Outlines(L["originals"]) if L.get("originals") else None
+    if outl:
+        xs2 = [q[0] for p_ in L["originals"] for q in p_]; ys2 = [q[1] for p_ in L["originals"] for q in p_]
+        bx = (min(bx[0], min(xs2) - 5), min(bx[1], min(ys2) - 5), max(bx[2], max(xs2) + 5), max(bx[3], max(ys2) + 5))
+    removed = clear_props(actors, corrs, outl, bx)              # map trees / lamps under the new work + props of removed buildings
     n = 0
     for name in L["meshes"]:
         mesh = EAL.load_asset(f"{GAME}/Hero/{STREET}/{name}/StaticMeshes/{name}")

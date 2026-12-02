@@ -53,6 +53,9 @@ for tw in L.get("preview_towers", []):                       # landmark towers i
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=tw["glb"])
     for ob in set(bpy.data.objects) - before:
         if ob.parent is None: ob.location = (tw["e"] - O[0], -(tw["s"] - O[1]), 0); ob.rotation_euler = (0, 0, -math.radians(tw["yaw"]))
+if L.get("preview_ground"):                                   # flat ground under everything (gaps between map chunks)
+    bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -.06)); gp = bpy.context.object
+    gm = bpy.data.materials.new("ground"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.32, .29, .24, 1); gp.data.materials.append(gm)
 s = bpy.context.scene; s.render.engine = "CYCLES"; s.cycles.samples = 40; s.cycles.use_denoising = True; s.render.resolution_x, s.render.resolution_y = 1280, 720
 try:
     pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "METAL"; pr.get_devices()

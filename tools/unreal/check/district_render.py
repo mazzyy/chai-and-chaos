@@ -15,12 +15,12 @@ def at(d):
     return tuple(line[-1]), (0, -1)
 # name: along, side offset, height, look ahead, look side, look height, fov
 # shots come from layout.json (same numbers as the Blender preview; the last value is a lens in mm -> field of view)
-SH = {k: tuple(v[:6]) + (math.degrees(2 * math.atan(18.0 / v[6])),) for k, v in L["shots"].items()}
+SH = {k: tuple(v[:6]) + (math.degrees(2 * math.atan(18.0 / v[6])),) for k, v in L.get("shots", {}).items()}
 names = [n for n in (os.environ.get("JR_SHOTS") or ",".join(SH)).split(",")]
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/Jinnistan/Maps/L_KarachiCity")
 W = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 WPL = unreal.WorldPartitionBlueprintLibrary
-xs = [p[0] for p in L["corridor"]]; ys = [p[1] for p in L["corridor"]]
+CO = L.get("corridors") or [L["corridor"]]; xs = [p[0] for c_ in CO for p in c_]; ys = [p[1] for c_ in CO for p in c_]
 b = unreal.Box(unreal.Vector((min(xs) - 300) * 100, (min(ys) - 300) * 100, -500000), unreal.Vector((max(xs) + 300) * 100, (max(ys) + 300) * 100, 500000))
 r = WPL.get_intersecting_actor_descs(b); r = r[1] if isinstance(r, tuple) else r
 WPL.load_actors([d.get_editor_property("guid") for d in r]); log(f"loaded {len(r)}")

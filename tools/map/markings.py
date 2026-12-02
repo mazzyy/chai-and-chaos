@@ -4,8 +4,8 @@
   edge lines    solid, 0.7 m inside the real edge of the tarmac, on main roads at least 10 m wide
 
 Both stop short of every junction (a road node where three or more road arms meet), so no line runs across another
-road. Edge lines follow the edge of the merged tarmac, not each OSM way: the two halves of a dual carriageway (two
-one-way ways side by side) get no lines in the middle where their tarmac joins. Flyovers have no shared node with
+road. The two halves of a dual carriageway (two one-way ways side by side) get no lines in the middle where their
+tarmac overlaps or comes within MEDIAN_MIN of each other; beside a real median the lines stay. Flyovers have no shared node with
 the road below, so lines under a flyover are kept.
 Coordinates: east / north metres (the map builder's frame)."""
 import math
@@ -29,6 +29,7 @@ def A(g):
     parts = [q for q in getattr(g, "geoms", []) if q.geom_type in ("Polygon", "MultiPolygon")]
     return unary_union(parts) if parts else Polygon()
 EDGE_IN = 0.7        # edge line: distance inside the tarmac edge
+MEDIAN_MIN = 0.3     # inner edge lines of a dual road stay only beside a real median (gap between the halves) this wide
 DASH, STEP = 3.5, 10.0
 
 
@@ -68,8 +69,9 @@ def centre_lines(roads, near, foot):
 
 
 def edge_lines(roads, near, car_big, main):
-    """solid lines 0.7 m inside both sides of every main road, minus the parts lying on another main road's tarmac:
-    the inner sides of two dual-carriageway halves vanish, a line next to a merged service road stays.
+    """solid lines 0.7 m inside both sides of every main road, minus the parts lying on or next to another main road's
+    tarmac (closer than MEDIAN_MIN): the inner sides of two dual-carriageway halves vanish where the halves overlap or
+    touch, and stay beside a kerbed median. A line next to a merged service road stays.
     (car_big is not needed any more; kept so callers stay the same)"""
     mains = [r for r in roads if r[1] in main and r[2] >= 10]
     if not mains:
@@ -91,9 +93,9 @@ def edge_lines(roads, near, car_big, main):
         if not sides:
             continue
         g = A(unary_union(sides))
-        others = [flat[k] for k in tree.query(g) if k != i]
+        others = [flat[k] for k in tree.query(g.buffer(EDGE_IN + MEDIAN_MIN)) if k != i]
         if others:
-            g = A(g.difference(A(unary_union(others)), grid_size=0.001))
+            g = A(g.difference(A(unary_union(others).buffer(EDGE_IN + MEDIAN_MIN, quad_segs=4)), grid_size=0.001))
         out.append(g)
     return A(unary_union(out)).intersection(near) if out else None
 

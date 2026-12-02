@@ -55,7 +55,7 @@ for f in ("karachi-roads", "karachi-saddar", "karachi-clifton", "karachi-mazar",
         if L.length < 25 or not land.intersects(L):
             continue
         structs.append(dict(kind="under" if t.get("tunnel") else "over", name=t.get("name:en") or t.get("name") or "", hw=t["highway"],
-                            pts=[[round(x), round(y)] for x, y in L.simplify(4).coords], m=round(L.length)))
+                            pts=[[round(x), round(y)] for x, y in L.simplify(4).coords], m=round(L.length), id=el["id"], layer=t.get("layer")))
 by = collections.Counter((s["kind"], s["name"] or "(unnamed)") for s in structs)
 out = dict(chunk=CS, chunks=[[c["e"], c["s"], {"saddar": "s", "mazar": "m", "clifton": "c", "airport": "a", "seaview": "e"}[c["d"]], c.get("cut", 0)] for c in chunks], landmarks=lms, structures=structs,
            frame=[min(c["e"] for c in chunks), min(c["s"] for c in chunks), max(c["e"] for c in chunks) + CS, max(c["s"] for c in chunks) + CS])

@@ -14,12 +14,15 @@ L = json.loads((D / "layout.json").read_text()); W = json.loads((U / "world.json
 clear = unary_union([Polygon(p) for p in L["clear"]]).buffer(1.3); corr = Polygon(L["corridor"]) if L["corridor"] else Polygon()
 # whole original outlines: both triangles of every wall quad lie on them (cutting by corridor left half walls = slanted wedges)
 orig = unary_union([Polygon(p).buffer(0) for p in L["originals"]]).buffer(.4)
+# hero flyovers: the map's own raised decks / sunken trenches inside these outlines go (anything off the ground)
+raised = unary_union([Polygon(p).buffer(0) for p in L.get("raised", [])]) if L.get("raised") else Polygon()
+high = unary_union([Polygon(p).buffer(0) for p in L.get("raised_high", [])]) if L.get("raised_high") else Polygon()   # wide old pillars: only what stands > 1 m
 done = []
 for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
     for c in items:
         if "file" not in c: continue
         b = shapely.box(c["east"] - 5, c["south"] - 5, c["east"] + 405, c["south"] + 405)
-        if not b.intersects(corr.union(clear)): continue
+        if not b.intersects(corr.union(clear).union(raised)): continue
         j, blob = e.read_glb(U / c["file"]); w = e.GLBWriter(); prims = []; cut = 0
         for p in j["meshes"][0]["primitives"]:
             at = p["attributes"]; mat = j["materials"][p["material"]]; name = mat["name"]
@@ -36,11 +39,17 @@ for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
                 dead = {k for k, d_ in zip(key, kill) if d_}; kill = np.array([k in dead for k in key]) if name == "facade" and len(key) else kill
             elif name in ("wire",): kill = inco | incl
             elif name in ("concrete", "marking", "lamp"): kill = inco | (incl & (y > .28))
+            if not raised.is_empty and kind == "chunks" and name in ("asphalt", "concrete", "marking", "lamp"):
+                kill |= shapely.contains_xy(raised, x, z) & (np.abs(y) > .3)
+                if name in ("asphalt", "concrete") and not high.is_empty:
+                    kill |= shapely.contains_xy(high, x, z) & (y > 1.0)
             cut += int(kill.sum()); I = I[~kill]
             if not len(I): continue
             used, inv = np.unique(I.ravel(), return_inverse=True)
             s = lambda a: None if a is None else a[used]
             prims.append(dict(pos=s(P), nrm=s(g["NORMAL"]), uv0=s(g["TEXCOORD_0"]), uv1=s(g["TEXCOORD_1"]), col=s(g["COLOR_0"]), idx=inv.reshape(-1, 3), material=(name, {})))
-        if cut:
+        if cut and not prims:                                 # nothing left (a chunk that only held an old flyover): hide it instead
+            nm = Path(c["file"]).stem; done.append(dict(kind=kind, name=nm, empty=True)); print(kind, nm, "cut", cut, "-> empty, hide")
+        elif cut:
             nm = Path(c["file"]).stem; w.mesh(nm + "_" + sys.argv[1], prims); w.write(OUT / f"{nm}_{sys.argv[1]}.glb"); done.append(dict(kind=kind, name=nm)); print(kind, nm, "cut", cut)
 (OUT / "strip.json").write_text(json.dumps(done))
