@@ -57,6 +57,8 @@ if L.get("preview_ground"):                                   # flat ground unde
     bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, -.06)); gp = bpy.context.object
     gm = bpy.data.materials.new("ground"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.32, .29, .24, 1); gp.data.materials.append(gm)
 s = bpy.context.scene; s.render.engine = "CYCLES"; s.cycles.samples = 40; s.cycles.use_denoising = True; s.render.resolution_x, s.render.resolution_y = 1280, 720
+if os.environ.get("JR_TEXLIMIT"):                             # opt-in: cap texture size in the render (memory on the 16 GB Mac)
+    s.render.use_simplify = True; s.cycles.texture_limit_render = os.environ["JR_TEXLIMIT"]
 try:
     pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "METAL"; pr.get_devices()
     for d in pr.devices: d.use = True

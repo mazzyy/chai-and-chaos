@@ -51,11 +51,11 @@ class Overlay:
         return self.p.setdefault(mat, dict(pos=[], col=[], idx=[], n=0))
 
     def tris(self, mat, P, col, I):
-        """P: (n, 3) world (east, y, south); I: (m, 3) indices; col sRGB rgb"""
+        """P: (n, 3) world (east, y, south); I: (m, 3) indices; col sRGB rgb (or rgba: alpha = cleanliness in M_Hero)"""
         pr = self._prim(mat)
         P = np.asarray(P, float)
         pr["pos"].append(P - [self.c["east"], 0, self.c["south"]])
-        pr["col"].append(np.tile(list(col) + [255], (len(P), 1)))
+        pr["col"].append(np.tile(list(col)[:4] + [255] * (4 - len(col)), (len(P), 1)))
         pr["idx"].append(np.asarray(I) + pr["n"])
         pr["n"] += len(P)
 

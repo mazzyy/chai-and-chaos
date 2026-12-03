@@ -108,6 +108,19 @@ def runs_of(poly):
     return [(a, b) for a, b in out if np.hypot(*(b - a)) > .5]
 
 
+_HOUSES = None
+
+
+def house_zone():
+    """footprints of the map buildings that tools/city/house_place.py replaces with walled houses (world metres)"""
+    global _HOUSES
+    if _HOUSES is None:
+        f = D.ROOT / "build" / "city" / "houses" / "place.json"
+        polys = [Polygon(r[2]).buffer(0) for r in json.loads(f.read_text())["remove"]] if f.exists() else []
+        _HOUSES = (shapely.STRtree(polys), polys) if polys else None
+    return _HOUSES
+
+
 def chunk_plots(W, c, cache):
     rng = D.rng_for("plots", c["name"])
     tar, kerbs, side = cache(c)
@@ -137,8 +150,12 @@ def chunk_plots(W, c, cache):
                         stat["lot_rubble"] += 1
             continue
         cells = split_block(block, [foot[k] for k in ks])
+        hz = house_zone()
         for k, cell in zip(ks, cells):
             b = B[k]
+            if hz is not None and any(hz[1][i].contains(foot[k].representative_point()) for i in hz[0].query(foot[k].representative_point())):
+                stat["house_plot_skipped"] += 1                  # the house brings its own compound, gate and yard
+                continue
             if cell.is_empty or cell.geom_type not in ("Polygon", "MultiPolygon"):
                 continue
             cell = D.MK.A(cell.intersection(foot[k].buffer(14, join_style="mitre"), grid_size=.01))

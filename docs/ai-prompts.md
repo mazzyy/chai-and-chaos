@@ -6,6 +6,7 @@ Each one already says what to avoid, so it works even in tools without a "negati
 - **Prompts 1–22: images** (stills for building textures, ground textures, TRELLIS objects, the character).
 - **Prompts 23–36: videos** (slow orbits and tracking shots; I pull the sharpest frames from them, and
   several angles of the same object give TRELLIS and later multi-view tools a better 3D result).
+- **Prompts 56–66: the hero character** (face choices, outfit turnarounds, details; replaces Prompt 22).
 
 Save each result with the **file name** shown, into the folder shown. Generate 2–3 versions of each and
 send them all; I pick the cleanest. Check the model's terms allow commercial use if the game will be sold.
@@ -148,7 +149,7 @@ Avoid: driver, passengers, people, number plate, text, letters, logos, watermark
 
 ## D. Character → `assets/ref/props/`  (aspect ratio 2:3 portrait)
 
-### Prompt 22 · `player-front.png`
+### Prompt 22 · `player-front.png`  (old: replaced by Prompts 56–66)
 ```
 Photorealistic full-body studio photograph of a young Pakistani man in his mid-twenties with short black hair and a short trimmed beard, wearing a plain light-blue cotton shalwar kameez with a knee-length kameez and loose shalwar trousers, and brown leather chappal sandals. He stands straight and still, facing the camera directly, in an A-pose with both arms held about 40 degrees away from his body, palms facing inward, feet shoulder-width apart, neutral calm expression. The whole body from head to feet is visible and centered, camera at chest height, 50mm lens look, no perspective distortion. Plain pure white seamless background, soft even studio lighting from the front, sharp focus everywhere, realistic skin and fabric detail.
 Avoid: other people, props in hands, bags, watches, sunglasses, crossed arms, arms touching the body, cropped head or feet, text, logos, watermark, busy background, blur, cartoon, illustration, 3D render.
@@ -395,4 +396,96 @@ Avoid: people, guards, vehicles, flags, readable text, inscriptions, logos, bird
 ```
 Photorealistic architectural photograph of the Jinnah Mausoleum (Mazar-e-Quaid) in Karachi as a single isolated object without its platform: a square monument of smooth white marble with gently sloping walls, on each side one tall recessed Moorish pointed arch filled with a fine copper-green geometric grille, a crisp cornice, and one large smooth white dome on a low drum at the centre of the roof. The whole building fully visible and centered, filling about 80 percent of the frame, three-quarter view from one corner, camera slightly above the base, no lens distortion, symmetrical. Isolated on a plain light grey background (not white, so the marble edges stay visible), soft even daylight without hard shadows, sharp focus everywhere.
 Avoid: platform, steps, people, flags, readable text, inscriptions, logos, birds, trees, other buildings, watermark, cropped edges, busy background, cartoon, low-poly look.
+```
+
+---
+
+# Hero character (Prompts 56–66) → `assets/ref/hero_character/`
+
+These replace Prompt 22. I sculpt the hero in **MetaHuman Creator** by eye from these sheets, and model his
+clothes in Blender from the turnarounds. That only works if **the same face and body appear in every
+view**, so work in this order:
+
+1. **Prompts 56–58:** three face options. Make 2–3 of each and pick **one** face (or tell me what to mix).
+2. **Prompts 59–66:** start each one in a chat where you **attach the chosen face image** first. The
+   prompts say "the man in the attached photo" so ChatGPT keeps him the same.
+3. Save with the file names shown. Keep every version; I pick the cleanest.
+
+Checklist for each sheet:
+- the face matches across views;
+- the arms are clear of the body (A-pose);
+- the head and feet are not cropped;
+- the views line up at the same height and scale;
+- the background is plain grey.
+
+## Face options  (aspect ratio 3:2 landscape)
+
+### Prompt 56 · `hero-face-A.png`  (lean, stubble)
+```
+Photorealistic casting reference photo sheet of one young Pakistani man from Karachi, about 25 years old, shown twice side by side at the same size: on the left a straight-on front head-and-shoulders portrait, on the right an exact left side profile of the same man. Lean face with defined cheekbones, warm brown sun-tanned skin with natural texture and slight unevenness, short black hair neatly cut and slightly messy on top, dark brown tired but sharp eyes, thick natural eyebrows, a few days of black stubble on the jaw and upper lip, a small old scar through the left eyebrow. He wears a plain off-white cotton kameez collar visible at the bottom. Neutral calm expression, mouth closed, looking straight ahead in both views. Both heads at exactly the same height and scale. Plain light grey (#d9d9d9) seamless background, soft even studio light from the front, no hard shadows, sharp focus, realistic skin pores, natural colours.
+Avoid: smiling, head tilt, jewellery, glasses, caps, other people, text, labels, logos, watermark, beauty filter, airbrushed skin, model-like glamour, cartoon, illustration, 3D render, different faces in the two views.
+```
+
+### Prompt 57 · `hero-face-B.png`  (trimmed full beard)
+```
+Photorealistic casting reference photo sheet of one young Pakistani man from Karachi, about 27 years old, shown twice side by side at the same size: on the left a straight-on front head-and-shoulders portrait, on the right an exact left side profile of the same man. Medium-lean face, warm brown skin with natural texture, short black hair with a low fade at the sides, dark brown steady eyes, thick eyebrows, a neatly trimmed short full black beard with a clean cheek line and a lightly trimmed moustache. He wears a plain off-white cotton kameez collar visible at the bottom. Neutral calm expression, mouth closed, looking straight ahead in both views. Both heads at exactly the same height and scale. Plain light grey (#d9d9d9) seamless background, soft even studio light from the front, no hard shadows, sharp focus, realistic skin pores, natural colours.
+Avoid: smiling, head tilt, jewellery, glasses, caps, other people, text, labels, logos, watermark, beauty filter, airbrushed skin, model-like glamour, cartoon, illustration, 3D render, different faces in the two views.
+```
+
+### Prompt 58 · `hero-face-C.png`  (clean-shaven, moustache)
+```
+Photorealistic casting reference photo sheet of one young Pakistani man from Karachi, about 26 years old, shown twice side by side at the same size: on the left a straight-on front head-and-shoulders portrait, on the right an exact left side profile of the same man. Slim face with a strong nose and jaw, warm medium-brown sun-tanned skin with natural texture, wavy black hair combed back and a little long at the neck, dark brown alert eyes, clean-shaven cheeks and chin with a thick black moustache. He wears a plain off-white cotton kameez collar visible at the bottom. Neutral calm expression, mouth closed, looking straight ahead in both views. Both heads at exactly the same height and scale. Plain light grey (#d9d9d9) seamless background, soft even studio light from the front, no hard shadows, sharp focus, realistic skin pores, natural colours.
+Avoid: smiling, head tilt, jewellery, glasses, caps, other people, text, labels, logos, watermark, beauty filter, airbrushed skin, model-like glamour, cartoon, illustration, 3D render, different faces in the two views.
+```
+
+## Outfit turnarounds  (aspect ratio 16:9 landscape; attach the chosen face first)
+
+### Prompt 59 · `hero-turnaround-kameez.png`  (default outfit)
+```
+Photorealistic character turnaround reference sheet of the man in the attached photo, same face and hair, full body, shown four times side by side at exactly the same scale and height: front view, left side view, back view, and three-quarter front view. He is lean and of average height (about 175 cm), not muscular. He wears an off-white plain cotton shalwar kameez: a loose knee-length kameez with a short band collar, a three-button placket, side slits from the hip down, sleeves rolled to mid-forearm, a little creased from wear; loose shalwar trousers gathered at the ankle; brown leather Peshawari chappal sandals. A cheap steel wristwatch on the left wrist. He stands in a relaxed A-pose with both arms held about 40 degrees away from his body, palms facing inward, feet shoulder-width apart, neutral expression. Head to feet fully visible in every view. Plain light grey (#d9d9d9) seamless background, soft even studio light, no hard shadows, sharp focus everywhere, realistic fabric folds and skin.
+Avoid: different faces between views, props in hands, bags, other people, cropped head or feet, arms touching the body, dramatic poses, text, labels, logos, watermark, busy background, cartoon, illustration, 3D render, muscular superhero body.
+```
+
+### Prompt 60 · `hero-turnaround-street.png`
+```
+Photorealistic character turnaround reference sheet of the man in the attached photo, same face, hair and lean body, full body, shown four times side by side at exactly the same scale and height: front view, left side view, back view, and three-quarter front view. He wears a plain faded charcoal-grey crew-neck cotton T-shirt, slim faded blue jeans slightly worn at the knees, and dusty white canvas sneakers, with a cheap steel wristwatch on the left wrist. Relaxed A-pose with both arms held about 40 degrees away from his body, palms facing inward, feet shoulder-width apart, neutral expression. Head to feet fully visible in every view. Plain light grey (#d9d9d9) seamless background, soft even studio light, no hard shadows, sharp focus everywhere, realistic fabric folds.
+Avoid: brand logos, prints or text on the clothes, different faces between views, props in hands, other people, cropped head or feet, arms touching the body, watermark, busy background, cartoon, illustration, 3D render.
+```
+
+### Prompt 61 · `hero-turnaround-waistcoat.png`
+```
+Photorealistic character turnaround reference sheet of the man in the attached photo, same face, hair and lean body, full body, shown four times side by side at exactly the same scale and height: front view, left side view, back view, and three-quarter front view. He wears a crisp cream cotton shalwar kameez with full-length sleeves and a band collar, and over it a fitted sleeveless dark charcoal wool waistcoat (sadri) with a short mandarin collar and five small dark buttons, plus polished black leather Peshawari chappal. Relaxed A-pose with both arms held about 40 degrees away from his body, palms facing inward, feet shoulder-width apart, neutral confident expression. Head to feet fully visible in every view. Plain light grey (#d9d9d9) seamless background, soft even studio light, no hard shadows, sharp focus everywhere, realistic fabric folds.
+Avoid: different faces between views, props in hands, other people, cropped head or feet, arms touching the body, text, logos, watermark, busy background, cartoon, illustration, 3D render.
+```
+
+### Prompt 62 · `hero-turnaround-winter.png`
+```
+Photorealistic character turnaround reference sheet of the man in the attached photo, same face, hair and lean body, full body, shown four times side by side at exactly the same scale and height: front view, left side view, back view, and three-quarter front view. He wears a dark olive-brown shalwar kameez and over it a plain beige-brown woollen shawl (chadar) wrapped around his shoulders, one end thrown over the left shoulder, plus brown Peshawari chappal. Relaxed A-pose with both arms held about 40 degrees away from his body under the shawl edges, feet shoulder-width apart, neutral expression. Head to feet fully visible in every view. Plain light grey (#d9d9d9) seamless background, soft even studio light, no hard shadows, sharp focus everywhere, realistic wool texture and folds.
+Avoid: different faces between views, props in hands, other people, cropped head or feet, text, logos, watermark, busy background, cartoon, illustration, 3D render.
+```
+
+## Details and textures
+
+### Prompt 63 · `hero-details.png`  (aspect ratio 16:9; attach the default turnaround)
+```
+Photorealistic close-up detail reference sheet for the off-white cotton shalwar kameez outfit in the attached image, arranged as a neat grid of six separate close-up photos on a plain light grey (#d9d9d9) background: 1) the band collar and three-button placket from the front, 2) a rolled sleeve at mid-forearm, 3) the side slit of the kameez at the hip, 4) the shalwar trouser cuff gathered at the ankle, 5) a brown leather Peshawari chappal sandal from above, 6) the same chappal from the side. Soft even studio light, sharp focus, realistic cotton weave, stitching and leather texture, natural colours.
+Avoid: people's faces, text, labels, numbers, logos, watermark, busy background, cartoon, illustration, 3D render.
+```
+
+### Prompt 64 · `hero-kameez-fabric.png`  (aspect ratio 1:1)
+```
+Seamless tileable flat texture photograph of plain off-white handloom cotton lawn fabric used for a shalwar kameez, shot exactly top-down with the fabric laid perfectly flat, fine visible weave, very slight natural colour variation, no folds or wrinkles. Even soft flat lighting with no shadows or highlights, sharp focus edge to edge, 2048 by 2048, natural colour.
+Avoid: folds, wrinkles, seams, buttons, prints, embroidery, shadows, vignette, perspective, text, logos, watermark.
+```
+
+### Prompt 65 · `hero-rotation.gif`  (attach the default turnaround)
+```
+A smooth looping 360-degree turntable rotation GIF of the man in the attached image, in the same off-white shalwar kameez and Peshawari chappal, standing still in the same relaxed A-pose on a plain light grey (#d9d9d9) background, rotating slowly and evenly one full turn, full body always visible, camera fixed at chest height, soft even studio light, photorealistic, same face throughout.
+Avoid: walking, arm movement, camera movement, other people, cropped head or feet, text, logos, watermark, cartoon, 3D render.
+```
+
+### Prompt 66 · `hero-mood-burns-road.png`  (aspect ratio 16:9; attach the chosen face)
+```
+Cinematic photorealistic street photograph of the man in the attached photo, in an off-white shalwar kameez with rolled sleeves and Peshawari chappal, walking along Burns Road in old Karachi at golden-hour evening, looking slightly off camera. Behind him: weathered colonial stone shop-houses with balconies, bright food stall lights, tangled overhead wires, parked motorbikes, warm dusty haze. Shot at eye level with a 35mm lens, shallow depth of field, natural colours, realistic and grounded, like a modern open-world game key art but photographic.
+Avoid: readable signs, brand logos, guns, cartoon, illustration, 3D render, glamour, watermark.
 ```

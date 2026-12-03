@@ -403,12 +403,12 @@ def luxe(m, pf, rng, W, D, att):
 
 def medit(m, pf, rng, W, D, att):
     """after ref 2: Mediterranean villa, clay-tile hip roofs, arched loggia, balustrades, stone piers with lamps"""
-    wall = jit(lin(*rng.choice(((240, 214, 176), (236, 206, 168), (244, 224, 192)))), rng, .03)
+    wall = jit(lin(*rng.choice(((244, 222, 186), (240, 216, 180), (246, 230, 200)))), rng, .02)
     trim = lin(250, 244, 232)
     gw = min(5.0, W * .32)
     gu = 1.2 if rng.random() < .5 else W - gw - 1.2
     pu = gu + gw + 1.0 if gu < W / 2 else gu - 2.1
-    compound(m, pf, rng, W, D, dict(h=2.4, mat="ccream", col=wall, a=.75, solid=1.0, top="rail", gates=[(gu, gu + gw, "arched", 2.35), (pu, pu + 1.1, "bars", 2.2)],
+    compound(m, pf, rng, W, D, dict(h=2.4, mat="cwhite2", col=wall, a=.75, solid=1.0, top="rail", gates=[(gu, gu + gw, "arched", 2.35), (pu, pu + 1.1, "bars", 2.2)],
                                      piers=("hstack", (1, 1, 1), 2.55), lamps=True, pier_every=3.2, cap=trim), att)
     pf.flat(m, "cslab", WALL_T, W - WALL_T, WALL_T, 6.5, P0, lin(236, 228, 214), .8)
     pf.flat(m, "lawn", WALL_T + .2, W - WALL_T - .2, 6.5, D - WALL_T, P0 - .004, lin(110, 124, 64), .8)
@@ -425,8 +425,8 @@ def medit(m, pf, rng, W, D, att):
     L = mb[1] - mb[0]
     hs1 = [(L / 2 - .7, L / 2 + .7, PL, PL + 2.7, "door")] + [(c - .65, c + .65, PL + .9, PL + 2.5, "win") for c in (L * .18, L * .82) if L > 6]
     hs2 = [(c - .65, c + .65, F1 + .5, F1 + 2.5, "win") for c in (L * .18, L / 2, L * .82)]
-    w = walls4(m, pf, rng, mb, PL, F1, "ccream", wall, .75, {"front": hs1}, fr, False)
-    w2 = walls4(m, pf, rng, mb, F1, F2, "ccream", wall, .75, {"front": hs2}, fr, False)
+    w = walls4(m, pf, rng, mb, PL, F1, "cwhite2", wall, .75, {"front": hs1}, fr, False)
+    w2 = walls4(m, pf, rng, mb, F1, F2, "cwhite2", wall, .75, {"front": hs2}, fr, False)
     f = w["front"][0]
     for ha, hb, va, vb, kind in hs1 + hs2:
         frame_box(f, ha, hb, va, vb, trim, .08, .14, .8)
@@ -443,20 +443,20 @@ def medit(m, pf, rng, W, D, att):
     n_ar = max(2, int(Lw / 2.2))
     arch = [(Lw * (k + .5) / n_ar - .8, Lw * (k + .5) / n_ar + .8, PL, PL + 2.6, 1) for k in range(n_ar)]
     fw = pf.face(m, "front", *wb)
-    fw.wall("ccream", 0, Lw, PL, F1, arch, wall, 0, .75)
+    fw.wall("cwhite2", 0, Lw, PL, F1, arch, wall, 0, .75)
     fw.rect("plaster", .1, Lw - .1, PL, F1 - .2, -2.0, lin(214, 200, 180), .7)                # back wall of the loggia
     pf.flat(m, "cslab", wb[0], wb[1], wb[2] - .0, wb[2] + 2.0, PL + .005, lin(236, 228, 214), .8)
     for side in ("left", "right", "back"):
         g = pf.face(m, side, *wb)
-        openings(g, "ccream", wall, .75, 0, g.L, PL, F1, auto_holes(g.L, PL, F1, rng), fr, rng)
+        openings(g, "cwhite2", wall, .75, 0, g.L, PL, F1, auto_holes(g.L, PL, F1, rng), fr, rng)
     slab(m, pf, wb[0], wb[1], wb[2], wb[3], F1 - .12, .2, "concrete", trim, .8)
     balusters(pf.face(m, "front", *wb), 0, Lw, F1 + .08, -.12, .9, trim, .8)
     # roofs
     top = hip_roof(m, pf, mb, F2, .48, .65, fascia=trim)
     t1 = mb[0] + .8 if not left_wing else mb[1] - 4.8
-    walls4(m, pf, rng, (t1, t1 + 4.0, hv0 + 3.0, hv0 + 7.0), top - .4, top + 2.6, "ccream", wall, .75, {}, fr)          # tower room
+    walls4(m, pf, rng, (t1, t1 + 4.0, hv0 + 3.0, hv0 + 7.0), top - .4, top + 2.6, "cwhite2", wall, .75, {}, fr)          # tower room
     hip_roof(m, pf, (t1, t1 + 4.0, hv0 + 3.0, hv0 + 7.0), top + 2.6, .6, .5, fascia=trim)
-    grime(m, pf, rng, mb, F2, .6)
+    grime(m, pf, rng, mb, F2, .25)
     drainpipes(m, pf, rng, mb, F2 - .2, ("left", "right", "back"))
     for pu_ in (WALL_T + .9, W - WALL_T - .9):
         att.append(dict(asset="P:SM_Palm", u=pu_, v=rng.uniform(3, 5.5), y=P0, face="front", size=rng.uniform(5.5, 8)))
@@ -681,13 +681,20 @@ def row(m, pf, rng, W, D, att):
     f2 = w2["front"][0]
     for y in (F1 - .2, F2):                                                                              # deep eave bands
         f2.box("cwhite2", -.2 if cp[0] == 0 else 0, L + (0 if cp[0] == 0 else .2), y, y + .28, 0, .75, trim, .8, bottom=True)
-    f2.box("metal", 2.6, 3.4, F1 + 1.3, F1 + 1.5, 0, .04, DARK, .6)                                       # vent grille
     pf.flat(m, "roof", 0, W, hv0, hv1, F2, lin(188, 182, 170), .5)
     parapet(m, pf, (0, W, hv0, hv1), F2, .5, "cwhite2", wall, .8, sides=("front", "back"))
     for k in range(rng.randint(1, 2)):
         c = pf.P(1.2 + k * 1.1, hv1 - 1.4, F2)
         tube(m, "metal", c, c + UP * 1.1, .45, .45, lin(*rng.choice(((30, 30, 32), (210, 206, 196)))), .7, pf.seed, 12)
-    pf.box(m, "cwhite2", cp[0] + .1 if cp[0] == 0 else cp[0] - .3, (cp[0] + .4) if cp[0] == 0 else cp[0], .0, WALL_T, 0, 1.4, wall, .8)
+    cu_ = cp[1] - .35 if cp[0] == 0 else cp[0]                                                       # carport column at the front corner
+    pf.box(m, "cwhite2", cu_, cu_ + .35, hv0, hv0 + .35, P0, F1 - .25, wall, .8)
+    wu0, wu1 = (cp[1], cp[1] + .25) if cp[0] == 0 else (cp[0] - .25, cp[0])
+    pf.box(m, "cwhite2", wu0, wu1, 0, hv0, 0, 1.1, wall, .8)
+    pf.box(m, "concrete", wu0 - .03, wu1 + .03, -.03, hv0, 1.1, 1.16, trim, .8)
+    for y0 in (F1,):                                                                                  # deep frames round the upper windows
+        for ha, hb in ((.8, 2.4), (W - 2.6, W - 1.0)):
+            frame_box(f2, ha, hb, F1 + .6, F2 - .6, trim, .3, .16, .8, "cwhite2")
+    f2.box("metal", 2.6, 3.4, F1 + 1.3, F1 + 1.5, 0, .04, DARK, .6)
     f = pf.face(m, "front", 0, W, 0, WALL_T)
     f.box("metal", (rest[0] + rest[1]) / 2 - .2, (rest[0] + rest[1]) / 2 + .2, .7, .95, .1, .12, lin(236, 232, 222), .8)   # house number
     if rng.random() < .55:
