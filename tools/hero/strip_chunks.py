@@ -17,12 +17,26 @@ orig = unary_union([Polygon(p).buffer(0) for p in L["originals"]]).buffer(.4)
 # hero flyovers: the map's own raised decks / sunken trenches inside these outlines go (anything off the ground)
 raised = unary_union([Polygon(p).buffer(0) for p in L.get("raised", [])]) if L.get("raised") else Polygon()
 high = unary_union([Polygon(p).buffer(0) for p in L.get("raised_high", [])]) if L.get("raised_high") else Polygon()   # wide old pillars: only what stands > 1 m
+# sea fix (layout "sea": true): buildings standing on the sea go whole, roads / pavements on it are cut;
+# chunks already cut by other saved hero work are skipped (their cut would be undone)
+SEA = None
+if L.get("sea"):
+    SEA = shapely.from_wkb((ROOT / "build/hero/sea_water.wkb").read_bytes())
+    shapely.prepare(SEA)
+    taken = set()
+    for f in (ROOT / "build/hero").glob("*/strip/strip.json"):
+        if f.parent.parent.name != sys.argv[1]:
+            taken |= {s_["name"] for s_ in json.loads(f.read_text())}
+sea_outlines = []
+
+
 done = []
 for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
     for c in items:
         if "file" not in c: continue
         b = shapely.box(c["east"] - 5, c["south"] - 5, c["east"] + 405, c["south"] + 405)
-        if not b.intersects(corr.union(clear).union(raised)): continue
+        sea_here = SEA is not None and kind == "chunks" and Path(c["file"]).stem not in taken and b.intersects(SEA)
+        if not b.intersects(corr.union(clear).union(raised)) and not sea_here: continue
         j, blob = e.read_glb(U / c["file"]); w = e.GLBWriter(); prims = []; cut = 0
         for p in j["meshes"][0]["primitives"]:
             at = p["attributes"]; mat = j["materials"][p["material"]]; name = mat["name"]
@@ -43,6 +57,8 @@ for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
                 kill |= shapely.contains_xy(raised, x, z) & (np.abs(y) > .3)
                 if name in ("asphalt", "concrete") and not high.is_empty:
                     kill |= shapely.contains_xy(high, x, z) & (y > 1.0)
+            if sea_here and name in ("asphalt", "concrete", "marking", "paving", "grass", "sand", "dirt", "gravel", "lamp", "wire"):
+                kill |= shapely.contains_xy(SEA, x, z)          # buildings on the water are cut via "originals" (sea_fix.py)
             cut += int(kill.sum()); I = I[~kill]
             if not len(I): continue
             used, inv = np.unique(I.ravel(), return_inverse=True)
@@ -53,3 +69,5 @@ for kind, items in (("chunks", W["chunks"]), ("signs", W["signs"])):
         elif cut:
             nm = Path(c["file"]).stem; w.mesh(nm + "_" + sys.argv[1], prims); w.write(OUT / f"{nm}_{sys.argv[1]}.glb"); done.append(dict(kind=kind, name=nm)); print(kind, nm, "cut", cut)
 (OUT / "strip.json").write_text(json.dumps(done))
+if SEA is not None:
+    print("sea fix: roads / pavements on the water cut in", sum(1 for d_ in done), "chunks")

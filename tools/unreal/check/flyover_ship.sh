@@ -9,6 +9,11 @@ C="$HOME/UnrealBuild/Jinnistan/Content"; BK="/Volumes/CrucialSSD/Jinnistan Game/
 mkdir -p "$BK"; echo "[ship] $(date '+%H:%M') backup -> $BK"
 rsync -a --exclude '._*' "$C/Jinnistan/Maps" "$BK/" && rsync -a --exclude '._*' "$C/__ExternalActors__/Jinnistan/Maps/L_KarachiCity" "$BK/ExternalActors/" && rsync -a --exclude '._*' "$C/__ExternalObjects__/Jinnistan/Maps/L_KarachiCity" "$BK/ExternalObjects/" || { echo "[ship] BACKUP FAILED"; exit 1; }
 mkdir -p /tmp/jinnistan_check; cp tools/unreal/*.py /tmp/jinnistan_check/
+for st in dha_district clifton_mall; do                      # Clifton district + Dolmen mall (owner asked to see them in game)
+  echo "[ship] $(date '+%H:%M') import $st"
+  JINNISTAN_STREET=$st JINNISTAN_RESIDENCY=0 bash tools/unreal/check/headless.sh /tmp/jinnistan_check/hero_import.py imp_$st > /dev/null
+  grep -q "hero-import\] ALL DONE" build/check/imp_$st.log || { echo "[ship] IMPORT FAILED: $st - stopping before the save"; exit 1; }
+done
 echo "[ship] $(date '+%H:%M') save flyovers into the level: $G"
 JINNISTAN_GROUPS=$G bash tools/unreal/check/headless.sh /tmp/jinnistan_check/flyover_commit.py fly_commit
 grep -q "fly-commit\] SAVED" build/check/fly_commit.log || { echo "[ship] COMMIT FAILED - no build"; exit 1; }
