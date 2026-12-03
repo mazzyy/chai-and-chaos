@@ -6,7 +6,7 @@ Each one already says what to avoid, so it works even in tools without a "negati
 - **Prompts 1–22: images** (stills for building textures, ground textures, TRELLIS objects, the character).
 - **Prompts 23–36: videos** (slow orbits and tracking shots; I pull the sharpest frames from them, and
   several angles of the same object give TRELLIS and later multi-view tools a better 3D result).
-- **Prompts 56–66: the hero character** (face choices, outfit turnarounds, details; replaces Prompt 22).
+- **Prompts 56–68: the hero character** (face choices, outfit turnarounds, details, Sindhi outfit extras; replaces Prompt 22).
 
 Save each result with the **file name** shown, into the folder shown. Generate 2–3 versions of each and
 send them all; I pick the cleanest. Check the model's terms allow commercial use if the game will be sold.
@@ -149,7 +149,7 @@ Avoid: driver, passengers, people, number plate, text, letters, logos, watermark
 
 ## D. Character → `assets/ref/props/`  (aspect ratio 2:3 portrait)
 
-### Prompt 22 · `player-front.png`  (old: replaced by Prompts 56–66)
+### Prompt 22 · `player-front.png`  (old: replaced by Prompts 56–68)
 ```
 Photorealistic full-body studio photograph of a young Pakistani man in his mid-twenties with short black hair and a short trimmed beard, wearing a plain light-blue cotton shalwar kameez with a knee-length kameez and loose shalwar trousers, and brown leather chappal sandals. He stands straight and still, facing the camera directly, in an A-pose with both arms held about 40 degrees away from his body, palms facing inward, feet shoulder-width apart, neutral calm expression. The whole body from head to feet is visible and centered, camera at chest height, 50mm lens look, no perspective distortion. Plain pure white seamless background, soft even studio lighting from the front, sharp focus everywhere, realistic skin and fabric detail.
 Avoid: other people, props in hands, bags, watches, sunglasses, crossed arms, arms touching the body, cropped head or feet, text, logos, watermark, busy background, blur, cartoon, illustration, 3D render.
@@ -400,7 +400,7 @@ Avoid: platform, steps, people, flags, readable text, inscriptions, logos, birds
 
 ---
 
-# Hero character (Prompts 56–66) → `assets/ref/hero_character/`
+# Hero character (Prompts 56–68) → `assets/ref/hero_character/`
 
 These replace Prompt 22. I sculpt the hero in **MetaHuman Creator** by eye from these sheets, and model his
 clothes in Blender from the turnarounds. That only works if **the same face and body appear in every
@@ -488,4 +488,18 @@ Avoid: walking, arm movement, camera movement, other people, cropped head or fee
 ```
 Cinematic photorealistic street photograph of the man in the attached photo, in an off-white shalwar kameez with rolled sleeves and Peshawari chappal, walking along Burns Road in old Karachi at golden-hour evening, looking slightly off camera. Behind him: weathered colonial stone shop-houses with balconies, bright food stall lights, tangled overhead wires, parked motorbikes, warm dusty haze. Shot at eye level with a 35mm lens, shallow depth of field, natural colours, realistic and grounded, like a modern open-world game key art but photographic.
 Avoid: readable signs, brand logos, guns, cartoon, illustration, 3D render, glamour, watermark.
+```
+
+## Sindhi outfit extras
+
+### Prompt 67 · `hero-ajrak-texture.png`  (aspect ratio 1:1)
+```
+Seamless tileable flat texture photograph of a traditional Sindhi ajrak block-printed cotton cloth, shot exactly top-down with the cloth laid perfectly flat: deep madder red and indigo blue ground with fine white and black geometric star, circle and trefoil motifs in a repeating grid, the slight irregularity of hand block printing and natural indigo dye, fine cotton weave visible. Even soft flat lighting, no shadows or highlights, sharp focus edge to edge, 2048 by 2048, rich natural colours.
+Avoid: folds, wrinkles, borders, fringes, perspective, shadows, vignette, text, logos, watermark, digital-print look.
+```
+
+### Prompt 68 · `hero-sindhi-topi.png`  (aspect ratio 3:2)
+```
+Photorealistic product reference sheet of a traditional Sindhi topi cap, shown three times side by side at the same scale: front view, side view and top view. A stiff round cylindrical cap with a distinctive arch-shaped cut-out at the front where it sits over the forehead, covered in dense colourful embroidery in red, orange, yellow, green and white with many small round mirror pieces (shisha work) set into geometric patterns, a dark red base fabric. Plain light grey (#d9d9d9) background, soft even studio light, sharp focus, realistic thread and mirror reflections.
+Avoid: a person wearing it, plain cap without the front cut-out, text, logos, watermark, busy background, cartoon, 3D render.
 ```

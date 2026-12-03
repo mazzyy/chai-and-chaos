@@ -106,8 +106,8 @@ def thin(pos, nrm, uv, idx, keep, grow, rng):
 
 
 # Karachi look: dusty olive leaves (multiplied in the material), dry grass colour map instead of the green one
-LEAF_TINT = {"kikar": (.86, .84, .66), "mesquite": (.84, .84, .64), "neem": (.8, .86, .7), "thicket": (.86, .82, .66),
-             "shrub": (.84, .82, .66), "dryshrub": (1, 1, 1), "drygrass": (1, 1, 1)}
+LEAF_TINT = {"kikar": (1.0, .98, .80), "mesquite": (1.0, .98, .78), "neem": (.95, 1.0, .84), "thicket": (1.0, .96, .80),
+             "shrub": (1.0, .96, .80), "dryshrub": (1.1, 1.05, 1.0), "drygrass": (1.05, 1.0, .95)}
 
 
 def textures(id_, j, mat_name, alpha):
@@ -122,7 +122,45 @@ def textures(id_, j, mat_name, alpha):
         dry = sorted((SRC / id_ / "extra").glob("*dry_diff*.jpg"))
         if dry:
             d["diff"] = str(dry[0].relative_to(ROOT))
+        if d["alpha"]:
+            d["diff"] = bleed(d["diff"], d["alpha"])
     return d
+
+
+def bleed(diff, alpha):
+    """leaf colour pushed into the transparent texels (the scans are black there; mipmaps would darken every leaf edge)"""
+    from PIL import Image
+    from scipy import ndimage as nd
+    out = OUT.parent / "tex" / (Path(diff).stem + "_bleed.jpg")
+    if out.exists():
+        return str(out.relative_to(ROOT))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    c = np.asarray(Image.open(ROOT / diff).convert("RGB"), np.float32)
+    a = np.asarray(Image.open(ROOT / alpha).convert("L").resize((c.shape[1], c.shape[0])), np.float32) / 255
+    good = (a > .8) & (c.max(2) > 24)                     # the scans have a black fringe just inside the leaf edge
+    good = nd.binary_erosion(good, iterations=2) | (good & (nd.uniform_filter(good.astype(np.float32), 5) > .9))
+    i = nd.distance_transform_edt(~good, return_distances=False, return_indices=True)
+    c = np.where(good[..., None], c, c[i[0], i[1]])
+    Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).save(out, quality=92)
+    return str(out.relative_to(ROOT))
+
+
+def crown_normals(prims):
+    """leaf vertices get normals pointing out of the crown (a squashed ball round the leaves' centre, tipped up), as the
+    project's working foliage does (two-sided foliage with world-space vertex normals): per-card normals of the scans
+    leave every card facing away from the sun black"""
+    L = [p for p in prims if p["alpha"] != "OPAQUE"]
+    if not L:
+        return
+    P = np.concatenate([p["pos"] for p in L])
+    c = np.median(P, 0)
+    ext = np.maximum(np.percentile(np.abs(P - c), 90, axis=0), .05)
+    for p in L:
+        d = (p["pos"] - c) / ext
+        d[:, 1] = d[:, 1] * .6 + .35
+        n = d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6)
+        p["nrm"] = n * .85 + p["nrm"] * .15 * np.sign(np.sum(p["nrm"] * n, axis=1, keepdims=True) + 1e-6)
+        p["nrm"] /= np.maximum(np.linalg.norm(p["nrm"], axis=1, keepdims=True), 1e-6)
 
 
 def main():
@@ -153,6 +191,7 @@ def main():
         if merge:
             groups = [(id_, [p for _, ps in groups for p in ps])]
         for gname, prims in groups:
+            crown_normals(prims)
             P = np.concatenate([p["pos"] for p in prims])
             lo, hi = P.min(0), P.max(0)
             low = P[P[:, 1] < lo[1] + .25 * (hi[1] - lo[1]) + .05]            # the foot: centre of the lowest quarter

@@ -67,6 +67,10 @@ def material(name, spec):
         mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
         mat.set_editor_property("opacity_mask_clip_value", 0.4)
         mat.set_editor_property("tangent_space_normal", False)
+        try:
+            mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
+        except Exception as e:
+            errors.append(f"foliage shading {name}: {e}")
     X = lambda cls, x, y, **k: iw.expr(mat, cls, x, y, **k)
     c = X(unreal.MaterialExpressionTextureSample, -800, -100, texture=tex(spec["diff"], "c"))
     tint = X(unreal.MaterialExpressionConstant3Vector, -800, 150, constant=unreal.LinearColor(*spec["tint"], 1))
@@ -85,6 +89,10 @@ def material(name, spec):
         al = X(unreal.MaterialExpressionTextureSample, -800, 500, texture=tex(spec["alpha"], "a"), sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_GRAYSCALE)
         MEL.connect_material_property(al, "R", MP.MP_OPACITY_MASK)
         MEL.connect_material_property(X(unreal.MaterialExpressionVertexNormalWS, -500, 700), "", MP.MP_NORMAL)
+        sss = X(unreal.MaterialExpressionMultiply, -500, 850, const_b=0.45)              # light through the leaves
+        MEL.connect_material_expressions(mu, "", sss, "A")
+        MEL.connect_material_property(sss, "", MP.MP_SUBSURFACE_COLOR)
+        MEL.connect_material_property(X(unreal.MaterialExpressionConstant, -500, 950, r=.25), "", MP.MP_SPECULAR)
     else:
         n = tex(spec.get("nor"), "n")
         if n:
@@ -115,10 +123,66 @@ def bring(path, dest, mats, nanite):
     return mesh
 
 
+def lods(mesh):
+    opt = unreal.EditorScriptingMeshReductionOptions()
+    opt.set_editor_property("reduction_settings", [unreal.EditorScriptingMeshReductionSettings(1.0, 1.0),
+                                                   unreal.EditorScriptingMeshReductionSettings(.4, .3),
+                                                   unreal.EditorScriptingMeshReductionSettings(.15, .1)])
+    sub.set_lods(mesh, opt)
+
+
+def reimport(mats):
+    done = 0
+    for f in sorted((F / "meshes").glob("FR_*.glb")):
+        want = f"{R}/Meshes/{f.stem}/{f.stem}/StaticMeshes/{f.stem}"
+        old = EAL.load_asset(want)
+        if not isinstance(old, unreal.StaticMesh):
+            errors.append(f"{f.stem}: not in Content")
+            continue
+        nan = old.get_editor_property("nanite_settings").get_editor_property("enabled")
+        new = iw.import_mesh(f, f"{R}/Meshes/{f.stem}", f.stem)
+        if not new or new.get_path_name().split(".")[0] != want:
+            errors.append(f"{f.stem}: imported to {new.get_path_name() if new else None}")
+            continue
+        for i, sm in enumerate(new.get_editor_property("static_materials")):
+            slot = str(sm.get_editor_property("material_slot_name"))
+            m = mats.get(slot) or next((v for k, v in mats.items() if k.lower() == slot.lower()), None)
+            if m is None:
+                errors.append(f"{f.stem}: slot {slot}")
+            else:
+                new.set_material(i, m)
+        ns = new.get_editor_property("nanite_settings")
+        ns.set_editor_property("enabled", nan)
+        sub.set_nanite_settings(new, ns, apply_changes=True)
+        try:
+            sub.remove_collisions(new)
+            if f.stem.startswith(CAPSULE):
+                sub.add_simple_collisions(new, unreal.ScriptingCollisionShapeType.CAPSULE)
+            elif f.stem.startswith(COMPLEX):
+                iw.complex_collision(new)
+            if not nan:
+                lods(new)
+        except Exception as e:
+            errors.append(f"{f.stem}: {e}")
+        EAL.save_loaded_asset(new)
+        done += 1
+        unreal.SystemLibrary.collect_garbage()
+    log(f"RE-IMPORTED {done} forest meshes in place")
+
+
 def main():
     specs = json.loads((F / "materials.json").read_text())
     mats = {name: material(name, s) for name, s in specs.items()}
     log(f"{len(mats)} materials, {len(TEX)} textures")
+    if os.environ.get("JINNISTAN_FOREST_ONLY") == "reimport":         # placed in the level: same asset paths, settings kept
+        reimport(mats)
+        EAL.save_directory(R, only_if_is_dirty=True, recursive=True)
+        log(f"ALL DONE (re-import), {len(errors)} errors" + (": " + " | ".join(errors[:12]) if errors else ""))
+        return
+    if os.environ.get("JINNISTAN_FOREST_ONLY") == "materials":        # meshes are placed in the level: rebuild materials in place only
+        EAL.save_directory(f"{R}/Materials", only_if_is_dirty=True, recursive=True)
+        log(f"ALL DONE (materials only), {len(errors)} errors" + (": " + " | ".join(errors[:12]) if errors else ""))
+        return
     for k, f in enumerate(sorted((F / "meshes").glob("FR_*.glb"))):
         nan = not f.stem.startswith(NO_NANITE)
         mesh = bring(f, f"{R}/Meshes", mats, nan)
