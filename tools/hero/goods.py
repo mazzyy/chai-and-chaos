@@ -251,8 +251,9 @@ def shelf_wall(f, rng, cat, u0, u1, v0, H, w):
                         x += bw
 
 
-def stock(f, rng, cat, u0, u1, v0, H, D):
-    """whole shop: back wall, both side walls, hanging goods"""
+def stock(f, rng, cat, u0, u1, v0, H, D, covered=()):
+    """whole shop: back wall, both side walls, hanging goods. covered: back-wall (u0, u1) spans where a real 3D prop
+    stands (shop_props.py): no procedural shelf there"""
     P = f.P
     if cat == 6:                                                 # eating place: tiles (photo, lower half), shelf with real pots
         cx, cy, e = cat % 4 / 4, cat // 4 / 4, .004
@@ -273,7 +274,11 @@ def stock(f, rng, cat, u0, u1, v0, H, D):
                 K.tube(f.m, "rim", P(u, v0 + 1.4, -D + .05), P(u, v0 + 1.05, -D + .05), .008, .008, L(170, 170, 172), .8, f.seed, 5)
                 K.tube(f.m, "rim", P(u, v0 + 1.05, -D + .05), P(u, v0 + .99, -D + .06), .02, .05, L(170, 170, 172), .8, f.seed, 12, True)
         return
-    shelf_wall(f, rng, cat, u0 + .02, u1 - .02, v0, H - .25, -D)
+    a = u0 + .02
+    for c0, c1 in sorted(covered) + [(u1 - .02, u1)]:
+        if c0 - a > .6:
+            shelf_wall(f, rng, cat, a, c0 - .02, v0, H - .25, -D)
+        a = max(a, c1 + .02)
     for side in (0, 1):
         if side == 0:
             s = sub(f, P(u0, 0, -D), f.n, f.d, f.seed)

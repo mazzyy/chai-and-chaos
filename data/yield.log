@@ -1,0 +1,11 @@
+[yield] 03:20 Kiro working: TRELLIS paused
+[yield] 13:04 Kiro working: TRELLIS stopped (memory freed), queue on hold
+[yield] 13:19 Kiro quiet 10 min: TRELLIS queue restarted
+[yield] 13:20 Kiro working: TRELLIS stopped (memory freed), queue on hold
+tools/props/yield_to_kiro.sh: line 30: 22511 Terminated: 15          nohup caffeinate -i tools/props/queue_shops.sh >> data/trellis-shops.log 2>&1
+[yield] 13:21 Kiro quiet 10 min: TRELLIS queue restarted
+[yield] 13:22 Kiro working: TRELLIS stopped (memory freed), queue on hold
+tools/props/yield_to_kiro.sh: line 30: 22627 Terminated: 15          nohup caffeinate -i tools/props/queue_shops.sh >> data/trellis-shops.log 2>&1
+[yield] 13:24 Kiro quiet 10 min: TRELLIS queue restarted
+[yield] 14:32 queue finished
+[yield] 14:35 queue finished

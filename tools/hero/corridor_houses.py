@@ -100,6 +100,9 @@ def osm_buildings(district):
     return out
 
 
+SHOP_INSTANCES = []
+
+
 def houses(lines, decks, district, origin, seed=3):
     """lines: flyover centrelines (world e, s); decks: deck polygons (world). Returns meshes by bin, original outlines."""
     O = np.asarray(origin, float)
@@ -109,6 +112,7 @@ def houses(lines, decks, district, origin, seed=3):
     polys = [p for p in osm_buildings(district) if p.intersects(zone)]
     from shapely.affinity import translate
     K.ROOF_AVOID = translate(unary_union(decks), -O[0], -O[1]).buffer(2.0)   # roof tanks / dishes stay clear of the decks
+    K.SHOP_PROPS = []                                                         # open shops get the real 3D props (shop_props.py)
     allp = unary_union(polys)
     rng0 = random.Random(seed)
     order, last, pool = list(range(len(K.STYLES))), -1, []
@@ -189,7 +193,11 @@ def houses(lines, decks, district, origin, seed=3):
                 bad = shapely.contains_xy(keep_out, cen[:, 0] + O[0], cen[:, 2] + O[1])
                 cut += int(bad.sum())
                 store[mat] = [it for it, b in zip(items, bad) if not b]
-    K.ROOF_AVOID = None
+    global SHOP_INSTANCES
+    import shop_props
+    SHOP_INSTANCES = shop_props.instances(K.SHOP_PROPS, O, avoid=K.ROOF_AVOID.buffer(-.5))
+    print(f"[houses] {len(SHOP_INSTANCES)} shop props ({len(K.SHOP_PROPS) - len(SHOP_INSTANCES)} dropped by the decks)")
+    K.ROOF_AVOID = K.SHOP_PROPS = None
     print(f"[houses] trimmed {cut} pieces reaching over the decks")
     print(f"[houses] {district}: {len(polys)} footprints by the flyovers, {nlots} shop-house fronts, {len(bins)} meshes, "
           f"{sum(m.ntris() for m in bins.values()):,} tris")

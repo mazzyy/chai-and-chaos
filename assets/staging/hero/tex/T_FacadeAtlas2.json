@@ -1,0 +1,1 @@
+{"cell": 512, "pad": 16, "size": 2560, "perRow": 5, "families": {"apartment": {"index": 0, "base": 0, "count": 4}, "stone": {"index": 1, "base": 4, "count": 4}, "block": {"index": 2, "base": 8, "count": 2}, "tower": {"index": 3, "base": 10, "count": 3}, "bungalow": {"index": 4, "base": 13, "count": 2}, "shop": {"index": 5, "base": 15, "count": 3}}}

@@ -622,7 +622,7 @@ def main(group):
             stem = Path(c["file"]).stem; sp = out / "strip" / f"{stem}_flyovers_{group}.glb"
             ctx.append(dict(glb=str(sp if sp.exists() else ROOT / "build/unreal" / c["file"]), e=c["east"], s=c["south"], yaw=0))
     layout = dict(origin=O, half=4, prefix="FO_", meshes=meshes, clear=[], corridor=[], corridors=foot, raised=foot + raw, raised_high=high, originals=originals, lots=[],
-                  extras=[], instances=[], line=line, no_collision=[], proxy_prefix="none", remove_setpieces=[], cams=cams,
+                  extras=[], instances=[], shops=CH.SHOP_INSTANCES if HOUSES else prev.get("shops", []), line=line, no_collision=[], proxy_prefix="none", remove_setpieces=[], cams=cams,
                   preview_towers=ctx, preview_ground=True)
     (out / "layout.json").write_text(json.dumps(layout))
     print("->", out, len(ctx), "context chunks")

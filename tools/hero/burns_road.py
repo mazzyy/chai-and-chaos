@@ -25,6 +25,7 @@ for old in OUT.glob("*.glb"):
 WAY, S0, S1 = 204400380, 70, 340                # metres along the road
 HALF, DECK = 4.7, 0.30                          # carriageway half width, pavement height
 O = np.array([-2890.0, -1640.0])                # local origin (east, south)
+K.SHOP_PROPS = []                               # open shops get the real 3D props (shop_props.py)
 SEED = 7
 
 world = json.loads((ROOT / "build/unreal/world.json").read_text())
@@ -542,6 +543,8 @@ corr = strip.buffer(HALF + 4.2, cap_style="flat")
 layout = dict(origin=O.tolist(), half=HALF, meshes=sorted(meshes), clear=clear,
               corridor=[[float(x + O[0]), float(y + O[1])] for x, y in corr.exterior.coords],
               line=[[float(x + O[0]), float(y + O[1])] for x, y in seg.coords], lots=lots, extras=extras,
-              originals=[[[float(x + O[0]), float(y + O[1])] for x, y in p.exterior.coords] for p in originals for p in (p.geoms if hasattr(p, "geoms") else [p])])
+              originals=[[[float(x + O[0]), float(y + O[1])] for x, y in p.exterior.coords] for p in originals for p in (p.geoms if hasattr(p, "geoms") else [p])],
+              shops=__import__("shop_props").instances(K.SHOP_PROPS, O))
+print(len(layout["shops"]), "shop props")
 (OUT / "layout.json").write_text(json.dumps(layout))
 print(f"{len(meshes)} meshes, {tot:,} triangles ->", OUT)

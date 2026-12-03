@@ -173,12 +173,67 @@ def decal(f, rng, k, u, v, w, h, off=.012, a=1.0):
 
 
 # ------------------------------------------------------------------ openings
-def window(f, rng, st, u0, u1, v0, v1, arch):
+ROOM_P = .3            # share of upper-floor windows left open onto a furnished room (0 switches rooms off)
+WALLS = [lin(*c) for c in ((168, 214, 190), (150, 196, 222), (232, 196, 196), (236, 226, 190), (226, 232, 176), (206, 206, 214), (240, 236, 226))]
+
+
+def room(f, rr, ua, ub, fl, ce, D, cw, curtain):
+    """Furnished room behind an open window: walls, tiled floor, ceiling, tube light, fan, almirah, sofa / bed, calendar.
+    ua..ub across the wall, fl..ce floor to ceiling, back wall at w = -.24 - D. All faces look inward (one-sided)."""
+    w0, wb = -.24, -.24 - D
+    P, m, s, d, n, up = f.P, f.m, f.seed, f.d, f.n, f.up
+    wall = rr.choice(WALLS)
+    q = lambda mat, pts, nn, col, a=.85: m.quad(mat, pts, nn, [(0, 0), (1, 0), (1, 1), (0, 1)], col, a, s)
+    f.rect("paint", ua, ub, fl, ce, wb, wall, .9)                                                     # back wall
+    for u, nn in ((ua, d), (ub, -d)):                                                                 # side walls
+        q("paint", [P(u, fl, w0), P(u, fl, wb), P(u, ce, wb), P(u, ce, w0)], nn, tuple(c * .9 for c in wall), .9)
+    fc = rr.choice((lin(196, 190, 178), lin(170, 168, 160), lin(150, 120, 96), lin(206, 200, 188)))
+    m.quad("slabs", [P(ua, fl, w0), P(ub, fl, w0), P(ub, fl, wb), P(ua, fl, wb)], up, [(ua, w0), (ub, w0), (ub, wb), (ua, wb)], fc, .4, s)
+    q("plaster", [P(ua, ce, w0), P(ub, ce, w0), P(ub, ce, wb), P(ua, ce, wb)], -up, lin(236, 234, 228), .9)
+    cu, W = (ua + ub) / 2, ub - ua
+    t = rr.uniform(-.25, .25) * W
+    f.box("metal", cu + t - .65, cu + t + .65, ce - .42, ce - .36, wb, wb + .05, lin(230, 230, 230), .6)   # tube fitting
+    f.box("tubelight", cu + t - .6, cu + t + .6, ce - .41, ce - .375, wb + .05, wb + .07, (1, 1, 1), 1)
+    if rr.random() < .75:                                                                             # ceiling fan
+        wf = (w0 + wb) / 2
+        f.box("metal", cu - .015, cu + .015, ce - .32, ce, wf - .015, wf + .015, lin(90, 90, 90), .6)
+        f.box("metal", cu - .09, cu + .09, ce - .4, ce - .32, wf - .09, wf + .09, lin(120, 92, 60), .5)
+        a0 = rr.uniform(0, 2.1)
+        for k in range(3):
+            a = a0 + k * 2.094
+            c_, s_ = math.cos(a), math.sin(a)
+            pt = lambda r, o: P(cu + c_ * r - s_ * o, ce - .37, wf + s_ * r + c_ * o)
+            q("metal", [pt(.08, -.06), pt(.62, -.07), pt(.62, .07), pt(.08, .06)], -up, lin(130, 104, 74), .5)
+            q("metal", [pt(.08, -.06), pt(.08, .06), pt(.62, .07), pt(.62, -.07)], up, lin(130, 104, 74), .5)
+    side = rr.choice((-1, 1))
+    if W > 1.9 and rr.random() < .8:                                                                  # steel almirah
+        aw = rr.uniform(.8, 1.0)
+        a = ua + .08 if side < 0 else ub - .08 - aw
+        f.box("metal", a, a + aw, fl, fl + rr.uniform(1.75, 1.95), wb, wb + .55, rr.choice((lin(150, 160, 150), lin(120, 130, 150), lin(170, 150, 120))), .5)
+    if rr.random() < .7:                                                                              # sofa / charpai / bed
+        bw_ = min(W * .55, rr.uniform(1.2, 1.8))
+        a = ub - .1 - bw_ if side < 0 else ua + .1
+        col = rr.choice(CLOTH)
+        f.box("fabric", a, a + bw_, fl, fl + .42, wb + .05, wb + .85, col, .9)
+        f.box("fabric", a, a + bw_, fl + .42, fl + .85, wb + .05, wb + .22, tuple(c * .85 for c in col), .9)
+    if rr.random() < .6:                                                                              # calendar / picture
+        cu2 = cu + rr.uniform(-.3, .3) * W
+        f.box("paint", cu2 - .2, cu2 + .2, fl + 1.5, fl + 2.0, wb, wb + .02, rr.choice((lin(220, 60, 50), lin(40, 110, 70), lin(240, 220, 200))), .7)
+    if curtain:                                                                                       # curtain pulled to one side
+        f.rect("fabric", cw[0] if side > 0 else (cw[0] + cw[1]) / 2 + .1, (cw[0] + cw[1]) / 2 - .1 if side > 0 else cw[1], cw[2], cw[3], -.3, curtain, .6)
+
+
+def window(f, rng, st, u0, u1, v0, v1, arch, room_at=None):
     m, w = st["win"] if isinstance(st["win"], str) else rng.choice(st["win"]), -0.2
     wc = st["frame"]
     dark = (.02, .024, .028)
     curtain = rng.random() < .3
-    f.rect("fabric" if curtain else "glass", u0, u1, v0, v1, w, rng.choice(CLOTH) if curtain else dark, .6)
+    cc = rng.choice(CLOTH) if curtain else dark
+    if room_at is None:
+        f.rect("fabric" if curtain else "glass", u0, u1, v0, v1, w, cc, .6)
+    else:                                                    # open window onto a room (own random stream: the street stays the same)
+        ua, ub, fl, ce, rr = room_at
+        room(f, rr, ua, ub, fl, ce, rr.uniform(2.3, 3.1), (u0, u1, v0, v1), cc if curtain else None)
     fr = .07
     for a, b in ((u0, u0 + fr), (u1 - fr, u1), ((u0 + u1) / 2 - fr / 2, (u0 + u1) / 2 + fr / 2)):
         f.box("wood", a, b, v0, v1, w, w + .07, wc, .85)
@@ -189,6 +244,8 @@ def window(f, rng, st, u0, u1, v0, v1, arch):
         top = v1 - (hw if arch else 0)
         for k, (a, b) in enumerate(((u0, u0 + hw), (u0 + hw, u1))):
             s = rng.random()
+            if room_at is not None and s < .45:                  # rooms keep their shutters open
+                s = .5 + s * .6
             if s < .45:                                          # closed leaf with louvres
                 f.box("wood", a + .02, b - .02, v0, top, w + .06, w + .11, wc, .8)
                 lc = tuple(min(1, .55 + c * 1.6) for c in wc)
@@ -374,15 +431,22 @@ def shop(f, rng, st, u0, u1, H, deck, signs):
         wl = lin(*rng.choice(((188, 182, 160), (150, 172, 160), (200, 176, 140), (150, 150, 158))))
         for u, n in ((u0, f.d), (u1, -f.d)):
             f.m.quad("plaster", [P(u, v0, -D), P(u, v0, 0), P(u, H, 0), P(u, H, -D)], n, [(0, 0), (D, 0), (D, -H), (0, -H)], wl, .5, f.seed)
-        goods.stock(f, r2, cat, u0, u1, v0, H, D)                # real 3D stock
+        props, covered, counter = ([], [], False)
+        if SHOP_PROPS is not None:                               # real 3D props from the owner's images (shop_props.py)
+            import shop_props
+            props, covered, counter = shop_props.plan(cat, u0, u1, D, H - v0, int(u0 * 977 + f.seed * 1e6))
+            SHOP_PROPS.extend(shop_props.record(f, n, u, w_, v0, s_) for n, u, w_, s_ in props)
+        goods.stock(f, r2, cat, u0, u1, v0, H, D, covered)       # real 3D stock
         for vv, n, mt, cc in ((v0, up, "slabs", (1, 1, 1)), (H, -up, "concrete", wl)):
             e0 = -.3 if vv == v0 else 0.0                        # the step block is the floor in front of -0.3: never two floors at one height
             f.m.quad(mt, [P(u0, vv, -D), P(u1, vv, -D), P(u1, vv, e0), P(u0, vv, e0)], n, [(u0, -D), (u1, -D), (u1, e0), (u0, e0)], cc, .5, f.seed)
         f.box("tubelight", u0 + w * .25, u0 + w * .75, H - .1, H - .05, -D * .5 - .03, -D * .5 + .03, (1, 1, 1))
-        if rng.random() < .7:                                    # counter
+        if rng.random() < .7:                                    # counter (the random draws stay even when a 3D prop replaces it)
             c0 = rng.uniform(u0 + .1, u0 + w * .3)
-            f.box("wood", c0, c0 + w * .55, v0, v0 + .95, -.9, -.35, lin(*rng.choice(((150, 96, 60), (70, 110, 120), (190, 180, 160)))), .6)
-            if cat != 6:
+            ccol = lin(*rng.choice(((150, 96, 60), (70, 110, 120), (190, 180, 160))))
+            if not counter:
+                f.box("wood", c0, c0 + w * .55, v0, v0 + .95, -.9, -.35, ccol, .6)
+            if cat != 6 and not counter:
                 f.box("wood", c0 - .03, c0 + w * .55 + .03, v0 + .95, v0 + .99, -.94, -.31, lin(70, 56, 44), .7)
     # fascia box + sign
     fh = .95
@@ -521,7 +585,11 @@ def facade(f, rng, st, floors, deck, signs, detail=True):
             act.append((i, c, hw, h0, h1, ar, bal))
         f.wall(mat, 0, L, v0, v1, holes, wall)
         for i, c, hw, h0, h1, ar, bal in act:
-            window(f, rng, st, c - hw, c + hw, h0, h1, ar)
+            rr = random.Random(int(f.seed * 1e6) * 7919 + fl * 131 + i)
+            ra = None
+            if detail and ROOM_P and rr.random() < ROOM_P:
+                ra = (max(c - bw / 2 + .06, 0.06, c - hw - 1.1), min(c + bw / 2 - .06, L - .06, c + hw + 1.1), v0 + .03, v1 - .12, rr)
+            window(f, rng, st, c - hw, c + hw, h0, h1, ar, ra)
             if detail and not bal and rd.random() < .5:              # rain streaks below the sill
                 ww = hw * 2 * rd.uniform(.7, 1.1)
                 decal(f, rd, rd.choice(RUNS), c, h0 - .12 - ww * .8, ww, ww * .8)
@@ -598,6 +666,7 @@ def facade(f, rng, st, floors, deck, signs, detail=True):
     return top
 
 
+SHOP_PROPS = None     # a list switches on real 3D shop props (shop_props.py); kit.shop() appends placements in mesh metres
 ROOF_AVOID = None      # optional shapely area (mesh coords) where no roof clutter may stand (e.g. next to a flyover deck)
 
 

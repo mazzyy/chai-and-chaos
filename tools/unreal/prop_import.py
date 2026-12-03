@@ -1,4 +1,4 @@
-"""Import the Clifton street props (assets/staging/props/cl-*.glb) as new static meshes under /Game/Jinnistan/Hero/props/<cl_name>.
+"""Import the Clifton street props (assets/staging/props/cl-*.glb) and the shop props (sp-*) as new static meshes under /Game/Jinnistan/Hero/props/<cl_name>.
 Small props: no Nanite, simple box collision. Touches no level.   Run with tools/unreal/check/headless.sh."""
 import os, sys
 from pathlib import Path
@@ -10,7 +10,8 @@ import import_world as iw  # noqa: E402
 EAL = iw.EAL
 R = "/Game/Jinnistan/Hero/props"
 sub = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
-for f in sorted((REPO / "assets/staging/props_ue").glob("cl-*.glb")):   # re-saved without meshopt (tools/blender/decompress_glb.py)
+ONLY = os.environ.get("JINNISTAN_PROPS", "cl-,sp-").split(",")      # sp-*: shop props (tools/hero/shop_props.py)
+for f in sorted(p for p in (REPO / "assets/staging/props_ue").glob("*.glb") if any(p.stem.startswith(o) for o in ONLY)):   # re-saved without meshopt (tools/blender/decompress_glb.py)
     name = f.stem.replace("-", "_")
     if EAL.does_directory_exist(f"{R}/{name}"):
         EAL.delete_directory(f"{R}/{name}")

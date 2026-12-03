@@ -215,6 +215,8 @@ mats["glow"] = simple("M_HeroGlow", 0.4, emissive=float(os.environ.get("JINNISTA
 mats["poster"] = simple("M_HeroPoster", 0.45, texture=tex("poster3_c.jpg", "c"))
 mats["led"] = simple("M_HeroLED", 0.25, texture=EAL.load_asset(f"{TEX}/T_Hero_poster3_c"), emissive_tex=float(os.environ.get("JINNISTAN_LED", 6)))
 mats["solar"] = simple("M_HeroSolar", 0.12, 0.8, col=(0.015, 0.022, 0.05))
+if (TSRC / "petrol_c.jpg").exists():                          # petrol station brand atlas (fictional brands), softly backlit
+    mats["petrol"] = simple("M_HeroPetrol", 0.35, texture=tex("petrol_c.jpg", "c"), emissive_tex=float(os.environ.get("JINNISTAN_PETROL_GLOW", 0.8)))
 mats["bark"] = EAL.load_asset("/Game/Jinnistan/Hero/nature/Materials/M_Bark")
 log("materials built")
 

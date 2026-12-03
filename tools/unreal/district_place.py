@@ -80,6 +80,27 @@ def clear_props(actors, corrs, outl, bx):
     return removed
 
 
+
+def clear_city_facades(actors, outl, bx):
+    """Kiro's 3D facade units (CityFacades_<cx>_<cz>, tools/unreal/city_place.py) on removed map buildings: without this
+    the chunk roof goes with the building but its 3D walls stay, an empty shell (the plan only skips hero areas cut before it)"""
+    removed = 0
+    for lbl, a in actors.items():
+        if not lbl.startswith("CityFacades_"):
+            continue
+        for comp in a.get_components_by_class(unreal.InstancedStaticMeshComponent):
+            kill = []
+            for i in range(comp.get_instance_count()):
+                r = comp.get_instance_transform(i, True)
+                t = r[1] if isinstance(r, tuple) else r
+                x, y = t.translation.x / 100, t.translation.y / 100
+                if bx[0] < x < bx[2] and bx[1] < y < bx[3] and outl.hit(x, y, 0.0):
+                    kill.append(i)
+            if kill:
+                a.modify(); comp.modify(); comp.remove_instances(kill); removed += len(kill)
+    return removed
+
+
 def place():
     L = json.loads((REPO / "build/hero" / STREET / "layout.json").read_text())
     sp = REPO / "build/hero" / STREET / "strip/strip.json"
@@ -112,6 +133,8 @@ def place():
         xs2 = [q[0] for p_ in L["originals"] for q in p_]; ys2 = [q[1] for p_ in L["originals"] for q in p_]
         bx = (min(bx[0], min(xs2) - 5), min(bx[1], min(ys2) - 5), max(bx[2], max(xs2) + 5), max(bx[3], max(ys2) + 5))
     removed = clear_props(actors, corrs, outl, bx)              # map trees / lamps under the new work + props of removed buildings
+    if outl:
+        log(f"{clear_city_facades(actors, outl, bx)} city facade units removed")
     n = 0
     for name in L["meshes"]:
         mesh = EAL.load_asset(f"{GAME}/Hero/{STREET}/{name}/StaticMeshes/{name}")
