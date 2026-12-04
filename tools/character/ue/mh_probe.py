@@ -867,8 +867,10 @@ def build_for_game():
         bp.set_editor_property("name_override", "MH_Hero")
         status("building (Optimized, High)")
         sub.build_meta_human(char, bp)
-        unreal.EditorAssetLibrary.save_directory("/Game/MetaHumans", only_if_is_dirty=False)
-        status("built", built_assets=list_assets("/Game/MetaHumans")[:500])
+        # the build unpacks wherever the palette says (here /Game/Hero/Unpacked/<name>): save every dirty package
+        ok_save = unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+        status(f"built; saved dirty packages: {ok_save}",
+               built_assets=(list_assets("/Game/Hero/Unpacked") + list_assets("/Game/MetaHumans"))[:800])
     if not QUIT:
         # hand over to the user: open the character in the MetaHuman Creator so they can sign in to Epic
         # and press Auto-Rig / request the high-res textures themselves
@@ -902,7 +904,19 @@ def _on_tick(dt):
     tick["n"] += 1
     try:
         st = state["stage"]
-        if st == "start":
+        if st == "start" and FROZEN and tick["n"] > 30:
+            # game build only: no studio, no spawned preview actor (re-registering its components during
+            # the build crashed the editor). Load the saved, rigged character and build it.
+            char = unreal.load_asset("/Game/Hero/MH_Hero")
+            sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
+            if not sub.try_add_object_to_edit(char):
+                raise RuntimeError("try_add_object_to_edit failed")
+            state.update(char=char, sub=sub)
+            status("loaded for build (no scene)")
+            build_for_game()
+        elif st == "start" and FROZEN:
+            pass
+        elif st == "start":
             setup()
         elif st == "spawned" and tick["n"] > 30 and BUILD:
             build_for_game()

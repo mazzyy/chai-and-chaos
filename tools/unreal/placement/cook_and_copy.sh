@@ -16,7 +16,7 @@ if [ "$rc" -eq 0 ]; then
   APP="$ARCH/Mac/Jinnistan.app"
   if [ -d "$APP" ]; then
     mkdir -p "$DEST/Mac"
-    rsync -a --delete --exclude '._*' --delete-excluded "$APP/" "$DEST/Mac/Jinnistan.app/"
+    rsync -a --inplace --delete --exclude '._*' --delete-excluded "$APP/" "$DEST/Mac/Jinnistan.app/"
     # the SSD (exFAT) adds ._ files that end up in the seal: re-sign the clean copy
     codesign --force --sign - --preserve-metadata=entitlements "$DEST/Mac/Jinnistan.app" && codesign --verify "$DEST/Mac/Jinnistan.app" && echo "SIGNATURE OK"
     echo "COPIED TO DESKTOP OK -> $DEST/Mac/Jinnistan.app"
