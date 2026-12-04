@@ -12,7 +12,7 @@ Long-term goal: district by district, then all of Pakistan in one world. Working
   different (Saddar colonial bazaar ≠ Clifton/DHA villas and towers ≠ Sea View seafront ≠ Airport road).
 - Realistic, never "game-y": soft hazy daylight, dust, grime with a cause, messy wires, real materials.
 - Work **one hero street at a time** to reference quality, not thin coverage everywhere.
-- **No focus on people / NPCs.** Buildings, streets, landmarks, materials, vehicles.
+- **Street people (NPCs):** owner asked for them on 4 Dec. Use the owner's character models (`~/Downloads/charactors`), hero streets first (Burns Road), then the rest after approval.
 
 ## How the owner works with the AI
 - The owner makes images in ChatGPT and 3D models on Hugging Face / local TRELLIS when asked.

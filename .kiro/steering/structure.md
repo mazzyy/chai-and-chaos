@@ -34,6 +34,7 @@ A new hero street = copy `burns_road.py` as a new street script with its own sty
 |---|---|
 | Houses on OSM house land (DHA, PECHS; 12 types, 4,194 plots) | `tools/city/house_*.py` → `tools/unreal/house_import.py`, `house_commit.py` (`CityHouses_*`); plan `docs/houses-plan.md` |
 | Forest valley 4 km north of the city (lake, jetties, pink grove; streams in only when near) | `tools/city/valley_terrain.py`, `valley_kit.py`, `valley_prep.py`, `valley_plant.py` → `tools/unreal/valley_import.py` (`VALLEY_ONLY=kit|materials`), `valley_commit.py` (`Valley_*`); fast travel "Green Valley" |
+| Street people (NPCs, Burns Road first) | `tools/character/npc_inspect.py`, `npc_prep.py` (Blender: 2 baked atlas materials per person, no decimation), `npc_lineup.py`, ids `tools/character/npc_ids.json` → `tools/unreal/npc_import.py` (`/Game/Jinnistan/NPC/<id>`: SK, 4 LODs, IK rig, retargeted Manny idle + walk) → `tools/city/npc_burns.py` writes `Source/Jinnistan/JinnistanCrowdData.inc`; C++ `JinnistanCrowd.h/.cpp` (walkers, talking groups, shop workers, tea makers; spawned by the player controller within 350 m) |
 | Street dressing (road wear, zebras, kerb paint, signals, signs, shelters, boundary walls, gates) | `tools/city/dress_kit.py`, `dress_roads.py`, `dress_plots.py` → `tools/unreal/dress_import.py`, `dress_commit.py` (`CityDress_*`, `CityDressOverlay_*`); plan `docs/city-roads-roadmap.md` |
 
 ## Game code (C++) – `~/UnrealBuild/Jinnistan/Source/Jinnistan/`
