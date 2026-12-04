@@ -1,4 +1,4 @@
-# Jinnistan: Karachi in Unreal Engine 5
+# Chai and Chaos: Karachi in Unreal Engine 5
 
 An open-world game set in a realistic Karachi, built in **Unreal Engine 5.8** on a **MacBook Air M4 (16 GB)**.
 The whole city comes from real OpenStreetMap data. A few streets are then rebuilt by hand-tuned generators to a much
@@ -11,7 +11,8 @@ one world.
 ![Kiro](https://img.shields.io/badge/Built%20with-Kiro-7B61FF)
 ![Platform](https://img.shields.io/badge/Mac-Apple%20silicon-lightgrey)
 
-> Working title: **Jinnistan**. Repository name: `chai-and-chaos`. Started as a Kiroween 2026 hackathon project.
+> Started as a Kiroween 2026 hackathon project. The code and the Unreal project still use the early working name
+> "Jinnistan" (for example `JinnistanPlayerController` and `/Game/Jinnistan/`).
 
 ---
 
@@ -475,27 +476,6 @@ xychart-beta
     x-axis ["Burns Road", "Sea View", "Green Valley, lake path", "Green Valley, from above"]
     y-axis "fps" 0 --> 60
     bar [36, 33, 25, 50]
-```
-
-### Timeline
-
-Dates before 2 December come from file dates. The git history starts on 2 December.
-
-```mermaid
-gantt
-    title Build timeline, 2026
-    dateFormat YYYY-MM-DD
-    axisFormat %d %b
-    section Plan
-    Roadmap and pitch                           :done, 2026-11-24, 1d
-    section Prototype
-    three.js viewer and first TRELLIS models     :done, 2026-11-25, 2d
-    section Unreal
-    Whole city from OSM in Unreal               :done, 2026-11-26, 5d
-    Realism plan and Burns Road hero street     :done, 2026-12-01, 1d
-    Clifton study, DHA, mall, towers, markings  :done, 2026-12-02, 1d
-    Flyovers, sea fix, shops, petrol, houses    :done, 2026-12-03, 1d
-    Green Valley, dressing, character, people   :done, 2026-12-04, 1d
 ```
 
 ---
