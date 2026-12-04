@@ -16,6 +16,7 @@ RES = 1024
 ORTHO_W = 34.0           # cm across the render: a head is ~16 cm wide, ~24 cm tall
 TIMEOUT = 75 * 60        # give shader compilation up to 75 minutes
 QUIT = os.environ.get("JC_NO_QUIT") is None
+FROZEN = os.environ.get("JC_BUILD") == "2"      # game build: use the saved, rigged character as is
 # optional: warped head (static-mesh FBX in MetaHuman UV layout) to conform to before rendering
 TEMPLATE = os.environ.get("JC_TEMPLATE") or (open("/Volumes/CrucialSSD/ue_scratch/jc/template.txt").read().strip()
                                              if os.path.exists("/Volumes/CrucialSSD/ue_scratch/jc/template.txt") else "")
@@ -128,31 +129,38 @@ def setup():
         raise RuntimeError("try_add_object_to_edit failed")
     optional(sub, "assemble_for_preview", char)
     unreal.EditorAssetLibrary.save_loaded_asset(char, False)
-    if LOOK.get("body"):
-        try:
-            apply_body(sub, char, LOOK["body"])
-        except Exception as e:
-            status(f"body constraints failed: {e!r}")
-    if LOOK.get("extra"):
-        try:
-            apply_extra(sub, char, LOOK["extra"])
-        except Exception as e:
-            import traceback
-            status(f"extra settings failed: {e!r}", extra_trace=traceback.format_exc())
-    for slot, name in LOOK.get("grooms", {}).items():
-        try:
-            apply_groom(sub, char, slot, name)
-        except Exception as e:
-            import traceback
-            status(f"groom {slot} failed: {e!r}", groom_trace=traceback.format_exc())
-    for k in ("skin", "iris"):
-        if LOOK.get(k):
+    if not FROZEN:      # a rigged character must not be edited (that would delete the rig)
+        if LOOK.get("body"):
             try:
-                apply_look(sub, char, k, *LOOK[k])
+                apply_body(sub, char, LOOK["body"])
             except Exception as e:
-                status(f"{k} settings failed: {e!r}")
-    if TEMPLATE:
-        conform_to_template(sub, char, TEMPLATE)
+                status(f"body constraints failed: {e!r}")
+        if LOOK.get("extra"):
+            try:
+                apply_extra(sub, char, LOOK["extra"])
+            except Exception as e:
+                import traceback
+                status(f"extra settings failed: {e!r}", extra_trace=traceback.format_exc())
+        for slot, name in LOOK.get("grooms", {}).items():
+            try:
+                apply_groom(sub, char, slot, name)
+            except Exception as e:
+                import traceback
+                status(f"groom {slot} failed: {e!r}", groom_trace=traceback.format_exc())
+        if LOOK.get("groom_params") is not None:
+            try:
+                groom_params(sub, char, {k.lower(): v for k, v in LOOK["groom_params"].items()})
+            except Exception as e:
+                import traceback
+                status(f"groom params failed: {e!r}", gp_trace=traceback.format_exc())
+        for k in ("skin", "iris"):
+            if LOOK.get(k):
+                try:
+                    apply_look(sub, char, k, *LOOK[k])
+                except Exception as e:
+                    status(f"{k} settings failed: {e!r}")
+        if TEMPLATE:
+            conform_to_template(sub, char, TEMPLATE)
     try:
         dump_settings(char, sub)
     except Exception as e:
@@ -300,6 +308,34 @@ def apply_groom(sub, char, slot, name):
     status(f"groom {real} <- {name}")
 
 
+def groom_params(sub, char, values):
+    """Log every groom instance parameter (name, type, value) and set floats whose name matches a key of
+    values (case-insensitive), e.g. {"melanin": 1.0, "redness": 0.1}: the hair/brow/moustache colour."""
+    lib = unreal.MetaHumanCharacterInstanceParameterBlueprintLibrary
+    inst = sub.get_preview_collection(char).get_editor_property("default_instance")
+    dump, changed = {}, []
+    for ip in inst.get_instance_parameter_item_paths():
+        try:
+            key = ip.get_editor_property("item").export_text()
+        except Exception:
+            key = str(ip)
+        for prm in inst.get_instance_parameters(ip):
+            n, t = str(prm.name), prm.type
+            try:
+                val = lib.get_float(prm) if t == unreal.MetaHumanCharacterInstanceParameterType.FLOAT else \
+                    lib.get_color(prm) if t == unreal.MetaHumanCharacterInstanceParameterType.COLOR else \
+                    lib.get_bool(prm) if t == unreal.MetaHumanCharacterInstanceParameterType.BOOL else None
+            except Exception as e:
+                val = f"<{e}>"
+            dump.setdefault(key[-120:], []).append(f"{n}:{t.name if hasattr(t, 'name') else t}={val}")
+            want = values.get(n.lower())
+            if want is not None and t == unreal.MetaHumanCharacterInstanceParameterType.FLOAT:
+                ok = lib.set_float(prm, float(want))
+                changed.append((key[-60:], n, ok, lib.get_float(prm)))
+    sub.on_edit_preview_collection(char)
+    status(f"groom params set: {changed}", groom_params=dump)
+
+
 def conform_to_template(sub, char, fbx):
     task = unreal.AssetImportTask()
     task.filename = fbx
@@ -334,6 +370,85 @@ def _safe_get(obj, k):
         return obj.get_editor_property(k)
     except Exception:
         return None
+
+
+def _import_texture(png, dest, name):
+    t = unreal.AssetImportTask()
+    t.filename = png; t.destination_path = dest; t.destination_name = name
+    t.automated = True; t.replace_existing = True; t.save = False
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+    return unreal.load_asset(f"{dest}/{name}")
+
+
+def _make_material(dest, name, tex=None, tiling=7.0, color=(0.85, 0.82, 0.74), rough=0.85):
+    mel = unreal.MaterialEditingLibrary
+    path = f"{dest}/{name}"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        unreal.EditorAssetLibrary.delete_asset(path)
+    m = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, dest, unreal.Material, unreal.MaterialFactoryNew())
+    if tex:
+        tc = mel.create_material_expression(m, unreal.MaterialExpressionTextureCoordinate, -700, 0)
+        tc.set_editor_property("u_tiling", tiling); tc.set_editor_property("v_tiling", tiling)
+        ts = mel.create_material_expression(m, unreal.MaterialExpressionTextureSample, -400, 0)
+        ts.set_editor_property("texture", tex)
+        mel.connect_material_expressions(tc, "", ts, "UVs")
+        mel.connect_material_property(ts, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    else:
+        c = mel.create_material_expression(m, unreal.MaterialExpressionConstant3Vector, -400, 0)
+        c.set_editor_property("constant", unreal.LinearColor(*color, 1.0))
+        mel.connect_material_property(c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    r = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -400, 250)
+    r.set_editor_property("r", rough)
+    mel.connect_material_property(r, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(m)
+    return m
+
+
+def attach_outfit(body):
+    """Import the draped outfit FBX onto the body's skeleton, give it the cotton material and attach it
+    to the body with leader pose. LOOK["outfit"] = {"fbx": ..., "fabric": png, "tiling": 7}."""
+    cfg = LOOK["outfit"]
+    dest = "/Game/Hero/Outfit"
+    name = os.path.splitext(os.path.basename(cfg["fbx"]))[0]
+    body_mesh = body.get_skinned_asset()
+    skel = body_mesh.get_editor_property("skeleton")
+    t = unreal.AssetImportTask()
+    t.filename = cfg["fbx"]; t.destination_path = dest; t.destination_name = name
+    t.automated = True; t.replace_existing = True; t.save = False
+    ui = unreal.FbxImportUI()
+    ui.set_editor_property("import_mesh", True)
+    ui.set_editor_property("import_as_skeletal", True)
+    ui.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_SKELETAL_MESH)
+    ui.set_editor_property("skeleton", skel)
+    ui.set_editor_property("import_materials", False)
+    ui.set_editor_property("import_textures", False)
+    ui.set_editor_property("import_animations", False)
+    ui.set_editor_property("create_physics_asset", False)
+    t.options = ui
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+    paths = list(t.imported_object_paths)
+    mesh = next((m for m in (unreal.load_asset(p) for p in paths) if isinstance(m, unreal.SkeletalMesh)), None)
+    if mesh is None:
+        raise RuntimeError(f"outfit import gave {paths}")
+    tex = _import_texture(cfg["fabric"], dest, "T_Hero_Cotton") if cfg.get("fabric") else None
+    cotton = _make_material(dest, "M_Hero_Cotton", tex, cfg.get("tiling", 7.0))
+    button = _make_material(dest, "M_Hero_Button", None, color=(0.80, 0.77, 0.70), rough=0.35)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    act = eas.spawn_actor_from_class(unreal.SkeletalMeshActor, body.get_world_location(), body.get_world_rotation())
+    comp = act.skeletal_mesh_component
+    comp.set_skinned_asset_and_update(mesh)
+    n_mat = len(mesh.materials)
+    comp.set_material(0, cotton)
+    if n_mat > 1:
+        comp.set_material(1, button)
+    act.attach_to_component(body, "", unreal.AttachmentRule.SNAP_TO_TARGET, unreal.AttachmentRule.SNAP_TO_TARGET,
+                            unreal.AttachmentRule.KEEP_WORLD, False)
+    comp.set_leader_pose_component(body, True)
+    msk = mesh.get_editor_property("skeleton")
+    status("outfit attached", outfit=mesh.get_path_name(), skeleton=msk.get_path_name() if msk else None,
+           body_skeleton=skel.get_path_name() if skel else None, materials=n_mat, paths=paths,
+           bounds=str(comp.get_editor_property("bounds_scale")))
+    state["outfit"] = act
 
 
 def inspect_and_export():
@@ -384,6 +499,27 @@ def inspect_and_export():
         status(f"face export ok={ok}", face_comp=face.get_name(), face_xform=[v2l(face.get_world_location()),
                [face.get_world_rotation().roll, face.get_world_rotation().pitch, face.get_world_rotation().yaw],
                v2l(face.get_world_scale())])
+
+    # body mesh + skeleton + skin weights: the base the outfits are draped on and skinned from
+    if body:
+        t = unreal.AssetExportTask()
+        t.object = body.get_skinned_asset()
+        t.filename = os.path.join(OUT, "body_default.fbx")
+        t.automated = True
+        t.prompt = False
+        t.replace_identical = True
+        ok = unreal.Exporter.run_asset_export_task(t)
+        status(f"body export ok={ok}", body_comp=body.get_name(), body_mesh=t.object.get_path_name(),
+               body_xform=[v2l(body.get_world_location()),
+                           [body.get_world_rotation().roll, body.get_world_rotation().pitch, body.get_world_rotation().yaw],
+                           v2l(body.get_world_scale())])
+
+    if LOOK.get("outfit") and body:
+        try:
+            attach_outfit(body)
+        except Exception as e:
+            import traceback
+            status(f"outfit failed: {e!r}", outfit_trace=traceback.format_exc())
 
     # cameras: forward = from head bone toward landmark centroid (horizontal)
     cx = sum(p.x for p in lm) / len(lm); cy = sum(p.y for p in lm) / len(lm); cz = sum(p.z for p in lm) / len(lm)
@@ -482,6 +618,15 @@ def _project(p):
     return RES / 2 + q.dot(state["right"]) / (ORTHO_W / RES), RES / 2 - q.z / (ORTHO_W / RES)
 
 
+def respawn_actor():
+    sub, char = state["sub"], state["char"]
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    old = state.get("actor")
+    if old is not None:
+        eas.destroy_actor(old)
+    state["actor"] = sub.spawn_meta_human_actor(char, True)
+
+
 def look_setup():
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     aim, fwd, left = state["vaim"], state["vfwd"], state["vleft"]
@@ -509,7 +654,7 @@ def look_setup():
     smc.set_material(0, mat)
     card.set_actor_scale3d(unreal.Vector(0.07, 0.07, 0.07))
     cu, cv = _project(card_pos)
-    state.update(card_px=[cu, cv])
+    state.update(card_px=[cu, cv], card=card)
     # manual exposure on the front capture (bias calibrated so the card shows like the photo's kameez)
     cc = state["caps"]["front"]
     pps = cc.get_editor_property("post_process_settings")
@@ -564,6 +709,13 @@ def look_step():
         try:
             if kind == "groom":
                 apply_groom(sub, char, *uv)
+                if LOOK.get("groom_params"):
+                    try:
+                        groom_params(sub, char, {k.lower(): v for k, v in LOOK["groom_params"].items()})
+                    except Exception as e:
+                        status(f"groom params failed: {e!r}")
+                optional(sub, "assemble_for_preview", char)
+                respawn_actor()     # a swapped groom only gets bound to the face on a freshly spawned actor
             else:
                 apply_look(sub, char, kind, *uv)
         except Exception as e:
@@ -571,7 +723,8 @@ def look_step():
             look["queue"].pop(0)
             return
         look["applied"] = (kind, uv)
-        look["wait"] = time.time() + (15 if kind == "groom" else 0)    # strands need longer to build
+        # bindings are built asynchronously: head hair (many strands) needs minutes, brows/moustache seconds
+        look["wait"] = time.time() + ((LOOK.get("hair_wait", 150) if uv[0] == "Hair" else LOOK.get("groom_wait", 60)) if kind == "groom" else 0)
         return
     look["queue"].pop(0)
     if kind == "body":
@@ -636,6 +789,9 @@ def look_step():
 
 def body_shot():
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    if state.get("card"):                              # the exposure card floats by the head: not in body shots
+        state["card"].set_actor_hidden_in_game(True)
+        state["card"].static_mesh_component.set_visibility(False, True)
     fwd = state["vfwd"]
     centre = unreal.Vector(state["vaim"].x, state["vaim"].y, 92.0)
     loc = centre + fwd * 600.0
@@ -660,7 +816,72 @@ def body_shot():
     c2.texture_target = rt2
     c2.capture_scene()
     save_colors(unreal.RenderingLibrary.read_render_target(state["world"], rt2), RES, RES, "render_body_side")
+    for nm, d in (("render_body_back", fwd * -1.0), ("render_body_3q", (fwd + state["vleft"]).normal())):
+        loc3 = centre + d * 600.0
+        cap3 = eas.spawn_actor_from_class(unreal.SceneCapture2D, loc3, unreal.MathLibrary.find_look_at_rotation(loc3, centre))
+        c3 = cap3.capture_component2d
+        c3.projection_type = unreal.CameraProjectionMode.ORTHOGRAPHIC
+        c3.ortho_width = 200.0
+        c3.capture_source = unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR
+        c3.capture_every_frame = False
+        rt3 = unreal.RenderingLibrary.create_render_target2d(state["world"], RES, RES, unreal.TextureRenderTargetFormat.RTF_RGBA8)
+        c3.texture_target = rt3
+        c3.capture_scene()
+        save_colors(unreal.RenderingLibrary.read_render_target(state["world"], rt3), RES, RES, nm)
     status("body shots saved")
+
+# game build mode (env JC_BUILD=1): after the usual setup (body, skin, grooms, face template, all from
+# look.json) skip the renders and assemble the character for the game. JC_AUTORIG=1 first asks Epic's
+# cloud auto-rigging service for a face rig with blend shapes (the user must be signed in to Epic).
+BUILD = bool(os.environ.get("JC_BUILD"))
+
+
+def list_assets(path):
+    ar = unreal.AssetRegistryHelpers.get_asset_registry()
+    return sorted(f"{a.asset_class_path.asset_name} {a.package_name}" for a in ar.get_assets_by_path(path, recursive=True))
+
+
+def build_for_game():
+    char, sub = state["char"], state["sub"]
+    unreal.EditorAssetLibrary.save_loaded_asset(char, False)
+    for p in ("has_face_dna_blendshapes", "has_high_resolution_textures", "fixed_body_type", "template_type"):
+        try:
+            status(f"{p} = {char.get_editor_property(p)}")
+        except Exception as e:
+            status(f"{p}: {e}")
+    if os.environ.get("JC_AUTORIG"):
+        prm = unreal.MetaHumanCharacterAutoRiggingRequestParams()
+        prm.set_editor_property("rig_type", unreal.MetaHumanRigType.JOINTS_AND_BLEND_SHAPES)
+        prm.set_editor_property("blocking", True)
+        prm.set_editor_property("report_progress", True)
+        status("requesting auto-rig (blocking)")
+        sub.request_auto_rigging(char, prm)
+        status(f"auto-rig returned; blendshapes={char.get_editor_property('has_face_dna_blendshapes')}")
+        unreal.EditorAssetLibrary.save_loaded_asset(char, False)
+    ok = sub.can_build_meta_human(char, True)
+    status(f"can_build = {ok}", can_build=ok)
+    if ok and os.environ.get("JC_BUILD") == "2":
+        bp = unreal.MetaHumanCharacterEditorBuildParameters()
+        bp.set_editor_property("pipeline_type", unreal.MetaHumanDefaultPipelineType.OPTIMIZED)
+        bp.set_editor_property("pipeline_quality", unreal.MetaHumanQualityLevel.HIGH)
+        bp.set_editor_property("name_override", "MH_Hero")
+        status("building (Optimized, High)")
+        sub.build_meta_human(char, bp)
+        unreal.EditorAssetLibrary.save_directory("/Game/MetaHumans", only_if_is_dirty=False)
+        status("built", built_assets=list_assets("/Game/MetaHumans")[:500])
+    if not QUIT:
+        # hand over to the user: open the character in the MetaHuman Creator so they can sign in to Epic
+        # and press Auto-Rig / request the high-res textures themselves
+        unreal.EditorAssetLibrary.save_loaded_asset(char, False)
+        try:
+            state["actor"].destroy_actor()
+        except Exception:
+            pass
+        sub.remove_object_to_edit(char)          # the Creator refuses to open a character we still hold
+        unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([char])
+        status("opened MH_Hero in the MetaHuman Creator for the user")
+    state["stage"] = "done"
+
 
 tick = {"n": 0, "last": 0.0, "stable": 0, "h": None, "busy": False}
 
@@ -683,6 +904,8 @@ def _on_tick(dt):
         st = state["stage"]
         if st == "start":
             setup()
+        elif st == "spawned" and tick["n"] > 30 and BUILD:
+            build_for_game()
         elif st == "spawned" and tick["n"] > 30:
             inspect_and_export()
             tick["last"] = time.time()
