@@ -236,6 +236,10 @@ def write_overlay(mb, name, path):
         if not pr.n:
             continue
         pos, nrm, uv, col, idx, _ = pr.arrays()
+        # overlay colours are written in sRGB (the same numbers as tools/map/build.py's tables); glTF COLOR_0 is linear,
+        # like the chunks (meshkit.srgb). Without this, patches and pothole rims came out pale grey-white in Unreal.
+        col = col.copy()
+        col[:, :3] = np.round((col[:, :3] / 255.0) ** 2.2 * 255).astype(np.uint8)
         prims.append(dict(pos=pos, nrm=nrm, uv0=uv, col=col, idx=idx, material=(mat, {})))
     if not prims:
         return 0
